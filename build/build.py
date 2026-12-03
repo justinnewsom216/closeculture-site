@@ -87,7 +87,7 @@ for f in COMMUNITY_ONLY:
 
 PLAT = dict(slug="platinum", num="ALL", title="Platinum", color="black", price="$97",
             line="Written feedback on your real work, vetted roles and a monthly live session.",
-            tagk="ONE-TIME", tagv="$97", tags="Proof Sprint, vetted roles, live sessions, pods", eyebrow="Upgrade")
+            tagk="ONE-TIME", tagv="$97", tags="Proof Sprint, vetted roles, live sessions, pods", eyebrow="Opening soon")
 COHORT = dict(num="4WK", title="The Cohort", color="gray", eyebrow="By application",
               line="Four weeks of live classes and install office hours.",
               tagk="INSIDE", tagv="4 WK", tags="small group, by application")
@@ -198,7 +198,7 @@ def homepage():
 <h2 class="h2" style="margin-bottom:40px">Three ways in. Start with the one that fits.</h2>
 <div class="grid g3">
 <div class="box" id="community"><p class="eyebrow" style="font-size:13px;margin-bottom:8px">Free</p><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">The community <img src="/assets/skool-logo.png" alt="on Skool" style="height:20px;width:auto"></h3><p class="muted" style="font-size:18px;margin:0 0 22px">Seven free courses, practice rooms and role plays with other reps working real offers.</p><a class="btn" data-link="skool" href="/#community">Join free {ARROW}</a></div>
-<div class="box"><p class="eyebrow" style="font-size:13px;margin-bottom:8px">From $27</p><h3>Courses</h3><p class="muted" style="font-size:18px;margin:0 0 22px">Short, focused products on one part of the job, plus Platinum for feedback on your real work.</p><a class="btn btn-dark" href="/courses/">See the courses {ARROW}</a></div>
+<div class="box"><p class="eyebrow" style="font-size:13px;margin-bottom:8px">From $27</p><h3>Courses</h3><p class="muted" style="font-size:18px;margin:0 0 22px">Short, focused products on one part of the job. Pick the one that matches where you're stuck.</p><a class="btn btn-dark" href="/courses/">See the courses {ARROW}</a></div>
 <div class="box" id="coaching"><p class="eyebrow" style="font-size:13px;margin-bottom:8px">By application</p><h3>Work with me</h3><p class="muted" style="font-size:18px;margin:0 0 22px">The four-week cohort, or private 1:1 coaching on your offer and your calls.</p><a class="btn btn-ghost" data-link="booking" href="/contact/">Book a call {ARROW}</a></div>
 </div></div></section>
 
@@ -210,7 +210,7 @@ def homepage():
 <img src="/assets/skool-logo.png" alt="Skool" style="height:56px;width:auto">
 </div>
 <div class="grid g3">{"".join(f'<div>{card(f, eyebrow=f["ey"])}</div>' for f in FREE[:3])}</div>
-<p class="muted" style="font-size:18px;margin:20px 0 0">Plus Diagnose Before You Pitch, Follow-Up Has a Job, What Counts as Proof?, the Free Resources kit, Film Room and the open floor.</p>
+<p class="muted" style="font-size:18px;margin:20px 0 0">Plus Diagnose Before You Pitch, Follow-Up Has a Job, What Counts as Proof?, the Free Resources kit, Film Room and open discussion with other reps.</p>
 <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center"><a class="btn btn-lg" data-link="skool" href="/#community-home">Join the free community {ARROW}</a></div>
 </div></section>
 
@@ -310,7 +310,7 @@ def store():
 <a class="store-card" href="/platinum/" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px;align-items:center;padding:18px">
 {card(PLAT)}
 <div class="body" style="padding:8px 16px 16px">
-<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill live">The upgrade</span><span class="pill">Inside the community</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Opening soon</span><span class="pill">Inside the community</span></div>
 <h3 style="font-size:30px">Platinum</h3>
 <p style="margin:0;font-size:19px;color:var(--ink2)">Everything you need to become the rep your manager never has to worry about, for less than one lost commission.</p>
 <ul class="checks" style="margin-top:8px">
@@ -348,7 +348,7 @@ def store():
 <div class="store-card">{card(ONE)}<div class="body"><h3>1:1 Coaching</h3><p class="muted" style="margin:0;font-size:17px">Private coaching on your offer and your calls. We start with a call to see if it's a fit.</p><div class="row"><span class="price" style="font-size:18px">Price on the call</span><a class="btn btn-ghost" data-link="booking" href="/contact/">Book a call {ARROW}</a></div></div></div>
 </div></div></section>'''
     page("/courses/", "Courses | Close Culture", body,
-         "Short, focused courses for setters and closers, plus Platinum for feedback on your real work.", active="courses")
+         "Short, focused courses for setters and closers. One part of the job each, $27.", active="courses")
 
 # ======================================================================
 # OFFER ACTIVATION LANDER
@@ -585,13 +585,11 @@ You've finished Offer Activation.
 
 You're done when your Offer Card is filled in and each line under "Before my first conversation" is ticked or has an open question attached. Open questions are fine. They mean you know exactly what to ask.
 
-What to do next, if you want it:
+What to do next:
 
-Platinum is for reps who want feedback on how they actually apply this. In the Proof Sprint you submit a recorded call or your numbers, I write you feedback, and you redo one piece. You leave with a Readiness Summary you can show a manager or recruiter. Platinum also includes a list of vetted closing roles, one live session a month and accountability pods.
+Use your Offer Card before every call this week. When a buyer asks something it doesn't cover, add the question and get the answer from the owner.
 
-It's $97, one time, and it's offered inside the free Close Culture community. It doesn't promise a job, placement or results.
-
-Not ready for that? Join the free Close Culture community. Post your Offer Map in the Practice room and talk it through with other reps working on their own offers.
+Then join the free Close Culture community. Post your Offer Map in the Practice room and talk it through with other reps working on their own offers. If you want feedback on how you apply all this on real calls, keep an eye on the community, because that's where Platinum opens.
 
 [Join the free community]
 """
@@ -1026,7 +1024,7 @@ body{background:#0B0B0B}
 {"".join(btn(f"/free/{f['slug']}/", esc(f["title"]), esc(f["who"]), '<img src="/assets/cc-mark.png" alt="" style="object-fit:contain;padding:10px">') for f in FREEBIES)}
 
 <div class="lp-sec">More</div>
-{btn("/courses/", "All courses", "The full store, including Platinum", '<img src="/assets/cc-mark.png" alt="" style="object-fit:contain;padding:10px">')}
+{btn("/courses/", "All courses", "Every $27 course in one place", '<img src="/assets/cc-mark.png" alt="" style="object-fit:contain;padding:10px">')}
 {btn("#", "Book a call with me", "1:1 coaching or the cohort", '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C76B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>', 'data-link="booking"')}
 {btn("/", "closeculture.io", "The main site", '<img src="/assets/cc-mark.png" alt="" style="object-fit:contain;padding:10px">')}
 
