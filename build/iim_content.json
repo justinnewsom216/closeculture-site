@@ -1,0 +1,91 @@
+[
+ {
+  "id": "iim-00",
+  "title": "Start Here: The two traps",
+  "body": "When results drop, most reps fall into one of two traps. Self-blame: \"I'm just bad at this.\" Lead-blame: \"The leads are garbage.\" Both feel true in the moment. Both stop you from finding the real problem.\n\nThis course teaches you to find out with your own numbers. You'll learn five numbers and the math that connects them, split everything by lead source, and walk the Conversion Map one stage at a time. Then you'll sort what you see into skill, leads and shows, or the offer and the environment around it.\n\nYou finish with a weekly scoreboard and a one-page diagnosis you can take to a manager.\n\nDo this now: save the phone card and write down which trap you fall into more often.\n\nWant other reps' read on your numbers? The Close Culture community on Skool is free. You don't need it to use this course.\n\n[Join the free community]",
+  "atts": [
+   "phone-card-1080x1920.png",
+   "printable-card.pdf",
+   "all-examples.pdf"
+  ]
+ },
+ {
+  "id": "iim-01",
+  "title": "Lesson 1. The Five Numbers",
+  "body": "Five numbers tell you most of what's happening:\n\n- Show rate: calls held divided by calls booked\n- Offer rate: offers made divided by calls held\n- Close rate: closes divided by offers made\n- Cash per call: cash collected divided by calls held\n- Paid-in-full rate: paid-in-full sales divided by all sales\n\nTrack them weekly from your own calendar and CRM. None of them is hard to calculate. The hard part is tracking them every single week, including the weeks you'd rather not look. If your company tracks them differently, write down how. You want to compare the same thing every week, and a show rate that counts reschedules one week and ignores them the next will send you chasing a problem that isn't there.\n\nRead them together. One number alone can mislead. A high close rate with a low offer rate may mean you're only pitching the easy ones. A low close rate with a high paid-in-full rate may mean strong deals and thin volume.\n\nDo this now: calculate your five numbers for last week.",
+  "atts": [
+   "01-weekly-scoreboard.pdf",
+   "01-weekly-scoreboard-example.pdf"
+  ]
+ },
+ {
+  "id": "iim-02",
+  "title": "Lesson 2. Funnel Math and Revenue per Booked Call",
+  "body": "The five numbers connect. Multiply them and you get revenue per booked call:\n\nshow rate x offer rate x close rate x average cash per sale\n\nExample: 70% show x 80% offer x 30% close x $3,000 (example numbers) = $504 per booked call.\n\nThis number matters because it shows you where a small change pays the most, which is rarely where you'd guess if you were only looking at your close rate. Raise show rate from 70% to 80% and revenue per booked call goes to $576, without changing anything on the call.\n\nUse it to decide what to work on first. Most reps guess. Look for the stage furthest below your team's average. That's usually the most expensive leak.\n\nDo this now: work out your revenue per booked call and the one number that would move it most.",
+  "atts": [
+   "02-funnel-math-sheet.pdf",
+   "02-funnel-math-sheet-example.pdf"
+  ]
+ },
+ {
+  "id": "iim-03",
+  "title": "Lesson 3. Split Everything by Lead Source",
+  "body": "Averages hide problems. A rep can look average overall while closing 40% of referrals and 5% of cold ads.\n\nSplit your five numbers by lead source: paid ads, organic content, referrals, outbound, re-engaged leads. You don't need a huge sample. Even ten calls per source starts to show a pattern.\n\nWhat to look for:\n- One source with a much lower show rate usually points to how those leads are booked or what they were promised\n- One source with a low close rate may be a fit problem with that audience\n- If every source is low, look harder at the call\n\nWrite each split on your scoreboard. It's the fastest way to separate a skill problem from a lead problem, and if one source is dragging everything down, you've just saved yourself weeks of working on the wrong thing.\n\nDo this now: split last month's calls by lead source and write the five numbers for each.",
+  "atts": [
+   "03-lead-source-split.pdf",
+   "03-lead-source-split-example.pdf"
+  ]
+ },
+ {
+  "id": "iim-04",
+  "title": "Lesson 4. Walk the Conversion Map",
+  "body": "The Conversion Map has seven stages: lead quality, booking, show rate, qualification, close rate, collection and fulfillment.\n\nWalk each stage with your numbers and one question: is this stage healthy, and who owns it? Mark each one me, company or shared.\n\nA weak stage you own is a skill to build. A weak stage the company owns is a problem to raise, with numbers. A shared stage needs a conversation. Have it early, while the numbers are still small enough to fix without anyone getting defensive about them.\n\nWalk all seven, even the ones you think are fine. Most reps only look at close rate. The money often leaks earlier, at booking or shows, or later, at collection and refunds.\n\nDo this now: mark each of the seven stages healthy or weak, and me, company or shared.",
+  "atts": [
+   "04-conversion-map-check.pdf"
+  ]
+ },
+ {
+  "id": "iim-05",
+  "title": "Lesson 5. Skill Signals",
+  "body": "Compare yourself to the team on the same lead sources. When the leads are the same and the results aren't, that's the clearest signal you'll get. If others close the same leads and you don't, the gap is likely skill.\n\nSkill signals:\n- Your offer rate is low: you're losing them in Consulting or qualifying\n- Your close rate is low on qualified calls: look at the pitch, price presentation and objections\n- Your paid-in-full rate is low: look at how you present the payment menu\n- The same objection family keeps repeating\n\nBack it with evidence. Two recorded calls you've reviewed with the scoring sheet will tell you more than a week of wondering whether you're any good at this.\n\nA skill gap is good news. It's the part you control.\n\nDo this now: compare your numbers to the team average on one lead source and write what the gap suggests.",
+  "atts": [
+   "05-signal-sorter.pdf"
+  ]
+ },
+ {
+  "id": "iim-06",
+  "title": "Lesson 6. Lead and Show Signals",
+  "body": "Some problems start before you say hello. You can run a perfect call and still lose a buyer who never should have been booked, or who showed up with no idea why they were there.\n\nLead and show signals:\n- Show rate is low across reps, not only you\n- Applications are thin or don't match the offer\n- Buyers on calls don't know what they booked or why\n- Long gaps between booking and the call\n- One lead source falls apart while others hold\n\nThese belong to marketing, setting or booking. You didn't cause them. Your job is to raise them clearly: what you saw, the numbers, and one question.\n\nTwo ways to get this wrong: quietly absorb it and blame yourself, or complain about it without a single number to back you up. Both leave the problem exactly where it was.\n\nDo this now: list any lead or show signals in your last month and the number that backs each one.",
+  "atts": []
+ },
+ {
+  "id": "iim-07",
+  "title": "Lesson 7. Offer and Environment Signals",
+  "body": "Sometimes it really is the offer. Or the environment around it.\n\nOffer and environment signals:\n- Strong reps on the team all struggle at the same time\n- Buyers raise the same Fit or Trust objection no matter who's on the call\n- Refunds or chargebacks are high after the sale\n- The price, terms or promises changed recently\n- Pay rules or lead routing changed without explanation\n\nNone of these is yours to fix alone, and trying usually burns you out. They are yours to notice early and describe clearly, so the owner can decide. A rep who spots an offer problem with numbers is worth more to a good company.\n\nDo this now: write any offer or environment signal you've seen and who would need to hear it.",
+  "atts": []
+ },
+ {
+  "id": "iim-08",
+  "title": "Lesson 8. Build the Case: Your One-Page Diagnosis",
+  "body": "One page. Two minutes to read. Here's what goes on it:\n\n1. What I see: the numbers that changed, with dates\n2. Where it sits: the stage on the Conversion Map\n3. Who owns it: me, company or shared\n4. Evidence: the split by lead source and one or two examples\n5. What I'm doing about my part\n6. One question or request for the company\n\nKeep it calm and specific. Short sentences. Real numbers. No blame, no guessing. Label anything you're unsure of as a guess.\n\nA diagnosis report changes the conversation with your manager from \"I'm struggling\" to \"Here's what's happening and what I need.\"\n\nDo this now: write your one-page diagnosis report from your last month's numbers.",
+  "atts": [
+   "06-one-page-diagnosis.pdf",
+   "06-one-page-diagnosis-example.pdf"
+  ]
+ },
+ {
+  "id": "iim-09",
+  "title": "Lesson 9. Fix, Escalate, Adapt or Leave",
+  "body": "Every diagnosis ends with a decision:\n\n- Fix: it's your skill. Pick one thing and work on it for two weeks\n- Escalate: it's the company's. Send your diagnosis and ask one clear question\n- Adapt: it's shared or outside your control for now. Change what you can, like which leads you prioritize\n- Leave: the offer or environment is broken and nobody is fixing it\n\nThen keep score weekly, because a decision you don't track is just a mood. Your weekly scoreboard holds the five numbers, the split by source, and one line on what you're working on. Four weeks of it tells you whether the fix is working. One week tells you almost nothing.\n\nYour completion result is your weekly scoreboard and your one-page diagnosis report.\n\nDo this now: choose fix, escalate, adapt or leave, and set up your weekly scoreboard.",
+  "atts": [
+   "07-decision-card.pdf",
+   "07-decision-card-example.pdf"
+  ]
+ },
+ {
+  "id": "iim-10",
+  "title": "Is It Me or the Offer? complete",
+  "body": "You've finished Is It Me or the Offer?. You now have a weekly scoreboard and a one-page diagnosis.\n\nFill in the scoreboard every Friday for the next four weeks before you make a big call about the offer. One bad week is noise. Four weeks of the same pattern is something you can take to a manager.\n\nIf your diagnosis points at the offer, send the one-pager and ask your one question. Then post what you found in the free community, without company names, and ask the other reps what they'd decide.\n\n[Join the free community]",
+  "atts": []
+ }
+]
