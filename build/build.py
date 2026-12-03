@@ -1030,17 +1030,15 @@ body{background:#0B0B0B}
 
 <p class="lp-foot">&copy; <span data-year>2026</span> Close Culture · <a href="/refund/">All sales final</a> · <a href="/privacy/">Privacy</a></p>
 </div></div>
-<script>
-(function(){{var S=(window.CC_LINKS||{{}}).social||{{}};document.querySelectorAll("[data-social]").forEach(function(a){{var u=S[a.dataset.social];if(u){{a.href=u;a.hidden=false;a.target="_blank";a.rel="noopener"}}}})}})();
-</script>'''
+'''
     page("/links/", "Justin · Close Culture", body, "Courses, free downloads and the free community for setters and closers.", head_extra=head)
 
 def legal_pages():
     legal("/refund/", "Sales policy: all sales are final", [
       ("The short version", ["All Close Culture products are digital and delivered instantly. Because you get every lesson and download the moment you pay, all sales are final. The only refunds are the two cases below: a duplicate purchase, or an access problem on our side that we can't fix."]),
-      ("Before you buy", ["Each product page explains what's inside, who it's for and what it isn't. Read it and the FAQ first. If you have a question, email <a data-email data-subject=\"Question before buying\" href=\"#\"></a> before you buy and you'll get an answer."]),
-      ("If something isn't working", ['If you can\'t open your course or a download won\'t open, email <a data-email data-subject="Access problem" href="#"></a> and we\'ll fix it or resend your access. If it\'s a problem on our side that we can\'t fix, we\'ll refund you.']),
-      ("Duplicate purchases", ['If you accidentally buy the same product twice, email <a data-email data-subject="Duplicate purchase" href="#"></a> and we\'ll refund the duplicate.']),
+      ("Before you buy", ["Each product page explains what's inside, who it's for and what it isn't. Read it and the FAQ first. If you have a question, email <a data-email data-subject=\"Question before buying\" href=\"mailto:justin@closeculture.io\">justin@closeculture.io</a> before you buy and you'll get an answer."]),
+      ("If something isn't working", ['If you can\'t open your course or a download won\'t open, email <a data-email data-subject="Access problem" href="mailto:justin@closeculture.io">justin@closeculture.io</a> and we\'ll fix it or resend your access. If it\'s a problem on our side that we can\'t fix, we\'ll refund you.']),
+      ("Duplicate purchases", ['If you accidentally buy the same product twice, email <a data-email data-subject="Duplicate purchase" href="mailto:justin@closeculture.io">justin@closeculture.io</a> and we\'ll refund the duplicate.']),
       ("What this covers", ["Every course and digital product sold on closeculture.io. Platinum, when it opens inside the Close Culture community, follows the same policy."]),
     ], draft=False)
     legal("/terms/", "Terms of use", [
@@ -1048,12 +1046,12 @@ def legal_pages():
       ("Your access", ["When you buy a course, you get personal access to its lessons and downloads. Your access link is for you. Please don't share it, resell the material or post it publicly. We may end access that's being shared."]),
       ("No promises of results", ["Our courses teach skills and methods. We don't promise a job, placement, income, close rate or any other result. Your results depend on your offer, your company and the work you put in."]),
       ("Community and live sessions", ["The Close Culture community runs on Skool. Paid tiers inside it, and any live sessions, are described on their own pages when they open. Be respectful. We may remove anyone who harasses others or shares other members' information."]),
-      ("All sales are final", ['Because our products are digital and delivered instantly, all sales are final. See the <a href="/refund/">sales policy</a>.']),
+      ("All sales are final", ['Because our products are digital and delivered instantly, all sales are final, except a duplicate purchase or an access problem we can\'t fix. See the <a href="/refund/">sales policy</a>.']),
       ("Changes", ["We may update these terms. The date at the top shows the latest version."]),
-      ("Contact", ['Questions: <a data-email href="#"></a>.']),
+      ("Contact", ['Questions: <a data-email href="mailto:justin@closeculture.io">justin@closeculture.io</a>.']),
     ], draft=False)
     legal("/privacy/", "Privacy policy", [
-      ("Who we are", ["Close Culture is run by Justin Newsom in Columbus, Ohio. This page explains what personal information we collect, why, how long we keep it, and what you can ask us to do with it. Questions go to <a data-email data-subject=\"Privacy request\" href=\"#\"></a>."]),
+      ("Who we are", ["Close Culture is run by Justin Newsom in Columbus, Ohio. This page explains what personal information we collect, why, how long we keep it, and what you can ask us to do with it. Questions go to <a data-email data-subject=\"Privacy request\" href=\"mailto:justin@closeculture.io\">justin@closeculture.io</a>."]),
       ("What we collect", [
         "When you buy: Stripe collects your name, email and payment details to process the payment. We receive your name, email and what you bought. We never see or store your full card number.",
         "When you ask for a free download: your first name, your email, which download you asked for, and whether you said yes to marketing emails.",
@@ -1063,7 +1061,7 @@ def legal_pages():
         "When you visit the site: our host, Netlify, keeps basic technical logs, such as your IP address, browser type and the pages you opened, to keep the site running and secure. The forms on this site are run by GoHighLevel and checkout is run by Stripe, and both may use cookies to work properly. We don't run advertising trackers on this site."]),
       ("How we use it", [
         "To give you access to what you bought or downloaded, answer your questions, run the calls you book and let you into the community if you join.",
-        "Call recordings and Proof Sprint submissions are used only to review your work and give you feedback. We don't use them in marketing, share them in the community or show them to anyone else unless you give separate permission for that specific use. Please remove buyer names and other private details before you send anything.",
+        "Call recordings and Proof Sprint submissions are used only to review your work and give you feedback. We don't use them in marketing, share them in the community or show them to anyone else unless you give separate permission for that specific use. Please remove buyer names and other private details before you send anything. Only send a call recording you're allowed to share, where the other people on the call knew it was being recorded.",
         "We keep your name, email and what you bought or downloaded in our customer records so we can deliver it and follow up about it.",
         "Marketing emails only go to people who ticked the separate yes box on a free download form. Every marketing email has an unsubscribe link. If you didn't tick it, you'll only get the download and emails about something you bought or asked for.",
         "We don't sell your information or share it with anyone for their own marketing."]),
@@ -1078,7 +1076,7 @@ def legal_pages():
         "Course access and Skool membership: for as long as you have access. You can leave the community at any time.",
         "Course progress: only in your own browser, and you can clear it any time."]),
       ("Your choices", [
-        "Email <a data-email data-subject=\"Privacy request\" href=\"#\"></a> to ask what we hold about you, to correct it or to have it deleted. We'll reply within 30 days and do it, with one exception: payment and accounting records from Stripe have to be kept for seven years, so those stay until that period ends.",
+        "Email <a data-email data-subject=\"Privacy request\" href=\"mailto:justin@closeculture.io\">justin@closeculture.io</a> to ask what we hold about you, to correct it or to have it deleted. We'll reply within 30 days and do it, with one exception: payment and accounting records from Stripe have to be kept for seven years, so those stay until that period ends.",
         "You can stop marketing emails at any time with the unsubscribe link, or by replying to any email."]),
     ], draft=False)
     body = f'''<section class="sec" style="padding-top:64px"><div class="narrow">
