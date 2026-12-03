@@ -6,6 +6,7 @@
 window.CC_LINKS = {
   // Stripe Payment Links
   oaCheckout: "https://buy.stripe.com/aFabJ25HZeNW9FSf2DefC01",   // Offer Activation, $27
+  ptpCheckout: "https://buy.stripe.com/aFa6oI5HZfS0dW87AbefC07",   // Pitch to Paid, $27
   iimCheckout: "https://buy.stripe.com/cNi8wQ3zR9tC4ly6w7efC04",   // Is It Me or the Offer?, $27
   stcCheckout: "https://buy.stripe.com/aFa14oeev9tC4lyaMnefC05",   // Setter to Closer, $27
   lrrCheckout: "https://buy.stripe.com/aFa7sMeevaxGf0caMnefC03",   // Land the Right Role, $27

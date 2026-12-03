@@ -34,7 +34,7 @@ PRODUCTS = [
        tagk="INSIDE", tagv="10", tags="lessons, plus your Next-Move Plan", live=False),
   dict(slug="pitch-to-paid", num="09", title="Pitch to Paid", color="orange", price="$27",
        line="Go from what the buyer told you to cash collected on the call.",
-       tagk="INSIDE", tagv="10", tags="lessons, plus your Pitch to Paid Card", live=False),
+       tagk="INSIDE", tagv="10", tags="lessons, plus your Pitch to Paid Card", live=True),
   dict(slug="follow-up-and-recovery", num="10", title="Follow-Up and Recovery", color="orange", price="$27",
        line="Know what to send when a buyer goes quiet or misses the call.",
        tagk="INSIDE", tagv="10", tags="lessons, plus your Recovery Card", live=True),
@@ -861,7 +861,7 @@ def build_product(key):
     page(access, f"{name} | Your course", ab, f"Your {name} lessons.", noindex=True, head_extra=css)
     return access
 
-EXTRA_PRODUCTS = ["fu", "lrr", "iim", "stc"]
+EXTRA_PRODUCTS = ["fu", "lrr", "iim", "stc", "ptp"]
 
 # ======================================================================
 # LEGAL + CONTACT
