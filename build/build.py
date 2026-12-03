@@ -128,6 +128,11 @@ FOOTER = '''<footer class="site-footer"><div class="wrap">
 <p style="margin:0">Results vary and depend on your offer, your company and the work you put in. Nothing on this site promises a job, placement, income or close rate. Not affiliated with or endorsed by Skool. &copy; <span data-year>2026</span> Close Culture.</p>
 </div></footer>'''
 
+import hashlib as _h
+def _asset_v():
+    try: return _h.md5(open(os.path.join(SITE, "assets", "links.js"),"rb").read()+open(os.path.join(SITE, "assets", "site.css"),"rb").read()).hexdigest()[:8]
+    except Exception: return "1"
+ASSET_V = _asset_v()
 def page(path, title, body, desc="", active="", noindex=False, footer=True, head_extra=""):
     robots = '<meta name="robots" content="noindex, nofollow">' if noindex else ""
     doc = f'''<!DOCTYPE html>
@@ -146,7 +151,7 @@ def page(path, title, body, desc="", active="", noindex=False, footer=True, head
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 {head_extra}
 </head>
 <body>
@@ -155,7 +160,7 @@ def page(path, title, body, desc="", active="", noindex=False, footer=True, head
 {body}
 </main>
 {FOOTER if footer else ""}
-<script src="/assets/links.js"></script>
+<script src="/assets/links.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''
