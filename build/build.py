@@ -18,7 +18,7 @@ OA_ACCESS = f"/access/{OA_TOKEN}/"
 PLAT_LIVE = False   # Platinum opens once the Proof Sprint lessons are in Skool
 SKOOL = '<img src="/assets/skool-logo.png" alt="Skool" style="height:1em;width:auto;display:inline-block;vertical-align:-0.12em">'
 def skool_badge(size=22):
-    return f'<span style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;font-size:15px;font-weight:700;color:var(--ink2)">Free on <img src="/assets/skool-logo.png" alt="Skool" style="height:{size}px;width:auto"></span>'
+    return f'<span style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;font-size:16px;font-weight:700;color:var(--ink2)">Free on <img src="/assets/skool-logo.png" alt="Skool" style="height:{size}px;width:auto"></span>'
 
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
@@ -219,8 +219,8 @@ def homepage():
 <h2 class="h2">Same skill. Different first month.</h2>
 <p class="lede">Most owners think they have a rep problem. Most reps think they have a company problem. Sometimes both are partly right.</p>
 <div class="grid g2">
-<div class="box" style="background:var(--black);color:#F5F5F5;border:0"><div style="font-size:15px;font-weight:800;letter-spacing:.12em;color:#C9C9C9;margin-bottom:8px">REP A</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer on real leads.</p><p style="margin:0;font-size:18px;color:#C9C9C9">Strong closer. Learned the offer from a Slack thread and two recordings. No practice. First live call on day two.</p></div>
-<div class="box" style="background:var(--orange);color:#050505;border:0"><div style="font-size:15px;font-weight:800;letter-spacing:.12em;margin-bottom:8px">REP B</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer before the leads.</p><p style="margin:0;font-size:18px">Same skill. Studied the offer, the buyer and the objections. Role-played it first. Goes live once readiness is shown.</p></div>
+<div class="box" style="background:var(--black);color:#F5F5F5;border:0"><div style="font-size:16px;font-weight:800;letter-spacing:.12em;color:#C9C9C9;margin-bottom:8px">REP A</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer on real leads.</p><p style="margin:0;font-size:18px;color:#C9C9C9">Strong closer. Learned the offer from a Slack thread and two recordings. No practice. First live call on day two.</p></div>
+<div class="box" style="background:var(--orange);color:#050505;border:0"><div style="font-size:16px;font-weight:800;letter-spacing:.12em;margin-bottom:8px">REP B</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer before the leads.</p><p style="margin:0;font-size:18px">Same skill. Studied the offer, the buyer and the objections. Role-played it first. Goes live once readiness is shown.</p></div>
 </div>
 <p class="small" style="margin-top:14px">Illustration only. Not a client result or a promise of any outcome.</p>
 </div></section>
@@ -236,7 +236,7 @@ def homepage():
 <div><div class="t">Experienced</div><div class="d">Run the whole system, and know when to adapt, escalate, move on or level up.</div></div>
 </div></div>
 <div style="max-width:460px"><div class="box sand">
-<div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:12px"><span style="font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--ink2)">THE CONVERSION MAP</span><span class="small">Sample: a closer</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:12px"><span style="font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--ink2)">THE CONVERSION MAP</span><span class="small">Sample: a closer</span></div>
 {"".join(f'<div style="display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #DDD9D1"><span style="font-size:20px;{"font-weight:700" if o=="Own" else "color:var(--ink2)"}">{s}</span><span style="font-size:17px;{"font-weight:800;color:var(--deep)" if o=="Own" else "color:var(--ink2)"}">{o}</span></div>' for s,o in [("Lead","Report"),("Booking","Influence"),("Show","Influence"),("Qualification","Own"),("Close","Own"),("Collection","Own"),("Retention","Influence")])}
 </div></div>
 </div></section>
@@ -679,12 +679,12 @@ def oa_access():
 .portal{display:grid;grid-template-columns:300px 1fr;gap:40px;max-width:1180px;margin:0 auto;padding:40px 24px 96px}
 .side{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:16px}
 .side nav{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
-.side nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:600;line-height:1.35}
+.side nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:16px;font-weight:600;line-height:1.35}
 .side nav a:hover{background:var(--sand);color:var(--ink)}
 .side nav a.cur{background:var(--sand);color:var(--ink)}
 .side .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);margin-top:2px}
 .side a.done .dot{background:var(--orange);border-color:var(--orange)}
-.prog{font-size:14px;color:var(--muted);font-weight:600}
+.prog{font-size:15px;color:var(--muted);font-weight:600}
 .prog .bar{height:6px;background:var(--sand);border-radius:6px;margin-top:6px;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .2s}
 .lesson{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px;margin-bottom:24px;scroll-margin-top:90px}
@@ -924,7 +924,7 @@ def freebie_pages():
         page(f"/free/{f['slug']}/", f"Free {f['title']} | Close Culture", body, f["line"], active="courses")
 
 def f2_card(x):
-    return f'<a class="store-card" href="/free/{x["slug"]}/" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center">{card(x, eyebrow="Free download")}<div class="body"><h3>{esc(x["title"])}</h3><p class="muted" style="margin:0;font-size:16px">{esc(x["line"])}</p></div></a>'
+    return f'<a class="store-card" href="/free/{x["slug"]}/" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center">{card(x, eyebrow="Free download")}<div class="body"><h3>{esc(x["title"])}</h3><p class="muted" style="margin:0;font-size:18px">{esc(x["line"])}</p></div></a>'
 
 def community_page():
     def row(f, pill):
@@ -978,7 +978,7 @@ body{background:#0B0B0B}
 .lp-avatar img{width:100%;height:100%;object-fit:cover}
 .lp-avatar img.fb{width:70%;height:auto;object-fit:contain}
 .lp h1{text-align:center;font-size:26px;font-weight:900;margin:14px 0 4px;letter-spacing:-.01em}
-.lp .tag{text-align:center;color:var(--lp-muted);font-size:16px;margin:0 auto 18px;max-width:34ch}
+.lp .tag{text-align:center;color:var(--lp-muted);font-size:18px;margin:0 auto 18px;max-width:34ch}
 .lp-social{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
 .lp-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--lp-line);display:grid;place-items:center;color:var(--lp-ink);text-decoration:none;font-size:13px;font-weight:800}
 .lp-social a[hidden]{display:none}
@@ -989,7 +989,7 @@ body{background:#0B0B0B}
 .lk-thumb img{width:100%;height:100%;object-fit:cover}
 .lk-txt{display:flex;flex-direction:column;flex:1;min-width:0}
 .lk-txt b{font-size:17px;line-height:1.25}
-.lk-txt span{font-size:14px;color:var(--lp-muted);line-height:1.35;margin-top:2px}
+.lk-txt span{font-size:15px;color:var(--lp-muted);line-height:1.35;margin-top:2px}
 .lk-go{flex:none;color:var(--lp-accent)}
 .lk.hero-lk{flex-direction:column;align-items:stretch;padding:14px}
 .lk.hero-lk .gc{width:100%}
@@ -1018,7 +1018,7 @@ body{background:#0B0B0B}
 {btn("#", "Join the free community", "Seven free courses for reps on Skool", '<img src="/assets/skool-logo.png" alt="" style="object-fit:contain;padding:8px;background:#fff">', 'data-link="skool"', "orange")}
 
 <div class="lp-sec">New offer? Start with this</div>
-<a class="lk hero-lk" href="/offer-activation/">{card(oa)}<div class="row"><b>Offer Activation</b><span style="color:var(--lp-accent);font-weight:800">$27</span></div><span style="color:var(--lp-muted);font-size:14px;padding:0 4px">Get clear on a new offer in one page before your first call.</span></a>
+<a class="lk hero-lk" href="/offer-activation/">{card(oa)}<div class="row"><b>Offer Activation</b><span style="color:var(--lp-accent);font-weight:800">$27</span></div><span style="color:var(--lp-muted);font-size:15px;padding:0 4px">Get clear on a new offer in one page before your first call.</span></a>
 
 <div class="lp-sec">Free downloads</div>
 {"".join(btn(f"/free/{f['slug']}/", esc(f["title"]), esc(f["who"]), '<img src="/assets/cc-mark.png" alt="" style="object-fit:contain;padding:10px">') for f in FREEBIES)}
