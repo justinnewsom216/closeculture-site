@@ -52,3 +52,14 @@ export function randomId(bytes = 16) {
 export const SESSION_COOKIE = "cc_session";
 export const DEVICE_COOKIE = "cc_device";
 export const SESSION_DAYS = 30;
+
+// The signing key. Uses SESSION_SECRET if it's set, otherwise builds one from the Stripe and
+// HighLevel keys already saved in Netlify, so no extra key has to be created by hand.
+export async function signingSecret(get) {
+  const own = get("SESSION_SECRET");
+  if (own) return own;
+  const base = (get("STRIPE_SECRET_KEY") || "") + "|" + (get("GHL_TOKEN") || "");
+  if (base === "|") return "";
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode("cc-session|" + base)));
+  return b64url(digest);
+}

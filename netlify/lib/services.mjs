@@ -1,5 +1,6 @@
 // Stripe and HighLevel calls. Keys come only from Netlify environment variables.
 import { PRODUCTS } from "./products.mjs";
+import { signingSecret } from "./token.mjs";
 
 const GHL = "https://services.leadconnectorhq.com";
 
@@ -11,7 +12,7 @@ export const cfg = {
   stripeKey: () => env("STRIPE_SECRET_KEY"),
   ghlToken: () => env("GHL_TOKEN"),
   locationId: () => env("GHL_LOCATION_ID") || "mIy5fnzpCEgzqNV5FTeo",
-  secret: () => env("SESSION_SECRET"),
+  secret: () => signingSecret(env),
   site: () => env("SITE_URL") || "https://closeculture.io",
 };
 

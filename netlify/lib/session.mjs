@@ -6,7 +6,7 @@ import { PRODUCTS } from "./products.mjs";
 export const DEVICE_LIMIT = 3;
 
 export async function getSession(req) {
-  return verify(readCookie(req.headers.get("cookie"), SESSION_COOKIE), cfg.secret());
+  return verify(readCookie(req.headers.get("cookie"), SESSION_COOKIE), await cfg.secret());
 }
 
 export function json(data, status = 200, headers = {}) {
@@ -36,7 +36,7 @@ export async function completeLogin(req, email, key, name) {
   await recordDevice(email, device, name);
 
   const maxAge = SESSION_DAYS * 86400;
-  const token = await sign({ e: email, p: [...products], d: device, x: Math.floor(Date.now() / 1000) + maxAge }, cfg.secret());
+  const token = await sign({ e: email, p: [...products], d: device, x: Math.floor(Date.now() / 1000) + maxAge }, await cfg.secret());
   const headers = new Headers({ Location: PRODUCTS[key].accessPath, "Cache-Control": "no-store" });
   headers.append("Set-Cookie", cookie(SESSION_COOKIE, token, maxAge));
   headers.append("Set-Cookie", cookie(DEVICE_COOKIE, device, 400 * 86400));

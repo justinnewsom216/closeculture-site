@@ -7,7 +7,7 @@ import { PRODUCTS } from "../lib/products.mjs";
 
 export default async (req) => {
   const url = new URL(req.url);
-  const t = await verify(url.searchParams.get("t"), cfg.secret());
+  const t = await verify(url.searchParams.get("t"), await cfg.secret());
   if (!t || !PRODUCTS[t.p] || !t.n) return expired(url, t && t.p);
   const usedKey = "used:" + t.n;
   if (await getJSON(usedKey)) return expired(url, t.p);

@@ -27,7 +27,7 @@ export default async (req, context) => {
 
     const contact = await ghlContact(email, buyer.name);
     if (!contact) throw new Error("no contact");
-    const token = await sign({ e: email, p: key, n: randomId(), x: Math.floor(Date.now() / 1000) + 20 * 60 }, cfg.secret());
+    const token = await sign({ e: email, p: key, n: randomId(), x: Math.floor(Date.now() / 1000) + 20 * 60 }, await cfg.secret());
     const link = `${cfg.site()}/api/login/finish?t=${encodeURIComponent(token)}`;
     await ghlSendEmail(contact.id, `Your sign-in link for ${p.name}`, emailHtml(p.name, link));
     return json(SENT);

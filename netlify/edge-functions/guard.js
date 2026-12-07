@@ -1,14 +1,14 @@
 // Runs before every request under /access/. Lets a signed-in buyer through to their course,
 // sends everyone else to the sign-in page. Courses with guarded: false pass through unchanged.
 import { PRODUCTS, productForPath } from "../lib/products.mjs";
-import { verify, readCookie, SESSION_COOKIE } from "../lib/token.mjs";
+import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.mjs";
 
 export default async (request, context) => {
   const url = new URL(request.url);
   const key = productForPath(url.pathname);
   if (!key || !PRODUCTS[key].guarded) return context.next();
 
-  const secret = Netlify.env.get("SESSION_SECRET");
+  const secret = await signingSecret((k) => Netlify.env.get(k));
   const session = await verify(readCookie(request.headers.get("cookie"), SESSION_COOKIE), secret);
   if (session && Array.isArray(session.p) && session.p.includes(key)) {
     const res = await context.next();
