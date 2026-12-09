@@ -98,7 +98,8 @@ lessons.forEach((l, i) => {
 });
 
 // ---------- shared layout ----------
-const head = (title) => `<!DOCTYPE html>
+const TABS = [["/portal/", "Dashboard"], [`/portal/${course.slug}/`, "Core course"], ["/portal/checkin/", "Check-in"], ["/portal/numbers/", "Numbers"], ["/portal/calls/", "Call reviews"], ["/portal/room/", "Coaching room"]];
+const head = (title, active = "") => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -111,16 +112,15 @@ const head = (title) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
-<link rel="stylesheet" href="/assets/portal.css?v=1">
+<link rel="stylesheet" href="/assets/portal.css?v=2">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/portal/" aria-label="Coaching portal home"><img src="/assets/cc-mark.png" alt=""><span>CLOSE <b>CULTURE</b></span></a>
 <nav class="nav" aria-label="Portal">
-<a href="/portal/">Dashboard</a>
-<a href="/portal/${course.slug}/" class="hide-sm">Core course</a>
 <a class="btn btn-ghost" href="/api/logout">Sign out</a>
 </nav></div></header>
+<nav class="tabs" aria-label="Portal sections"><div class="wrap">${TABS.map(([href, label]) => `<a href="${href}"${href === active ? ' class="on" aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav>
 <main>`;
 
 const foot = (pageData) => `</main>
@@ -132,7 +132,8 @@ const foot = (pageData) => `</main>
   modules: course.modules.map((m) => ({ title: m.title, comingSoon: m.comingSoon || "" })),
   page: pageData || {},
 })};</script>
-<script src="/assets/portal.js?v=1"></script>
+<script src="/assets/portal.js?v=2"></script>
+<script src="/assets/portal-tools.js?v=1"></script>
 </body>
 </html>`;
 
@@ -182,7 +183,7 @@ for (const l of lessons) {
   const soon = !next && course.modules[l.mi].comingSoon
     ? `<div class="soon"><p class="eyebrow">Coming soon</p><p>${esc(course.modules[l.mi].comingSoon)} will be added here.</p></div>` : "";
 
-  write(`${course.slug}/${pad(l.n)}-${slugify(l.title)}`, `${head(l.title)}
+  write(`${course.slug}/${pad(l.n)}-${slugify(l.title)}`, `${head(l.title, `/portal/${course.slug}/`)}
 <div class="band"><div class="wrap"><p class="eyebrow">${esc(l.module)} &middot; Lesson ${l.n} of ${lessons.length} &middot; ${esc(l.time)}</p><h1>${esc(l.title)}</h1></div></div>
 <div class="portal">
 ${sidebar(l.id)}
@@ -209,7 +210,7 @@ const overview = course.modules.map((m, mi) => {
   const soon = m.comingSoon ? `<div class="lrow soonrow"><span class="dot"></span><span class="lt">${esc(m.comingSoon)}</span><span class="tm">Coming soon</span></div>` : "";
   return `<section class="card mod"><p class="eyebrow">${esc(m.title)}</p>${rows}${soon}</section>`;
 }).join("");
-write(course.slug, `${head(course.title)}
+write(course.slug, `${head(course.title, `/portal/${course.slug}/`)}
 <div class="band"><div class="wrap"><p class="eyebrow">Core course</p><h1>${esc(course.title)}</h1><p class="sub">${lessons.length} short videos covering discovery, the pitch and the objection frameworks. About ${Math.round(totalSec / 60)} minutes in total. Watch it in order once, then go back to the part you're working on.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start the course ${arrow}</a></p></div></div>
 <div class="wrap pagepad"><div class="prog wide"><span id="cc-prog-text">0 of ${lessons.length} done</span><div class="bar"><i id="cc-prog-bar"></i></div></div>${overview}</div>
 ${foot({ type: "overview" })}`);
@@ -219,32 +220,37 @@ const modCards = course.modules.map((m, mi) => {
   const ls = lessons.filter((l) => l.mi === mi);
   return `<a class="mcard" href="${ls[0].url}" data-module="${mi}"><p class="eyebrow">${esc(m.title.split(":")[0])}</p><p class="mname">${esc(m.title.split(":").slice(1).join(":").trim())}</p><p class="mcount"><span data-mcount="${mi}">0</span> of ${ls.length} done</p><div class="bar"><i data-mbar="${mi}"></i></div></a>`;
 }).join("");
-const next = [
-  ["Weekly check-in", "A short form before each call: your wins, where you got stuck and what you want to cover."],
-  ["Your numbers", "Log your weekly numbers and watch the trend over the program."],
-  ["Call reviews", "Upload your sales calls for review and see my notes next to each one."],
-  ["Your coaching room", "Your call recaps, recordings, coaching docs and action items in one private place."],
-].map(([t, d]) => `<div class="card later"><p class="eyebrow">Opening soon</p><h3>${t}</h3><p>${d}</p></div>`).join("");
+const live = `
+<div class="lgrid">
+<div class="card tile"><p class="eyebrow">Next call</p><div id="cc-t-next"><p class="muted">Not scheduled yet.</p></div></div>
+<a class="card tile" href="/portal/checkin/"><p class="eyebrow">Weekly check-in</p><div id="cc-t-checkin"><p class="muted">Loading...</p></div></a>
+<a class="card tile" href="/portal/numbers/"><p class="eyebrow">Your numbers</p><div id="cc-t-numbers"><p class="muted">Loading...</p></div></a>
+<a class="card tile" href="/portal/calls/"><p class="eyebrow">Call reviews</p><div id="cc-t-calls"><p class="muted">Loading...</p></div></a>
+</div>
+<div class="twocol">
+<section class="card"><p class="eyebrow">Your action items</p><div id="cc-t-actions"><p class="muted">Loading...</p></div><p class="more0"><a class="textlink" href="/portal/room/">Open your coaching room</a></p></section>
+<section class="card"><p class="eyebrow">Latest in your coaching room</p><div id="cc-t-room"><p class="muted">Loading...</p></div></section>
+</div>`;
 
-write("", `${head("Dashboard")}
+write("", `${head("Dashboard", "/portal/")}
 <div class="band"><div class="wrap dash-hero">
 <div><p class="eyebrow">Coaching portal</p><h1 id="cc-hello">Welcome back</h1><p class="sub" id="cc-next-line">Pick up where you left off.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start the course ${arrow}</a></p></div>
 <div class="ring" aria-label="Course progress"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle cx="60" cy="60" r="52" class="rfg" id="cc-ring"/></svg><div class="rtxt"><b id="cc-pct">0%</b><span>core course</span></div></div>
 </div></div>
 <div class="wrap pagepad">
+<h2 class="sect">This week</h2>
+${live}
 <h2 class="sect">${esc(course.title)}</h2>
 <div class="mgrid">${modCards}</div>
 <p class="more"><a class="textlink" href="/portal/${course.slug}/">See all ${lessons.length} lessons</a></p>
-<h2 class="sect">Coming to your portal</h2>
-<div class="lgrid">${next}</div>
 </div>
 ${foot({ type: "dashboard" })}`);
 
 // ---------- admin ----------
-write("admin", `${head("Admin")}
-<div class="band"><div class="wrap"><p class="eyebrow">Admin</p><h1>Client progress</h1><p class="sub">Only you can see this page. Each row is a client with portal access.</p></div></div>
+write("admin", `${head("Admin", "")}
+<div class="band"><div class="wrap"><p class="eyebrow">Admin</p><h1>Client progress</h1><p class="sub">Only you can see this page. Click a client to post recaps, action items and call reviews.</p></div></div>
 <div class="wrap pagepad">
-<section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Lessons done</th><th>Current module</th><th>Last lesson finished</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></section>
+<section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Course</th><th>Check-in this week</th><th>Latest numbers</th><th>Calls to review</th><th>Open actions</th><th>Next call</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
 <section class="card"><p class="eyebrow">Add a client</p><p>In GoHighLevel, add the tag <b>portal-client</b> to their contact. Then send them <b>closeculture.io/login/?p=cp</b>. They type their email and get a one-time sign-in link.</p></section>
 <section class="card"><p class="eyebrow">Script check from the last build</p>
 ${issues.length ? `<p><b>${issues.length} thing${issues.length > 1 ? "s" : ""} to look at:</b></p><ul>${issues.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "<p>No problems found in the script text.</p>"}
@@ -252,6 +258,98 @@ ${issues.length ? `<p><b>${issues.length} thing${issues.length > 1 ? "s" : ""} t
 </section>
 </div>
 ${foot({ type: "admin" })}`);
+
+
+// ---------- client tool pages ----------
+write("checkin", `${head("Weekly check-in", "/portal/checkin/")}
+<div class="band"><div class="wrap"><p class="eyebrow">Weekly check-in</p><h1>Before your next call</h1><p class="sub">Three quick answers so we spend the call on what matters. Fill it in a day before your session.</p></div></div>
+<div class="wrap pagepad narrowish">
+<p class="status" id="cc-ci-status"></p>
+<form class="card form" id="cc-ci-form">
+<label>What went well this week?<textarea name="wins" rows="3" maxlength="1500"></textarea></label>
+<label>Where did you get stuck?<textarea name="stuck" rows="3" maxlength="1500"></textarea></label>
+<label>What do you want to cover on our call?<textarea name="cover" rows="3" maxlength="1500"></textarea></label>
+<label>How was your week, from 1 to 10?<select name="score"><option value="">Pick one</option>${[1,2,3,4,5,6,7,8,9,10].map((n) => `<option>${n}</option>`).join("")}</select></label>
+<p class="err" id="cc-ci-err" role="alert"></p>
+<button class="btn" type="submit">Send my check-in</button>
+</form>
+<h2 class="sect">Past check-ins</h2>
+<div id="cc-ci-list"><p class="muted">Loading...</p></div>
+</div>
+${foot({ type: "checkin" })}`);
+
+write("numbers", `${head("Your numbers", "/portal/numbers/")}
+<div class="band"><div class="wrap"><p class="eyebrow">Your numbers</p><h1>Track your week</h1><p class="sub">Log your numbers once a week. Leave a box empty if it doesn't apply. Rates are worked out from your own entries.</p></div></div>
+<div class="wrap pagepad">
+<form class="card form numform" id="cc-num-form">
+<label class="wk">Week starting<select name="week" id="cc-num-week"></select></label>
+<label>Conversations<input name="conversations" inputmode="decimal"></label>
+<label>Calls booked<input name="booked" inputmode="decimal"></label>
+<label>Shows<input name="shows" inputmode="decimal"></label>
+<label>Closes<input name="closes" inputmode="decimal"></label>
+<label>Cash collected ($)<input name="cash" inputmode="decimal"></label>
+<div class="fullrow"><p class="err" id="cc-num-err" role="alert"></p><button class="btn" type="submit">Save this week</button> <span class="status inline" id="cc-num-status"></span></div>
+</form>
+<section class="card"><p class="eyebrow">Cash collected by week</p><div id="cc-num-chart" class="chart"><p class="muted">Your chart shows up after your first week.</p></div></section>
+<section class="card"><p class="eyebrow">Every week</p><div class="tablewrap"><table class="atable"><thead><tr><th>Week</th><th>Conversations</th><th>Booked</th><th>Shows</th><th>Show rate</th><th>Closes</th><th>Close rate</th><th>Cash</th></tr></thead><tbody id="cc-num-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
+</div>
+${foot({ type: "numbers" })}`);
+
+write("calls", `${head("Call reviews", "/portal/calls/")}
+<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Send a call for review</h1><p class="sub">Paste the link to a sales call recording (Fathom, Zoom, Loom or Google Drive). Your review notes show up here.</p></div></div>
+<div class="wrap pagepad narrowish">
+<form class="card form" id="cc-call-form">
+<label>Call name<input name="title" maxlength="120" placeholder="For example: Maria, Dec 9"></label>
+<label>Recording link<input name="link" maxlength="500" placeholder="https://"></label>
+<label>Anything you want me to look at? (optional)<textarea name="notes" rows="3" maxlength="1500"></textarea></label>
+<p class="err" id="cc-call-err" role="alert"></p>
+<button class="btn" type="submit">Send for review</button> <span class="status inline" id="cc-call-status"></span>
+</form>
+<p class="small muted">Make sure the link opens for anyone who has it, or for justin@closeculture.io.</p>
+<h2 class="sect">Your calls</h2>
+<div id="cc-call-list"><p class="muted">Loading...</p></div>
+</div>
+${foot({ type: "calls" })}`);
+
+write("room", `${head("Coaching room", "/portal/room/")}
+<div class="band"><div class="wrap"><p class="eyebrow">Coaching room</p><h1>Your private room</h1><p class="sub">Your next call, your action items, call recaps, recordings and coaching docs. Only you and Justin can see this.</p></div></div>
+<div class="wrap pagepad">
+<div class="twocol">
+<section class="card"><p class="eyebrow">Next call</p><div id="cc-room-next"><p class="muted">Loading...</p></div></section>
+<section class="card"><p class="eyebrow">Action items</p><div id="cc-room-actions"><p class="muted">Loading...</p></div></section>
+</div>
+<h2 class="sect">Recaps, recordings and docs</h2>
+<div id="cc-room-items"><p class="muted">Loading...</p></div>
+</div>
+${foot({ type: "room" })}`);
+
+write("admin/client", `${head("Client", "")}
+<div class="band"><div class="wrap"><p class="eyebrow"><a href="/portal/admin/" class="bandlink">All clients</a></p><h1 id="cc-ac-name">Client</h1><p class="sub" id="cc-ac-sub">Loading...</p></div></div>
+<div class="wrap pagepad">
+<p class="err" id="cc-ac-err" role="alert"></p>
+<div class="twocol">
+<section class="card"><p class="eyebrow">Next call</p>
+<form class="form" id="cc-ac-next"><label>Date and time<input type="datetime-local" name="at"></label><label>Meeting or booking link<input name="link" placeholder="https://"></label><label>Note (optional)<input name="note" maxlength="200"></label><button class="btn" type="submit">Save next call</button> <span class="status inline"></span></form></section>
+<section class="card"><p class="eyebrow">Action items</p>
+<form class="form inlineform" id="cc-ac-action"><input name="text" maxlength="300" placeholder="New action item"><button class="btn" type="submit">Add</button></form>
+<div id="cc-ac-actions"></div></section>
+</div>
+<section class="card"><p class="eyebrow">Post to their coaching room</p>
+<form class="form" id="cc-ac-room">
+<div class="row2"><label>Type<select name="type"><option value="recap">Call recap</option><option value="recording">Recording</option><option value="doc">Coaching doc</option><option value="note">Note</option></select></label><label>Title<input name="title" maxlength="120" placeholder="For example: Call 3 recap"></label></div>
+<label>Link (optional)<input name="link" placeholder="https:// (Fathom share link, Google Doc, PDF)"></label>
+<label>Text (optional)<textarea name="body" rows="5" maxlength="4000" placeholder="Summary, what we covered, what to do next"></textarea></label>
+<button class="btn" type="submit">Post to room</button> <span class="status inline"></span>
+</form>
+<div id="cc-ac-roomlist"></div></section>
+<section class="card"><p class="eyebrow">Calls sent for review</p><div id="cc-ac-calls"></div></section>
+<div class="twocol">
+<section class="card"><p class="eyebrow">Check-ins</p><div id="cc-ac-checkins"></div></section>
+<section class="card"><p class="eyebrow">Numbers</p><div class="tablewrap"><table class="atable"><thead><tr><th>Week</th><th>Conv.</th><th>Booked</th><th>Shows</th><th>Closes</th><th>Cash</th></tr></thead><tbody id="cc-ac-numbers"></tbody></table></div></section>
+</div>
+<section class="card"><p class="eyebrow">Core course</p><div id="cc-ac-course"></div></section>
+</div>
+${foot({ type: "adminClient" })}`);
 
 fs.writeFileSync(path.join(SRC, "last-build-report.txt"), [
   `Built ${lessons.length} lessons from ${course.doc}`,

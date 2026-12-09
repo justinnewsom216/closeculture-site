@@ -89,3 +89,70 @@ details summary{cursor:pointer;font-weight:700;margin-top:10px}
 .pfoot{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
 .pfoot p{margin:0}
 @media(max-width:900px){.portal{grid-template-columns:1fr}.side{position:static;max-height:none}.lesson{padding:24px}.ring{width:130px;height:130px}}
+
+/* tabs */
+.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:69px;z-index:19}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:13px 14px;font-size:15px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--orange)}
+.side{top:130px}
+
+/* tiles and lists */
+.tile{display:block;text-decoration:none;color:var(--ink);margin:0;transition:border-color .15s}
+a.tile:hover{border-color:var(--orange);color:var(--ink)}
+.big{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.25;color:var(--ink)}
+.big.ok{color:#2e7d4f}
+.muted{color:var(--soft);margin:0}
+.small{font-size:14px}
+.small0{margin-bottom:4px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.twocol .card{margin:0}
+.more0{margin:14px 0 0}
+.pagepad .twocol + .sect,.pagepad .twocol + .card{margin-top:28px}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:16px}
+.todo input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:2px solid var(--line2);border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.todo input:checked{background:var(--orange);border-color:var(--orange)}
+.todo input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:disabled{cursor:default}
+.todo .isdone span{color:var(--soft);text-decoration:line-through}
+.item h3{margin:0 0 8px;font-size:20px;font-weight:800}
+.item .body{color:var(--ink2);font-size:16px;line-height:1.65;margin-bottom:10px}
+.item p{font-size:16px}
+.review{background:#FFF7F0;border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:12px 16px;font-size:16px;margin-top:10px}
+.review .eyebrow{font-size:12px;margin-bottom:6px}
+.pill{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--muted);margin:6px 0 0}
+.pill.ok{background:#EAF6EE;color:#2e7d4f}
+.pill.warn{background:#FFF0E3;color:var(--deep)}
+.linkbtn{background:none;border:0;padding:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.btn-sm{font-size:15px;padding:9px 16px;min-height:38px}
+.btn[disabled]{opacity:.6;pointer-events:none}
+
+/* forms */
+.narrowish{max-width:780px}
+.form label{display:block;font-weight:700;font-size:15px;margin:0 0 16px;color:var(--ink)}
+.form input,.form textarea,.form select{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-size:16px;font-weight:500;border:1.5px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink)}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--orange)}
+.form textarea{resize:vertical}
+.numform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 16px}
+.numform .wk{grid-column:1/-1;max-width:320px}
+.numform .fullrow{grid-column:1/-1}
+.row2{display:grid;grid-template-columns:200px 1fr;gap:16px}
+.inlineform{display:flex;gap:10px;margin-bottom:10px}
+.inlineform input{margin-top:0}
+.err{color:#b3412b;font-weight:700;margin:0 0 12px;min-height:0}
+.err:empty{display:none}
+.status{color:#2e7d4f;font-weight:700;margin:0 0 14px}
+.status:empty{display:none}
+.status.inline{display:inline;margin-left:10px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cv{font-size:12px;font-weight:700;fill:var(--ink2)}
+.chart .cl{font-size:12px;fill:var(--soft)}
+.bandlink{color:var(--orange);text-decoration:none}
+.lessonsdone{columns:2;padding-left:20px;font-size:15px}
+.lessonsdone li{color:var(--soft)}
+.lessonsdone li.isdone{color:var(--ink);font-weight:600}
+@media(max-width:900px){.twocol,.row2{grid-template-columns:1fr}.lessonsdone{columns:1}.tabs{top:61px}}

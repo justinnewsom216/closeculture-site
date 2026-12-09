@@ -80,25 +80,4 @@
       if (lic && s.email) lic.textContent = "Private coaching portal. Signed in as " + s.email + ". Please don't share your access.";
     });
 
-  if (C.page.type === "admin") {
-    fetch("/api/portal/admin", { credentials: "same-origin" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var tb = $("#cc-admin-rows");
-        if (!tb) return;
-        if (!d || !d.ok) { tb.innerHTML = '<tr><td colspan="5">Couldn\'t load clients. Sign in with your admin email.</td></tr>'; return; }
-        if (!d.clients.length) { tb.innerHTML = '<tr><td colspan="5">No clients have signed in yet.</td></tr>'; return; }
-        var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-        var byId = {}; C.lessons.forEach(function (l) { byId[l.id] = l; });
-        var when = function (t) { if (!t) return "Never"; var d2 = (Date.now() - t) / 86400000; return d2 < 1 ? "Today" : d2 < 2 ? "Yesterday" : Math.floor(d2) + " days ago"; };
-        tb.innerHTML = d.clients.map(function (c) {
-          var ids = Object.keys(c.done || {}), n = ids.filter(function (k) { return byId[k]; }).length;
-          var last = ids.sort(function (a, b) { return c.done[b] - c.done[a]; })[0];
-          var nl = C.lessons.filter(function (l) { return !(c.done || {})[l.id]; })[0];
-          var mod = nl ? C.modules[nl.mi].title : "Finished";
-          var pct = Math.round((n / C.lessons.length) * 100);
-          return "<tr><td>" + esc(c.email) + "</td><td><span class=\"bar mini\"><i style=\"width:" + pct + "%\"></i></span>" + n + " of " + C.lessons.length + "</td><td>" + esc(mod) + "</td><td>" + (last && byId[last] ? esc(byId[last].title) : "None yet") + "</td><td>" + when(c.lastSeen) + "</td></tr>";
-        }).join("");
-      });
-  }
 })();

@@ -18,3 +18,14 @@ The build never rewrites your wording. If it spots an em dash, the word "rubric"
 ## Adding a video
 
 Open `core-course/course.json`, find the lesson, and paste the share link into its `"video"` field. YouTube, Vimeo, Loom and direct .mp4 links all work.
+
+## Running your clients from the admin page
+
+Open closeculture.io/portal/admin/ and click a client's email. On their page you can:
+- Set their next call: date, time, meeting link and a short note. It shows on their dashboard.
+- Add action items. They tick them off on their side.
+- Post to their coaching room: call recaps, Fathom recording links, coaching docs or notes.
+- Write reviews on calls they send you.
+- Read their check-ins, weekly numbers and course progress.
+
+A client shows up on the admin page after their first sign-in.
