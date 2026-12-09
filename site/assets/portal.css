@@ -171,3 +171,11 @@ a.tile:hover{border-color:var(--orange);color:var(--ink)}
 .ccard .mcount{margin-top:14px}
 .item .video{margin:4px 0 14px}
 [hidden]{display:none !important}
+.vmod{margin:18px 0 6px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.vmod:first-of-type{margin-top:4px}
+.vrow{display:flex;gap:10px;align-items:flex-end;padding:10px 0;border-top:1px solid var(--line)}
+.vrow label{flex:1;margin:0;font-weight:700;font-size:15px}
+.vrow .vt{display:block;margin-bottom:6px}
+.vrow input{width:100%;padding:10px 12px;font:inherit;font-size:15px;border:1.5px solid var(--line2);border-radius:10px}
+.vrow input:focus{outline:none;border-color:var(--orange)}
+.vlink{display:flex;align-items:center;justify-content:center;height:100%;position:absolute;inset:0}

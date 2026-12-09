@@ -1,6 +1,6 @@
 // Written by tools/build-portal.mjs. Shown only on the admin page.
 export const SCRIPT_REPORT = {
-  "builtAt": "2026-12-09T14:01:00.532Z",
+  "builtAt": "2026-12-09T14:06:39.534Z",
   "issues": [],
   "notes": [
     "B2C Sales Process Core Course, Video 1: hid a note marked [Justin to confirm]: \"I’ve trained 50+ reps on this. [Justin to confirm before use]\"",

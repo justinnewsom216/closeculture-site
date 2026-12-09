@@ -107,6 +107,25 @@
 
   paint();
 
+  // Lesson videos added from the admin page (no deploy needed)
+  var slot = $("[data-video-slot]");
+  if (slot) {
+    fetch("/api/portal/videos", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var u = d && d.videos && d.videos[slot.getAttribute("data-video-slot")];
+        if (!u || !/^https:\/\//.test(u)) return;
+        var m, src = null;
+        if ((m = u.match(/youtu\.be\/([\w-]+)/)) || (m = u.match(/youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)([\w-]+)/))) src = "https://www.youtube-nocookie.com/embed/" + m[1];
+        else if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/))) src = "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] : "");
+        else if ((m = u.match(/loom\.com\/(?:share|embed)\/(\w+)/))) src = "https://www.loom.com/embed/" + m[1];
+        slot.classList.remove("empty");
+        if (/\.mp4(\?|$)/i.test(u)) slot.innerHTML = '<video controls preload="metadata" src="' + esc(u) + '"></video>';
+        else if (src) slot.innerHTML = '<iframe src="' + esc(src) + '" title="Lesson video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        else slot.innerHTML = '<div class="vlink"><a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">Watch the video</a></div>';
+      });
+  }
+
   fetch("/api/portal/state", { credentials: "same-origin" })
     .then(function (r) { return r.json().catch(function () { return null; }); })
     .then(function (s) {

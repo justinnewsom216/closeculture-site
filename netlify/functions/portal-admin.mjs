@@ -4,6 +4,7 @@ import { getJSON, setJSON } from "../lib/store.mjs";
 import { getSession, json, normEmail } from "../lib/session.mjs";
 import { adminEmails } from "../lib/products.mjs";
 import { SCRIPT_REPORT } from "../lib/script-report.mjs";
+import { COURSES } from "../lib/portal-courses.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
 
 const ROOM_TYPES = ["recap", "video", "recording", "doc", "note"];
@@ -13,6 +14,21 @@ export default async (req) => {
   if (!s || !adminEmails((k) => process.env[k]).includes(s.e)) return json({ ok: false }, 403);
   const url = new URL(req.url);
   const idx = (await getJSON("portal:clients")) || [];
+
+  // Course videos: one link per lesson, saved without a deploy.
+  if (url.searchParams.get("videos") === "1") {
+    const videos = (await getJSON("portal:videos")) || {};
+    if (req.method === "GET") return json({ ok: true, videos });
+    let vb = {};
+    try { vb = await req.json(); } catch { return json({ ok: false }, 400); }
+    const lesson = String(vb.lesson || "");
+    if (!COURSES.some((c) => c.lessons.includes(lesson))) return json({ ok: false, message: "That lesson doesn't exist." }, 400);
+    const link = cleanLink(vb.link);
+    if (link === null) return json({ ok: false, message: "Paste a link that starts with https://" }, 400);
+    if (link) videos[lesson] = link; else delete videos[lesson];
+    await setJSON("portal:videos", videos);
+    return json({ ok: true, videos });
+  }
 
   if (req.method === "GET" && !url.searchParams.get("e")) {
     const week = weekOf();

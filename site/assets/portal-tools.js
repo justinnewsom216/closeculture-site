@@ -206,6 +206,25 @@
     });
   }
 
+  // ---------- admin: course videos ----------
+  if (type === "adminVideos") {
+    var vurl = "/api/portal/admin?videos=1";
+    api(vurl).then(function (r) {
+      if (!r.ok) { $("#cc-v-err").textContent = "Couldn't load the videos. Sign in with your admin email."; return; }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-vlesson]"), function (f) {
+        var id = f.getAttribute("data-vlesson");
+        f.elements.link.value = r.videos[id] || "";
+        f.addEventListener("submit", function (e) {
+          e.preventDefault(); $("#cc-v-err").textContent = "";
+          api(vurl, { lesson: id, link: f.elements.link.value }).then(function (x) {
+            if (!x.ok) { $("#cc-v-err").textContent = x.message || "Couldn't save. Try again."; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+            flash(f.querySelector(".status"), f.elements.link.value ? "Saved" : "Removed");
+          });
+        });
+      });
+    });
+  }
+
   // ---------- admin client page ----------
   if (type === "adminClient") {
     var email = new URLSearchParams(location.search).get("e") || "";

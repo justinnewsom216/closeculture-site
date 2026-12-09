@@ -17,7 +17,9 @@ Every client's coaching room, check-ins, numbers, call reviews and action items 
 
 ## Adding videos (the only thing left for the core course)
 
-Open `core-course/course.json`, find the lesson, and paste the video's share link into its `"video"` field. YouTube, Vimeo, Loom and direct .mp4 links all play inside the lesson. Save it on GitHub and the site rebuilds on its own.
+Go to closeculture.io/portal/admin/videos/. Every lesson has a box. Paste the video's share link and press Save. It shows up for clients right away. Clear the box and save to take a video down.
+
+YouTube (unlisted), Vimeo, Loom and direct .mp4 links all play inside the lesson. Nothing gets redeployed, so adding videos uses none of your Netlify credits.
 
 ## Posting something for one client
 
@@ -28,6 +30,10 @@ Open closeculture.io/portal/admin/, click the client, and use "Post to their coa
 Rule of thumb: if it's for one client, post it in their room. If more than one client needs it, make it a lesson in a course.
 
 The portal locks the pages. An unlisted video link still plays for anyone who has the link itself. For tighter control, use Vimeo and limit playback to closeculture.io.
+
+## Netlify credits
+
+The free Netlify plan gives 300 credits a month. Each live deploy uses about 15. Uploading a new scripts doc or adding a course is a deploy. Adding videos, posting to rooms and everything clients do are not.
 
 ## Updating the core course scripts
 

@@ -204,7 +204,7 @@ for (const { course, lessons } of built) {
     const next = lessons[l.idx + 1];
     const video = l.video
       ? `<div class="video">${embed(l.video)}</div>`
-      : `<div class="video empty"><div><p class="vtag">Video</p><p class="vmsg">Video coming soon</p><p class="vsub">For now, read the written version below.</p></div></div>`;
+      : `<div class="video empty" data-video-slot="${l.id}"><div><p class="vtag">Video</p><p class="vmsg">Video coming soon</p><p class="vsub">For now, read the written version below.</p></div></div>`;
     const body = l.body || `<p>This lesson's written version isn't ready yet.</p>`;
     const nextBtn = next
       ? `<a class="btn" href="${next.url}" data-done="${l.id}">Mark done and continue ${arrow}</a>`
@@ -284,6 +284,7 @@ write("admin", `${head("Admin", "")}
 <div class="wrap pagepad">
 <section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Courses</th><th>Check-in this week</th><th>Latest numbers</th><th>Calls to review</th><th>Open actions</th><th>Next call</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
 <section class="card"><p class="eyebrow">Add a client</p><p>In GoHighLevel, add the tag <b>portal-client</b> to their contact, plus <b>portal-rep</b> or <b>portal-founder</b> for the courses they should see. No track tag means rep. Then send them <b>closeculture.io/login/?p=cp</b>. They type their email and get a one-time sign-in link.</p><p>To end someone's access, remove <b>portal-client</b>. They're signed out the next time they open the portal.</p></section>
+<section class="card"><p class="eyebrow">Course videos</p><p>Paste a video link for each lesson as you film them. It shows up for clients right away.</p><p><a class="btn btn-sm" href="/portal/admin/videos/">Add course videos</a></p></section>
 <section class="card" id="cc-script-check"><p class="eyebrow">Script check from the last build</p><p class="muted">Loading...</p></section>
 </div>
 ${foot({ type: "admin" })}`);
@@ -380,6 +381,15 @@ write("admin/client", `${head("Client", "")}
 </div>
 ${foot({ type: "adminClient" })}`);
 
+
+
+// ---------- admin: course videos ----------
+const vidRows = built.map(({ course, lessons }) => `<section class="card"><p class="eyebrow">${esc(course.title)}</p>${course.modules.map((m, mi) => `<p class="vmod">${esc(m.title)}</p>` + lessons.filter((l) => l.mi === mi).map((l) =>
+  `<form class="vrow" data-vlesson="${l.id}"><label><span class="vt">${esc(l.title)} <span class="muted">${esc(l.time)}</span></span><input name="link" placeholder="Loom, Vimeo, YouTube or .mp4 link" value=""></label><button class="btn btn-sm" type="submit">Save</button><span class="status inline"></span></form>`).join("")).join("")}</section>`).join("");
+write("admin/videos", `${head("Course videos", "")}
+<div class="band"><div class="wrap"><p class="eyebrow"><a href="/portal/admin/" class="bandlink">Admin</a></p><h1>Course videos</h1><p class="sub">Paste the link for each lesson and press Save. Clients see it right away. Clear a box and save to take a video down.</p></div></div>
+<div class="wrap pagepad narrowish"><p class="err" id="cc-v-err" role="alert"></p>${vidRows}</div>
+${foot({ type: "adminVideos" })}`);
 
 // ---------- server files ----------
 fs.writeFileSync(path.join(ROOT, "netlify", "lib", "portal-courses.mjs"), `// Written by tools/build-portal.mjs. Which lessons belong to which course, and which tracks can see it.\nexport const COURSES = ${JSON.stringify(built.map(({ course, lessons }) => ({ slug: course.slug, title: course.title, tracks: course.tracks, lessons: lessons.map((l) => l.id) })), null, 2)};\n`);
