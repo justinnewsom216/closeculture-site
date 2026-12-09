@@ -5,6 +5,10 @@ export async function touchClient(email) {
   const k = "portal:user:" + email;
   const rec = (await getJSON(k)) || { email, done: {}, firstSeen: Date.now() };
   rec.lastSeen = Date.now();
+  if (!rec.nameSet) {
+    const n = await getJSON("portal:name:" + email);
+    if (n) rec.name = n;
+  }
   const idx = (await getJSON("portal:clients")) || [];
   if (!idx.includes(email)) { idx.push(email); await setJSON("portal:clients", idx); }
   return rec;

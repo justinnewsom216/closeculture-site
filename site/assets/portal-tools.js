@@ -177,7 +177,7 @@
       tb.innerHTML = d.clients.map(function (c) {
         var n = Object.keys(c.done || {}).filter(function (k) { return ids[k]; }).length, pct = Math.round((n / total) * 100);
         var ln = c.lastNumbers ? (c.lastNumbers.cash != null ? money(c.lastNumbers.cash) : val(c.lastNumbers.closes) + " closes") + ' <span class="muted">(' + wk(c.lastNumbers.week) + ")</span>" : '<span class="muted">None</span>';
-        return '<tr><td><a class="textlink" href="/portal/admin/client/?e=' + encodeURIComponent(c.email) + '">' + esc(c.email) + "</a></td>" +
+        return '<tr><td><a class="textlink" href="/portal/admin/client/?e=' + encodeURIComponent(c.email) + '">' + esc(c.name || c.email) + "</a>" + (c.name ? '<br><span class="muted small">' + esc(c.email) + "</span>" : "") + "</td>" +
           '<td><span class="bar mini"><i style="width:' + pct + '%"></i></span>' + n + "/" + total + "</td>" +
           "<td>" + (c.checkinThisWeek ? '<span class="pill ok">Sent</span>' : '<span class="pill">Not yet</span>') + "</td>" +
           "<td>" + ln + "</td><td>" + (c.callsWaiting ? '<span class="pill warn">' + c.callsWaiting + "</span>" : "0") + "</td><td>" + c.openActions + "</td>" +
@@ -207,6 +207,7 @@
         var n = C.lessons.filter(function (l) { return done[l.id]; }).length;
         $("#cc-ac-course").innerHTML = "<p>" + n + " of " + C.lessons.length + ' lessons done.</p><ul class="lessonsdone">' + C.lessons.map(function (l) { return '<li class="' + (done[l.id] ? "isdone" : "") + '">' + esc(l.title) + "</li>"; }).join("") + "</ul>";
         $("#cc-ac-sub").textContent = "Last seen: " + ago(lastSeen);
+        if ($("#cc-ac-email").textContent) $("#cc-ac-sub").textContent = " \u00b7 Last seen: " + ago(lastSeen);
       }
       bindAdmin();
     };
@@ -223,7 +224,16 @@
       Array.prototype.forEach.call(document.querySelectorAll("[data-review]"), function (f) { f.onsubmit = function (e) { e.preventDefault(); post({ action: "review", id: f.getAttribute("data-review"), text: f.elements.text.value }, f.querySelector(".status")); }; });
     };
     $("#cc-ac-name").textContent = email || "Client";
-    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } draw(r.data, r.done, r.lastSeen); });
+    var showName = function (name) {
+      $("#cc-ac-name").textContent = name || email;
+      $("#cc-ac-email").textContent = name ? email : "";
+      $("#cc-ac-nameform").elements.name.value = name || "";
+    };
+    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } showName(r.name); draw(r.data, r.done, r.lastSeen); });
+    $("#cc-ac-nameform").addEventListener("submit", function (e) {
+      e.preventDefault(); var f = e.target;
+      api(url, { action: "setName", name: f.elements.name.value }).then(function (r) { if (r.ok) { showName(r.name); flash(f.querySelector(".status"), "Saved"); } });
+    });
     $("#cc-ac-next").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target, b = formData(f); b.action = "nextCall"; if (b.at) b.at = new Date(b.at).toISOString(); post(b, f.querySelector(".status")); });
     $("#cc-ac-action").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target; post({ action: "actionAdd", text: f.elements.text.value }).then(function (r) { if (r) f.reset(); }); });
     $("#cc-ac-room").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target, b = formData(f); b.action = "roomAdd"; post(b, f.querySelector(".status")).then(function (r) { if (r) f.reset(); }); });

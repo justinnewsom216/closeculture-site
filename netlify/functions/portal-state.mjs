@@ -8,7 +8,7 @@ export default async (req) => {
   if (!s || !s.p.includes("cp")) return json({ ok: false }, 401);
   const rec = await touchClient(s.e);
   await setJSON("portal:user:" + s.e, rec);
-  return json({ ok: true, email: s.e, done: rec.done });
+  return json({ ok: true, email: s.e, name: rec.name || "", done: rec.done });
 };
 
 export const config = { path: "/api/portal/state" };

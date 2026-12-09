@@ -324,7 +324,8 @@ write("room", `${head("Coaching room", "/portal/room/")}
 ${foot({ type: "room" })}`);
 
 write("admin/client", `${head("Client", "")}
-<div class="band"><div class="wrap"><p class="eyebrow"><a href="/portal/admin/" class="bandlink">All clients</a></p><h1 id="cc-ac-name">Client</h1><p class="sub" id="cc-ac-sub">Loading...</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow"><a href="/portal/admin/" class="bandlink">All clients</a></p><h1 id="cc-ac-name">Client</h1><p class="sub"><span id="cc-ac-email"></span> <span id="cc-ac-sub">Loading...</span></p>
+<form class="nameform" id="cc-ac-nameform"><input name="name" maxlength="80" placeholder="Client's name" aria-label="Client's name"><button class="btn btn-sm btn-ghost-dark" type="submit">Save name</button> <span class="status inline"></span></form></div></div>
 <div class="wrap pagepad">
 <p class="err" id="cc-ac-err" role="alert"></p>
 <div class="twocol">

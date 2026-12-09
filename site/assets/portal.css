@@ -156,3 +156,8 @@ a.tile:hover{border-color:var(--orange);color:var(--ink)}
 .lessonsdone li{color:var(--soft)}
 .lessonsdone li.isdone{color:var(--ink);font-weight:600}
 @media(max-width:900px){.twocol,.row2{grid-template-columns:1fr}.lessonsdone{columns:1}.tabs{top:61px}}
+.nameform{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.nameform input{padding:9px 12px;font:inherit;font-size:15px;border-radius:10px;border:1.5px solid #3a3a3a;background:#1a1a1a;color:#fff;min-width:240px}
+.btn-ghost-dark{background:transparent;color:#fff;border:1.5px solid #555}
+.btn-ghost-dark:hover{background:#262626;color:#fff}
+.band .status{color:#7fd19b}

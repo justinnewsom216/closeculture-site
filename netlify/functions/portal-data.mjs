@@ -1,7 +1,7 @@
 // The signed-in client's own portal data: check-ins, numbers, call reviews, coaching room, action items.
 import { getSession, json } from "../lib/session.mjs";
 import { loadData, saveData, clean, cleanLink, num, weekOf, rid, LIMITS, touchClient } from "../lib/portal.mjs";
-import { setJSON } from "../lib/store.mjs";
+import { getJSON, setJSON } from "../lib/store.mjs";
 
 const NUM_FIELDS = ["conversations", "booked", "shows", "closes", "cash"];
 
@@ -10,7 +10,10 @@ export default async (req) => {
   if (!s || !s.p.includes("cp")) return json({ ok: false }, 401);
   const d = await loadData(s.e);
 
-  if (req.method === "GET") return json({ ok: true, email: s.e, week: weekOf(), data: d });
+  if (req.method === "GET") {
+    const rec = (await getJSON("portal:user:" + s.e)) || {};
+    return json({ ok: true, email: s.e, name: rec.name || "", week: weekOf(), data: d });
+  }
   if (req.method !== "POST") return json({ ok: false }, 405);
 
   let b = {};

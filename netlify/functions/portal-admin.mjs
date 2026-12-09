@@ -1,6 +1,6 @@
 // Admin only. GET: every client with a summary. GET ?e=email: one client's full data.
 // POST: add or change a client's coaching room, action items, call reviews and next call.
-import { getJSON } from "../lib/store.mjs";
+import { getJSON, setJSON } from "../lib/store.mjs";
 import { getSession, json, normEmail } from "../lib/session.mjs";
 import { adminEmails } from "../lib/products.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
@@ -22,7 +22,7 @@ export default async (req) => {
       const d = await loadData(email);
       const weeks = Object.keys(d.numbers).sort();
       clients.push({
-        email, done: rec.done || {}, lastSeen: rec.lastSeen || 0, firstSeen: rec.firstSeen || 0,
+        email, name: rec.name || "", done: rec.done || {}, lastSeen: rec.lastSeen || 0, firstSeen: rec.firstSeen || 0,
         checkinThisWeek: d.checkins.some((c) => c.week === week),
         lastCheckin: d.checkins[0] ? d.checkins[0].at : 0,
         lastNumbers: weeks.length ? { week: weeks[weeks.length - 1], ...d.numbers[weeks[weeks.length - 1]] } : null,
@@ -40,13 +40,21 @@ export default async (req) => {
   const d = await loadData(email);
   if (req.method === "GET") {
     const rec = (await getJSON("portal:user:" + email)) || {};
-    return json({ ok: true, email, week: weekOf(), done: rec.done || {}, lastSeen: rec.lastSeen || 0, data: d });
+    return json({ ok: true, email, name: rec.name || "", week: weekOf(), done: rec.done || {}, lastSeen: rec.lastSeen || 0, data: d });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
 
   let b = {};
   try { b = await req.json(); } catch { return json({ ok: false }, 400); }
   const bad = (message) => json({ ok: false, message }, 400);
+
+  if (b.action === "setName") {
+    const rec = (await getJSON("portal:user:" + email)) || { email, done: {} };
+    rec.name = clean(b.name, 80);
+    rec.nameSet = !!rec.name;
+    await setJSON("portal:user:" + email, rec);
+    return json({ ok: true, name: rec.name, data: d });
+  }
 
   switch (b.action) {
     case "roomAdd": {
