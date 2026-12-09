@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Close Culture</title>
+<meta name="description" content="Sign in to your Close Culture course.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Sign in | Close Culture">
+<meta property="og:description" content="Sign in to your Close Culture course.">
+<meta property="og:image" content="/assets/og.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
+
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="Close Culture home"><img src="/assets/cc-mark.png" alt=""><span>CLOSE <b>CULTURE</b></span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#community-home" class="hide-sm">Community</a>
+<a href="/courses/">Courses</a>
+<a href="/#coaching" class="hide-sm">Coaching</a>
+<a href="/#about" class="hide-sm">About</a>
+<a class="btn" data-link="skool" href="/#community">Join free</a>
+</nav></div></header>
+<main>
+<section class="sec" style="padding-top:72px"><div class="narrow center" style="max-width:520px">
+<p class="eyebrow" id="cc-eyebrow">Your course</p>
+<h1 class="display" style="font-size:clamp(34px,5vw,52px)">Sign <span style="color:var(--orange,#C76B2B)">in</span></h1>
+<p class="lede" id="cc-lede">Enter the email you used at checkout. We'll send you a link that opens your course.</p>
+<p class="small" id="cc-note" style="display:none;margin:0 0 18px;color:var(--deep,#A84A10);font-weight:600"></p>
+<form id="cc-form" novalidate style="margin-top:24px;text-align:left">
+<label for="cc-email" style="display:block;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Email</label>
+<input id="cc-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com" style="width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:16px 18px;border:1.5px solid #D6D1C7;border-radius:14px;background:#fff;color:#0B0B0B;outline:none">
+<p id="cc-err" role="alert" style="display:none;color:#A84A10;font-size:16px;margin:10px 0 0"></p>
+<button class="btn btn-lg" type="submit" id="cc-btn" style="width:100%;justify-content:center;margin-top:18px;border:0;cursor:pointer">Send my sign-in link <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+<div id="cc-sent" style="display:none;margin-top:28px;background:#F3F1EC;border:1px solid #E2DED6;border-radius:16px;padding:22px 24px;text-align:left">
+<p class="eyebrow" style="margin:0 0 6px">Check your inbox</p>
+<p style="margin:0;font-size:18px;line-height:1.6" id="cc-sent-msg"></p>
+<p class="small" style="margin:12px 0 0">The link works once and expires in 20 minutes. Nothing there? Check spam, or <a href="#" id="cc-again">try again</a>.</p>
+</div>
+<p class="small" style="margin-top:28px">Bought with a different email, or stuck? Email <a data-email data-subject="Course sign-in help" href="#"></a> and you'll get help.</p>
+</div></section>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),p=q.get("p")||"oa";
+var names={oa:"Offer Activation",ptp:"Pitch to Paid",fu:"Follow-Up and Recovery",lrr:"Land the Right Role",iim:"Is It Me or the Offer?",stc:"Setter to Closer",cp:"Coaching portal"};
+if(names[p])document.getElementById("cc-eyebrow").textContent=names[p];
+if(p==="cp"){document.getElementById("cc-lede").textContent="Enter the email you use for coaching. We'll send you a link that opens your portal.";}
+var note=document.getElementById("cc-note");
+if(q.get("expired")){note.textContent="That sign-in link expired or was already used. Send yourself a new one below.";note.style.display="block";}
+if(q.get("signedout")){note.textContent="You're signed out on this device.";note.style.display="block";}
+var f=document.getElementById("cc-form"),inp=document.getElementById("cc-email"),err=document.getElementById("cc-err"),btn=document.getElementById("cc-btn");
+inp.addEventListener("input",function(){err.style.display="none";});
+f.addEventListener("submit",function(ev){ev.preventDefault();
+var e=inp.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent="Enter the email you used at checkout.";err.style.display="block";inp.focus();return;}
+btn.disabled=true;btn.style.opacity=".6";
+fetch("/api/login/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,p:p})})
+.then(function(r){return r.json().catch(function(){return{ok:false,message:"Something went wrong. Try again."}})})
+.then(function(d){btn.disabled=false;btn.style.opacity="";
+if(d.ok){f.style.display="none";document.getElementById("cc-sent-msg").textContent=d.message;document.getElementById("cc-sent").style.display="block";}
+else{err.textContent=d.message||"Something went wrong. Try again.";err.style.display="block";}})
+.catch(function(){btn.disabled=false;btn.style.opacity="";err.textContent="Couldn't reach the server. Check your connection and try again.";err.style.display="block";});
+});
+document.getElementById("cc-again").addEventListener("click",function(ev){ev.preventDefault();document.getElementById("cc-sent").style.display="none";f.style.display="block";inp.focus();});
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p style="margin:0;color:var(--ink);font-weight:800;letter-spacing:.14em">CLOSE <span style="color:var(--deep)">CULTURE</span></p>
+<div class="links"><a href="/courses/">Courses</a><a href="/refund/">All sales final</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div>
+<p style="margin:0 0 8px">Close Culture is the seller of all products offered on this site. Payments are processed by Stripe.</p>
+<p style="margin:0">Results vary and depend on your offer, your company and the work you put in. Nothing on this site promises a job, placement, income or close rate. Not affiliated with or endorsed by Skool. &copy; <span data-year>2026</span> Close Culture.</p>
+</div></footer>
+<script src="/assets/links.js?v=228f4d2d"></script>
+</body>
+</html>

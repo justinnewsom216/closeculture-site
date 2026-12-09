@@ -57,6 +57,11 @@ window.CC_LINKS = {
     v.innerHTML = '<iframe src="' + L.vsl + '" title="Close Culture video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     v.style.padding = "0";
   }
+  var S = L.social || {};
+  document.querySelectorAll("[data-social]").forEach(function (a) {
+    var u = S[a.getAttribute("data-social")];
+    if (u) { a.href = u; a.hidden = false; a.target = "_blank"; a.rel = "noopener"; }
+  });
   var y = document.querySelectorAll("[data-year]");
   y.forEach(function (e) { e.textContent = new Date().getFullYear(); });
 })();

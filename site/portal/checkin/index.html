@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly check-in | Close Culture Coaching</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
+<link rel="stylesheet" href="/assets/portal.css?v=3">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/portal/" aria-label="Coaching portal home"><img src="/assets/cc-mark.png" alt=""><span>CLOSE <b>CULTURE</b></span></a>
+<nav class="nav" aria-label="Portal">
+<a class="btn btn-ghost" href="/api/logout">Sign out</a>
+</nav></div></header>
+<nav class="tabs" aria-label="Portal sections"><div class="wrap"><a href="/portal/">Dashboard</a><a href="/portal/courses/">Courses</a><a href="/portal/checkin/" class="on" aria-current="page">Check-in</a><a href="/portal/numbers/">Numbers</a><a href="/portal/calls/">Call reviews</a><a href="/portal/room/">Coaching room</a></div></nav>
+<main>
+<div class="band"><div class="wrap"><p class="eyebrow">Weekly check-in</p><h1>Before your next call</h1><p class="sub">A few quick questions so we can use our call on what you actually need. Fill it in the day before your session.</p></div></div>
+<div class="wrap pagepad narrowish">
+<p class="status" id="cc-ci-status"></p>
+<form class="card form" id="cc-ci-form">
+<label>What went well this week?<textarea name="wins" rows="3" maxlength="1500"></textarea></label>
+<label>Where did you get stuck?<textarea name="stuck" rows="3" maxlength="1500"></textarea></label>
+<label>What do you want to cover on our call?<textarea name="cover" rows="3" maxlength="1500"></textarea></label>
+<label>How was your week, from 1 to 10?<select name="score"><option value="">Pick one</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<p class="err" id="cc-ci-err" role="alert"></p>
+<button class="btn" type="submit">Send my check-in</button>
+</form>
+<h2 class="sect">Past check-ins</h2>
+<div id="cc-ci-list"><p class="muted">Loading...</p></div>
+</div>
+</main>
+<footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
+<script>window.CC={"courses":[{"slug":"core","title":"B2C Sales Process Core Course","tracks":["rep"],"lessons":[{"id":"l01","n":1,"title":"Start Here: The Whole Call on One Page","time":"2:00","url":"/portal/core/01-start-here-the-whole-call-on-one-page/","mi":0,"video":false},{"id":"l02","n":2,"title":"The Start Question: Brand New or Established","time":"2:00","url":"/portal/core/02-the-start-question-brand-new-or-established/","mi":1,"video":false},{"id":"l03","n":3,"title":"Outcome","time":"2:45","url":"/portal/core/03-outcome/","mi":1,"video":false},{"id":"l04","n":4,"title":"Current Situation and Current Process","time":"2:15","url":"/portal/core/04-current-situation-and-current-process/","mi":1,"video":false},{"id":"l05","n":5,"title":"The Short Belief/Fear Version in Discovery","time":"2:15","url":"/portal/core/05-the-short-belief-fear-version-in-discovery/","mi":1,"video":false},{"id":"l06","n":6,"title":"The Gap","time":"2:00","url":"/portal/core/06-the-gap/","mi":1,"video":false},{"id":"l07","n":7,"title":"Commit and the Two-Try Cap","time":"2:30","url":"/portal/core/07-commit-and-the-two-try-cap/","mi":1,"video":false},{"id":"l08","n":8,"title":"Remind Them of Their Proof","time":"2:00","url":"/portal/core/08-remind-them-of-their-proof/","mi":1,"video":false},{"id":"l09","n":9,"title":"Solution","time":"1:30","url":"/portal/core/09-solution/","mi":1,"video":false},{"id":"l10","n":10,"title":"Program Prep and the Pitch Card","time":"2:15","url":"/portal/core/10-program-prep-and-the-pitch-card/","mi":2,"video":false},{"id":"l11","n":11,"title":"Bridge","time":"1:00","url":"/portal/core/11-bridge/","mi":2,"video":false},{"id":"l12","n":12,"title":"Recap","time":"1:30","url":"/portal/core/12-recap/","mi":2,"video":false},{"id":"l13","n":13,"title":"Fit","time":"1:30","url":"/portal/core/13-fit/","mi":2,"video":false},{"id":"l14","n":14,"title":"Price and Flush","time":"1:45","url":"/portal/core/14-price-and-flush/","mi":2,"video":false},{"id":"l15","n":15,"title":"What It's Not","time":"1:15","url":"/portal/core/15-what-its-not/","mi":2,"video":false},{"id":"l16","n":16,"title":"The Path","time":"2:00","url":"/portal/core/16-the-path/","mi":2,"video":false},{"id":"l17","n":17,"title":"What's Included","time":"1:30","url":"/portal/core/17-whats-included/","mi":2,"video":false},{"id":"l18","n":18,"title":"The Pact","time":"2:00","url":"/portal/core/18-the-pact/","mi":2,"video":false},{"id":"l19","n":19,"title":"Close","time":"1:30","url":"/portal/core/19-close/","mi":2,"video":false},{"id":"l20","n":20,"title":"Where to Next","time":"1:15","url":"/portal/core/20-where-to-next/","mi":2,"video":false},{"id":"l21","n":21,"title":"The Sorting Question","time":"2:00","url":"/portal/core/21-the-sorting-question/","mi":3,"video":false},{"id":"l22","n":22,"title":"Smokescreen Framework","time":"3:30","url":"/portal/core/22-smokescreen-framework/","mi":3,"video":false},{"id":"l23","n":23,"title":"Partner","time":"4:00","url":"/portal/core/23-partner/","mi":3,"video":false},{"id":"l24","n":24,"title":"Worth","time":"3:30","url":"/portal/core/24-worth/","mi":3,"video":false},{"id":"l25","n":25,"title":"Logistics","time":"3:00","url":"/portal/core/25-logistics/","mi":3,"video":false},{"id":"l26","n":26,"title":"Limiting Belief","time":"3:00","url":"/portal/core/26-limiting-belief/","mi":3,"video":false},{"id":"l27","n":27,"title":"Fear","time":"2:45","url":"/portal/core/27-fear/","mi":3,"video":false}],"modules":[{"title":"Module 0: Start Here","comingSoon":""},{"title":"Module 1: Discovery","comingSoon":""},{"title":"Module 2: The Pitch","comingSoon":""},{"title":"Module 3: Objection Frameworks","comingSoon":"Individual objection videos"}]}],"page":{"type":"checkin"}};</script>
+<script src="/assets/portal.js?v=3"></script>
+<script src="/assets/portal-tools.js?v=2"></script>
+</body>
+</html>

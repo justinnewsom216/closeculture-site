@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client | Close Culture Coaching</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
+<link rel="stylesheet" href="/assets/portal.css?v=3">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/portal/" aria-label="Coaching portal home"><img src="/assets/cc-mark.png" alt=""><span>CLOSE <b>CULTURE</b></span></a>
+<nav class="nav" aria-label="Portal">
+<a class="btn btn-ghost" href="/api/logout">Sign out</a>
+</nav></div></header>
+<nav class="tabs" aria-label="Portal sections"><div class="wrap"><a href="/portal/">Dashboard</a><a href="/portal/courses/">Courses</a><a href="/portal/checkin/">Check-in</a><a href="/portal/numbers/">Numbers</a><a href="/portal/calls/">Call reviews</a><a href="/portal/room/">Coaching room</a></div></nav>
+<main>
+<div class="band"><div class="wrap"><p class="eyebrow"><a href="/portal/admin/" class="bandlink">All clients</a></p><h1 id="cc-ac-name">Client</h1><p class="sub"><span id="cc-ac-email"></span> <span id="cc-ac-sub">Loading...</span></p>
+<form class="nameform" id="cc-ac-nameform"><input name="name" maxlength="80" placeholder="Client's name" aria-label="Client's name"><button class="btn btn-sm btn-ghost-dark" type="submit">Save name</button> <span class="status inline"></span></form></div></div>
+<div class="wrap pagepad">
+<p class="err" id="cc-ac-err" role="alert"></p>
+<div class="twocol">
+<section class="card"><p class="eyebrow">Next call</p>
+<form class="form" id="cc-ac-next"><label>Date and time<input type="datetime-local" name="at"></label><label>Meeting or booking link<input name="link" placeholder="https://"></label><label>Note (optional)<input name="note" maxlength="200"></label><button class="btn" type="submit">Save next call</button> <span class="status inline"></span></form></section>
+<section class="card"><p class="eyebrow">Action items</p>
+<form class="form inlineform" id="cc-ac-action"><input name="text" maxlength="300" placeholder="New action item"><button class="btn" type="submit">Add</button></form>
+<div id="cc-ac-actions"></div></section>
+</div>
+<section class="card"><p class="eyebrow">Post to their coaching room</p>
+<form class="form" id="cc-ac-room">
+<div class="row2"><label>Type<select name="type"><option value="recap">Call recap</option><option value="video">Video</option><option value="recording">Recording</option><option value="doc">Coaching doc</option><option value="note">Note</option></select></label><label>Title<input name="title" maxlength="120" placeholder="For example: Call 3 recap"></label></div>
+<label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom, Google Doc or PDF for the rest)"></label>
+<label>Text (optional)<textarea name="body" rows="5" maxlength="4000" placeholder="Summary, what we covered, what to do next"></textarea></label>
+<button class="btn" type="submit">Post to room</button> <span class="status inline"></span>
+</form>
+<div id="cc-ac-roomlist"></div></section>
+<section class="card"><p class="eyebrow">Calls sent for review</p><div id="cc-ac-calls"></div></section>
+<div class="twocol">
+<section class="card"><p class="eyebrow">Check-ins</p><div id="cc-ac-checkins"></div></section>
+<section class="card"><p class="eyebrow">Numbers</p><div class="tablewrap"><table class="atable"><thead><tr><th>Week</th><th>Conv.</th><th>Booked</th><th>Shows</th><th>Closes</th><th>Cash</th></tr></thead><tbody id="cc-ac-numbers"></tbody></table></div></section>
+</div>
+<section class="card"><p class="eyebrow">Courses</p><p class="muted small" id="cc-ac-tracks"></p><div id="cc-ac-course"></div></section>
+</div>
+</main>
+<footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
+<script>window.CC={"courses":[{"slug":"core","title":"B2C Sales Process Core Course","tracks":["rep"],"lessons":[{"id":"l01","n":1,"title":"Start Here: The Whole Call on One Page","time":"2:00","url":"/portal/core/01-start-here-the-whole-call-on-one-page/","mi":0,"video":false},{"id":"l02","n":2,"title":"The Start Question: Brand New or Established","time":"2:00","url":"/portal/core/02-the-start-question-brand-new-or-established/","mi":1,"video":false},{"id":"l03","n":3,"title":"Outcome","time":"2:45","url":"/portal/core/03-outcome/","mi":1,"video":false},{"id":"l04","n":4,"title":"Current Situation and Current Process","time":"2:15","url":"/portal/core/04-current-situation-and-current-process/","mi":1,"video":false},{"id":"l05","n":5,"title":"The Short Belief/Fear Version in Discovery","time":"2:15","url":"/portal/core/05-the-short-belief-fear-version-in-discovery/","mi":1,"video":false},{"id":"l06","n":6,"title":"The Gap","time":"2:00","url":"/portal/core/06-the-gap/","mi":1,"video":false},{"id":"l07","n":7,"title":"Commit and the Two-Try Cap","time":"2:30","url":"/portal/core/07-commit-and-the-two-try-cap/","mi":1,"video":false},{"id":"l08","n":8,"title":"Remind Them of Their Proof","time":"2:00","url":"/portal/core/08-remind-them-of-their-proof/","mi":1,"video":false},{"id":"l09","n":9,"title":"Solution","time":"1:30","url":"/portal/core/09-solution/","mi":1,"video":false},{"id":"l10","n":10,"title":"Program Prep and the Pitch Card","time":"2:15","url":"/portal/core/10-program-prep-and-the-pitch-card/","mi":2,"video":false},{"id":"l11","n":11,"title":"Bridge","time":"1:00","url":"/portal/core/11-bridge/","mi":2,"video":false},{"id":"l12","n":12,"title":"Recap","time":"1:30","url":"/portal/core/12-recap/","mi":2,"video":false},{"id":"l13","n":13,"title":"Fit","time":"1:30","url":"/portal/core/13-fit/","mi":2,"video":false},{"id":"l14","n":14,"title":"Price and Flush","time":"1:45","url":"/portal/core/14-price-and-flush/","mi":2,"video":false},{"id":"l15","n":15,"title":"What It's Not","time":"1:15","url":"/portal/core/15-what-its-not/","mi":2,"video":false},{"id":"l16","n":16,"title":"The Path","time":"2:00","url":"/portal/core/16-the-path/","mi":2,"video":false},{"id":"l17","n":17,"title":"What's Included","time":"1:30","url":"/portal/core/17-whats-included/","mi":2,"video":false},{"id":"l18","n":18,"title":"The Pact","time":"2:00","url":"/portal/core/18-the-pact/","mi":2,"video":false},{"id":"l19","n":19,"title":"Close","time":"1:30","url":"/portal/core/19-close/","mi":2,"video":false},{"id":"l20","n":20,"title":"Where to Next","time":"1:15","url":"/portal/core/20-where-to-next/","mi":2,"video":false},{"id":"l21","n":21,"title":"The Sorting Question","time":"2:00","url":"/portal/core/21-the-sorting-question/","mi":3,"video":false},{"id":"l22","n":22,"title":"Smokescreen Framework","time":"3:30","url":"/portal/core/22-smokescreen-framework/","mi":3,"video":false},{"id":"l23","n":23,"title":"Partner","time":"4:00","url":"/portal/core/23-partner/","mi":3,"video":false},{"id":"l24","n":24,"title":"Worth","time":"3:30","url":"/portal/core/24-worth/","mi":3,"video":false},{"id":"l25","n":25,"title":"Logistics","time":"3:00","url":"/portal/core/25-logistics/","mi":3,"video":false},{"id":"l26","n":26,"title":"Limiting Belief","time":"3:00","url":"/portal/core/26-limiting-belief/","mi":3,"video":false},{"id":"l27","n":27,"title":"Fear","time":"2:45","url":"/portal/core/27-fear/","mi":3,"video":false}],"modules":[{"title":"Module 0: Start Here","comingSoon":""},{"title":"Module 1: Discovery","comingSoon":""},{"title":"Module 2: The Pitch","comingSoon":""},{"title":"Module 3: Objection Frameworks","comingSoon":"Individual objection videos"}]}],"page":{"type":"adminClient"}};</script>
+<script src="/assets/portal.js?v=3"></script>
+<script src="/assets/portal-tools.js?v=2"></script>
+</body>
+</html>

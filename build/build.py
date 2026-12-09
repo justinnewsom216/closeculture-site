@@ -18,7 +18,7 @@ OA_ACCESS = f"/access/{OA_TOKEN}/"
 PLAT_LIVE = False   # Platinum opens once the Proof Sprint lessons are in Skool
 SKOOL = '<img src="/assets/skool-logo.png" alt="Skool" style="height:1em;width:auto;display:inline-block;vertical-align:-0.12em">'
 def skool_badge(size=22):
-    return f'<span style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;font-size:15px;font-weight:700;color:var(--ink2)">Free on <img src="/assets/skool-logo.png" alt="Skool" style="height:{size}px;width:auto"></span>'
+    return f'<span style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;font-size:16px;font-weight:700;color:var(--ink2)">Free on <img src="/assets/skool-logo.png" alt="Skool" style="height:{size}px;width:auto"></span>'
 
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
@@ -219,8 +219,8 @@ def homepage():
 <h2 class="h2">Same skill. Different first month.</h2>
 <p class="lede">Most owners think they have a rep problem. Most reps think they have a company problem. Sometimes both are partly right.</p>
 <div class="grid g2">
-<div class="box" style="background:var(--black);color:#F5F5F5;border:0"><div style="font-size:15px;font-weight:800;letter-spacing:.12em;color:#C9C9C9;margin-bottom:8px">REP A</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer on real leads.</p><p style="margin:0;font-size:18px;color:#C9C9C9">Strong closer. Learned the offer from a Slack thread and two recordings. No practice. First live call on day two.</p></div>
-<div class="box" style="background:var(--orange);color:#050505;border:0"><div style="font-size:15px;font-weight:800;letter-spacing:.12em;margin-bottom:8px">REP B</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer before the leads.</p><p style="margin:0;font-size:18px">Same skill. Studied the offer, the buyer and the objections. Role-played it first. Goes live once readiness is shown.</p></div>
+<div class="box" style="background:var(--black);color:#F5F5F5;border:0"><div style="font-size:16px;font-weight:800;letter-spacing:.12em;color:#C9C9C9;margin-bottom:8px">REP A</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer on real leads.</p><p style="margin:0;font-size:18px;color:#C9C9C9">Strong closer. Learned the offer from a Slack thread and two recordings. No practice. First live call on day two.</p></div>
+<div class="box" style="background:var(--orange);color:#050505;border:0"><div style="font-size:16px;font-weight:800;letter-spacing:.12em;margin-bottom:8px">REP B</div><p style="margin:0 0 16px;font-size:27px;font-weight:800;line-height:1.25">Learns the offer before the leads.</p><p style="margin:0;font-size:18px">Same skill. Studied the offer, the buyer and the objections. Role-played it first. Goes live once readiness is shown.</p></div>
 </div>
 <p class="small" style="margin-top:14px">Illustration only. Not a client result or a promise of any outcome.</p>
 </div></section>
@@ -236,7 +236,7 @@ def homepage():
 <div><div class="t">Experienced</div><div class="d">Run the whole system, and know when to adapt, escalate, move on or level up.</div></div>
 </div></div>
 <div style="max-width:460px"><div class="box sand">
-<div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:12px"><span style="font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--ink2)">THE CONVERSION MAP</span><span class="small">Sample: a closer</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:12px"><span style="font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--ink2)">THE CONVERSION MAP</span><span class="small">Sample: a closer</span></div>
 {"".join(f'<div style="display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #DDD9D1"><span style="font-size:20px;{"font-weight:700" if o=="Own" else "color:var(--ink2)"}">{s}</span><span style="font-size:17px;{"font-weight:800;color:var(--deep)" if o=="Own" else "color:var(--ink2)"}">{o}</span></div>' for s,o in [("Lead","Report"),("Booking","Influence"),("Show","Influence"),("Qualification","Own"),("Close","Own"),("Collection","Own"),("Retention","Influence")])}
 </div></div>
 </div></section>
@@ -679,12 +679,12 @@ def oa_access():
 .portal{display:grid;grid-template-columns:300px 1fr;gap:40px;max-width:1180px;margin:0 auto;padding:40px 24px 96px}
 .side{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:16px}
 .side nav{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
-.side nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:600;line-height:1.35}
+.side nav a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:16px;font-weight:600;line-height:1.35}
 .side nav a:hover{background:var(--sand);color:var(--ink)}
 .side nav a.cur{background:var(--sand);color:var(--ink)}
 .side .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);margin-top:2px}
 .side a.done .dot{background:var(--orange);border-color:var(--orange)}
-.prog{font-size:14px;color:var(--muted);font-weight:600}
+.prog{font-size:15px;color:var(--muted);font-weight:600}
 .prog .bar{height:6px;background:var(--sand);border-radius:6px;margin-top:6px;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .2s}
 .lesson{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px;margin-bottom:24px;scroll-margin-top:90px}
@@ -924,7 +924,7 @@ def freebie_pages():
         page(f"/free/{f['slug']}/", f"Free {f['title']} | Close Culture", body, f["line"], active="courses")
 
 def f2_card(x):
-    return f'<a class="store-card" href="/free/{x["slug"]}/" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center">{card(x, eyebrow="Free download")}<div class="body"><h3>{esc(x["title"])}</h3><p class="muted" style="margin:0;font-size:16px">{esc(x["line"])}</p></div></a>'
+    return f'<a class="store-card" href="/free/{x["slug"]}/" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center">{card(x, eyebrow="Free download")}<div class="body"><h3>{esc(x["title"])}</h3><p class="muted" style="margin:0;font-size:18px">{esc(x["line"])}</p></div></a>'
 
 def community_page():
     def row(f, pill):
@@ -978,7 +978,7 @@ body{background:#0B0B0B}
 .lp-avatar img{width:100%;height:100%;object-fit:cover}
 .lp-avatar img.fb{width:70%;height:auto;object-fit:contain}
 .lp h1{text-align:center;font-size:26px;font-weight:900;margin:14px 0 4px;letter-spacing:-.01em}
-.lp .tag{text-align:center;color:var(--lp-muted);font-size:16px;margin:0 auto 18px;max-width:34ch}
+.lp .tag{text-align:center;color:var(--lp-muted);font-size:18px;margin:0 auto 18px;max-width:34ch}
 .lp-social{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
 .lp-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--lp-line);display:grid;place-items:center;color:var(--lp-ink);text-decoration:none;font-size:13px;font-weight:800}
 .lp-social a[hidden]{display:none}
@@ -989,7 +989,7 @@ body{background:#0B0B0B}
 .lk-thumb img{width:100%;height:100%;object-fit:cover}
 .lk-txt{display:flex;flex-direction:column;flex:1;min-width:0}
 .lk-txt b{font-size:17px;line-height:1.25}
-.lk-txt span{font-size:14px;color:var(--lp-muted);line-height:1.35;margin-top:2px}
+.lk-txt span{font-size:15px;color:var(--lp-muted);line-height:1.35;margin-top:2px}
 .lk-go{flex:none;color:var(--lp-accent)}
 .lk.hero-lk{flex-direction:column;align-items:stretch;padding:14px}
 .lk.hero-lk .gc{width:100%}
@@ -1018,7 +1018,7 @@ body{background:#0B0B0B}
 {btn("#", "Join the free community", "Seven free courses for reps on Skool", '<img src="/assets/skool-logo.png" alt="" style="object-fit:contain;padding:8px;background:#fff">', 'data-link="skool"', "orange")}
 
 <div class="lp-sec">New offer? Start with this</div>
-<a class="lk hero-lk" href="/offer-activation/">{card(oa)}<div class="row"><b>Offer Activation</b><span style="color:var(--lp-accent);font-weight:800">$27</span></div><span style="color:var(--lp-muted);font-size:14px;padding:0 4px">Get clear on a new offer in one page before your first call.</span></a>
+<a class="lk hero-lk" href="/offer-activation/">{card(oa)}<div class="row"><b>Offer Activation</b><span style="color:var(--lp-accent);font-weight:800">$27</span></div><span style="color:var(--lp-muted);font-size:15px;padding:0 4px">Get clear on a new offer in one page before your first call.</span></a>
 
 <div class="lp-sec">Free downloads</div>
 {"".join(btn(f"/free/{f['slug']}/", esc(f["title"]), esc(f["who"]), '<img src="/assets/cc-mark.png" alt="" style="object-fit:contain;padding:10px">') for f in FREEBIES)}
@@ -1030,17 +1030,15 @@ body{background:#0B0B0B}
 
 <p class="lp-foot">&copy; <span data-year>2026</span> Close Culture · <a href="/refund/">All sales final</a> · <a href="/privacy/">Privacy</a></p>
 </div></div>
-<script>
-(function(){{var S=(window.CC_LINKS||{{}}).social||{{}};document.querySelectorAll("[data-social]").forEach(function(a){{var u=S[a.dataset.social];if(u){{a.href=u;a.hidden=false;a.target="_blank";a.rel="noopener"}}}})}})();
-</script>'''
+'''
     page("/links/", "Justin · Close Culture", body, "Courses, free downloads and the free community for setters and closers.", head_extra=head)
 
 def legal_pages():
     legal("/refund/", "Sales policy: all sales are final", [
       ("The short version", ["All Close Culture products are digital and delivered instantly. Because you get every lesson and download the moment you pay, all sales are final. The only refunds are the two cases below: a duplicate purchase, or an access problem on our side that we can't fix."]),
-      ("Before you buy", ["Each product page explains what's inside, who it's for and what it isn't. Read it and the FAQ first. If you have a question, email <a data-email data-subject=\"Question before buying\" href=\"#\"></a> before you buy and you'll get an answer."]),
-      ("If something isn't working", ['If you can\'t open your course or a download won\'t open, email <a data-email data-subject="Access problem" href="#"></a> and we\'ll fix it or resend your access. If it\'s a problem on our side that we can\'t fix, we\'ll refund you.']),
-      ("Duplicate purchases", ['If you accidentally buy the same product twice, email <a data-email data-subject="Duplicate purchase" href="#"></a> and we\'ll refund the duplicate.']),
+      ("Before you buy", ["Each product page explains what's inside, who it's for and what it isn't. Read it and the FAQ first. If you have a question, email <a data-email data-subject=\"Question before buying\" href=\"mailto:justin@closeculture.io\">justin@closeculture.io</a> before you buy and you'll get an answer."]),
+      ("If something isn't working", ['If you can\'t open your course or a download won\'t open, email <a data-email data-subject="Access problem" href="mailto:justin@closeculture.io">justin@closeculture.io</a> and we\'ll fix it or resend your access. If it\'s a problem on our side that we can\'t fix, we\'ll refund you.']),
+      ("Duplicate purchases", ['If you accidentally buy the same product twice, email <a data-email data-subject="Duplicate purchase" href="mailto:justin@closeculture.io">justin@closeculture.io</a> and we\'ll refund the duplicate.']),
       ("What this covers", ["Every course and digital product sold on closeculture.io. Platinum, when it opens inside the Close Culture community, follows the same policy."]),
     ], draft=False)
     legal("/terms/", "Terms of use", [
@@ -1048,12 +1046,12 @@ def legal_pages():
       ("Your access", ["When you buy a course, you get personal access to its lessons and downloads. Your access link is for you. Please don't share it, resell the material or post it publicly. We may end access that's being shared."]),
       ("No promises of results", ["Our courses teach skills and methods. We don't promise a job, placement, income, close rate or any other result. Your results depend on your offer, your company and the work you put in."]),
       ("Community and live sessions", ["The Close Culture community runs on Skool. Paid tiers inside it, and any live sessions, are described on their own pages when they open. Be respectful. We may remove anyone who harasses others or shares other members' information."]),
-      ("All sales are final", ['Because our products are digital and delivered instantly, all sales are final. See the <a href="/refund/">sales policy</a>.']),
+      ("All sales are final", ['Because our products are digital and delivered instantly, all sales are final, except a duplicate purchase or an access problem we can\'t fix. See the <a href="/refund/">sales policy</a>.']),
       ("Changes", ["We may update these terms. The date at the top shows the latest version."]),
-      ("Contact", ['Questions: <a data-email href="#"></a>.']),
+      ("Contact", ['Questions: <a data-email href="mailto:justin@closeculture.io">justin@closeculture.io</a>.']),
     ], draft=False)
     legal("/privacy/", "Privacy policy", [
-      ("Who we are", ["Close Culture is run by Justin Newsom in Columbus, Ohio. This page explains what personal information we collect, why, how long we keep it, and what you can ask us to do with it. Questions go to <a data-email data-subject=\"Privacy request\" href=\"#\"></a>."]),
+      ("Who we are", ["Close Culture is run by Justin Newsom in Columbus, Ohio. This page explains what personal information we collect, why, how long we keep it, and what you can ask us to do with it. Questions go to <a data-email data-subject=\"Privacy request\" href=\"mailto:justin@closeculture.io\">justin@closeculture.io</a>."]),
       ("What we collect", [
         "When you buy: Stripe collects your name, email and payment details to process the payment. We receive your name, email and what you bought. We never see or store your full card number.",
         "When you ask for a free download: your first name, your email, which download you asked for, and whether you said yes to marketing emails.",
@@ -1063,7 +1061,7 @@ def legal_pages():
         "When you visit the site: our host, Netlify, keeps basic technical logs, such as your IP address, browser type and the pages you opened, to keep the site running and secure. The forms on this site are run by GoHighLevel and checkout is run by Stripe, and both may use cookies to work properly. We don't run advertising trackers on this site."]),
       ("How we use it", [
         "To give you access to what you bought or downloaded, answer your questions, run the calls you book and let you into the community if you join.",
-        "Call recordings and Proof Sprint submissions are used only to review your work and give you feedback. We don't use them in marketing, share them in the community or show them to anyone else unless you give separate permission for that specific use. Please remove buyer names and other private details before you send anything.",
+        "Call recordings and Proof Sprint submissions are used only to review your work and give you feedback. We don't use them in marketing, share them in the community or show them to anyone else unless you give separate permission for that specific use. Please remove buyer names and other private details before you send anything. Only send a call recording you're allowed to share, where the other people on the call knew it was being recorded.",
         "We keep your name, email and what you bought or downloaded in our customer records so we can deliver it and follow up about it.",
         "Marketing emails only go to people who ticked the separate yes box on a free download form. Every marketing email has an unsubscribe link. If you didn't tick it, you'll only get the download and emails about something you bought or asked for.",
         "We don't sell your information or share it with anyone for their own marketing."]),
@@ -1078,7 +1076,7 @@ def legal_pages():
         "Course access and Skool membership: for as long as you have access. You can leave the community at any time.",
         "Course progress: only in your own browser, and you can clear it any time."]),
       ("Your choices", [
-        "Email <a data-email data-subject=\"Privacy request\" href=\"#\"></a> to ask what we hold about you, to correct it or to have it deleted. We'll reply within 30 days and do it, with one exception: payment and accounting records from Stripe have to be kept for seven years, so those stay until that period ends.",
+        "Email <a data-email data-subject=\"Privacy request\" href=\"mailto:justin@closeculture.io\">justin@closeculture.io</a> to ask what we hold about you, to correct it or to have it deleted. We'll reply within 30 days and do it, with one exception: payment and accounting records from Stripe have to be kept for seven years, so those stay until that period ends.",
         "You can stop marketing emails at any time with the unsubscribe link, or by replying to any email."]),
     ], draft=False)
     body = f'''<section class="sec" style="padding-top:64px"><div class="narrow">
