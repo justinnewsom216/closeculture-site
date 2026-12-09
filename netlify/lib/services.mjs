@@ -86,5 +86,5 @@ export async function ghlAddTags(contactId, tags) {
 }
 
 export async function ghlSendEmail(contactId, subject, html) {
-  return ghl("POST", "/conversations/messages", { type: "Email", contactId, subject, html }, "2021-04-15");
+  return ghl("POST", "/conversations/messages", { type: "Email", contactId, subject, html, emailFrom: process.env.EMAIL_FROM || "Close Culture <justin@mail.closeculture.io>" }, "2021-04-15");
 }
