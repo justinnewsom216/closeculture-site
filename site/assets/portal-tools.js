@@ -87,7 +87,7 @@
     client(function draw(d, week) {
       $("#cc-t-next").innerHTML = nextCallHtml(d.nextCall);
       var ci = d.checkins.filter(function (c) { return c.week === week; })[0];
-      $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Got it. I\'ll go over it before our call.</p>' : '<p class="big">Not sent yet</p><p class="muted">It's quick. Send it the day before our call.</p>';
+      $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Got it. I\'ll go over it before our call.</p>' : '<p class="big">Not sent yet</p><p class="muted">It\'s quick. Send it the day before our call.</p>';
       var ws = Object.keys(d.numbers).sort(), last = ws.length ? d.numbers[ws[ws.length - 1]] : null;
       $("#cc-t-numbers").innerHTML = last ? '<p class="big">' + (last.cash != null ? money(last.cash) : val(last.closes) + " closes") + '</p><p class="muted">Week of ' + wk(ws[ws.length - 1]) + (last.closes != null && last.cash != null ? ", " + val(last.closes) + " closes" : "") + "</p>" : '<p class="big">No weeks logged</p><p class="muted">Log your first week.</p>';
       var waiting = d.calls.filter(function (c) { return !c.review; }).length, reviewed = d.calls.length - waiting;
