@@ -3,6 +3,7 @@
 import { getJSON, setJSON } from "../lib/store.mjs";
 import { getSession, json, normEmail } from "../lib/session.mjs";
 import { adminEmails } from "../lib/products.mjs";
+import { SCRIPT_REPORT } from "../lib/script-report.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
 
 const ROOM_TYPES = ["recap", "recording", "doc", "note"];
@@ -32,7 +33,7 @@ export default async (req) => {
       });
     }
     clients.sort((a, b) => b.lastSeen - a.lastSeen);
-    return json({ ok: true, week, clients });
+    return json({ ok: true, week, clients, scriptReport: SCRIPT_REPORT });
   }
 
   const email = normEmail(url.searchParams.get("e"));

@@ -41,7 +41,7 @@ export const PRODUCTS = {
     guarded: false,
   },
   cp: {
-    name: "Close Culture Coaching Portal",
+    name: "the Close Culture coaching portal",
     slug: "coaching-portal",
     accessPath: "/portal/",
     paymentLinks: [],

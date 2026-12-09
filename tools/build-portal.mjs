@@ -41,6 +41,8 @@ for (const n of nodes) {
 // ---------- clean each lesson and check it ----------
 const issues = [];   // things Justin should look at
 const notes = [];    // things removed or differences, for information
+const flags = [];    // script words that match the writing rules list. Never changed, only listed.
+const WATCH = ["unlock", "elevate", "empower", "journey", "seamless", "leverage", "dive in", "diving in", "game-changer", "game changer", "level up", "next level", "sales floor"];
 const lessons = course.modules.flatMap((m, mi) => m.lessons.map((l) => ({ ...l, module: m.title, mi })));
 
 for (const l of lessons) {
@@ -71,6 +73,8 @@ for (const l of lessons) {
   if (/—/.test(text)) issues.push(`Video ${l.n}: has an em dash.`);
   if (/rubric/i.test(text)) issues.push(`Video ${l.n}: says "rubric". It should say "scoring sheet".`);
   if (/\p{Extended_Pictographic}/u.test(text)) issues.push(`Video ${l.n}: has an emoji.`);
+  if (/!/.test(text)) flags.push(`Video ${l.n}: has an exclamation point. Left as written.`);
+  for (const w of WATCH) if (new RegExp("\\b" + w + "\\b", "i").test(text)) flags.push(`Video ${l.n}: uses "${w}". Left as written.`);
 
   const dt = docTitles[l.n] || "";
   const dm = dt.match(/^(.*?)\s*\((\d+:\d{2})\)\s*$/);
@@ -124,7 +128,7 @@ const head = (title, active = "") => `<!DOCTYPE html>
 <main>`;
 
 const foot = (pageData) => `</main>
-<footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal for Close Culture 1:1 clients. Please don't share your access.</p></div></footer>
+<footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
 <script>window.CC_COURSE=${JSON.stringify({
   slug: course.slug,
   title: course.title,
@@ -174,7 +178,7 @@ for (const l of lessons) {
   const next = lessons[l.idx + 1];
   const video = l.video
     ? `<div class="video">${embed(l.video)}</div>`
-    : `<div class="video empty"><div><p class="vtag">Video</p><p class="vmsg">Video coming soon</p><p class="vsub">Read the written companion below in the meantime.</p></div></div>`;
+    : `<div class="video empty"><div><p class="vtag">Video</p><p class="vmsg">Video coming soon</p><p class="vsub">For now, read the written version below.</p></div></div>`;
   const body = l.body || `<p>This lesson's written companion isn't ready yet.</p>`;
   const nextBtn = next
     ? `<a class="btn" href="${next.url}" data-done="${l.id}">Mark done and continue ${arrow}</a>`
@@ -211,7 +215,7 @@ const overview = course.modules.map((m, mi) => {
   return `<section class="card mod"><p class="eyebrow">${esc(m.title)}</p>${rows}${soon}</section>`;
 }).join("");
 write(course.slug, `${head(course.title, `/portal/${course.slug}/`)}
-<div class="band"><div class="wrap"><p class="eyebrow">Core course</p><h1>${esc(course.title)}</h1><p class="sub">${lessons.length} short videos covering discovery, the pitch and the objection frameworks. About ${Math.round(totalSec / 60)} minutes in total. Watch it in order once, then go back to the part you're working on.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start the course ${arrow}</a></p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Core course</p><h1>${esc(course.title)}</h1><p class="sub">${lessons.length} short videos covering discovery, the pitch and the objection frameworks. About ${Math.round(totalSec / 60)} minutes in total. Watch them in order once, then go back to the part you're working on.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start the course ${arrow}</a></p></div></div>
 <div class="wrap pagepad"><div class="prog wide"><span id="cc-prog-text">0 of ${lessons.length} done</span><div class="bar"><i id="cc-prog-bar"></i></div></div>${overview}</div>
 ${foot({ type: "overview" })}`);
 
@@ -252,17 +256,14 @@ write("admin", `${head("Admin", "")}
 <div class="wrap pagepad">
 <section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Course</th><th>Check-in this week</th><th>Latest numbers</th><th>Calls to review</th><th>Open actions</th><th>Next call</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
 <section class="card"><p class="eyebrow">Add a client</p><p>In GoHighLevel, add the tag <b>portal-client</b> to their contact. Then send them <b>closeculture.io/login/?p=cp</b>. They type their email and get a one-time sign-in link.</p></section>
-<section class="card"><p class="eyebrow">Script check from the last build</p>
-${issues.length ? `<p><b>${issues.length} thing${issues.length > 1 ? "s" : ""} to look at:</b></p><ul>${issues.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "<p>No problems found in the script text.</p>"}
-<details><summary>What was hidden or renamed (${notes.length})</summary><ul>${notes.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></details>
-</section>
+<section class="card" id="cc-script-check"><p class="eyebrow">Script check from the last build</p><p class="muted">Loading...</p></section>
 </div>
 ${foot({ type: "admin" })}`);
 
 
 // ---------- client tool pages ----------
 write("checkin", `${head("Weekly check-in", "/portal/checkin/")}
-<div class="band"><div class="wrap"><p class="eyebrow">Weekly check-in</p><h1>Before your next call</h1><p class="sub">Three quick answers so we spend the call on what matters. Fill it in a day before your session.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Weekly check-in</p><h1>Before your next call</h1><p class="sub">A few quick questions so we can use our call on what you actually need. Fill it in the day before your session.</p></div></div>
 <div class="wrap pagepad narrowish">
 <p class="status" id="cc-ci-status"></p>
 <form class="card form" id="cc-ci-form">
@@ -279,7 +280,7 @@ write("checkin", `${head("Weekly check-in", "/portal/checkin/")}
 ${foot({ type: "checkin" })}`);
 
 write("numbers", `${head("Your numbers", "/portal/numbers/")}
-<div class="band"><div class="wrap"><p class="eyebrow">Your numbers</p><h1>Track your week</h1><p class="sub">Log your numbers once a week. Leave a box empty if it doesn't apply. Rates are worked out from your own entries.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Your numbers</p><h1>Track your week</h1><p class="sub">Log your numbers once a week. Leave a box empty if it doesn't apply.<br>Your show rate and close rate come from what you enter here.</p></div></div>
 <div class="wrap pagepad">
 <form class="card form numform" id="cc-num-form">
 <label class="wk">Week starting<select name="week" id="cc-num-week"></select></label>
@@ -296,23 +297,23 @@ write("numbers", `${head("Your numbers", "/portal/numbers/")}
 ${foot({ type: "numbers" })}`);
 
 write("calls", `${head("Call reviews", "/portal/calls/")}
-<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Send a call for review</h1><p class="sub">Paste the link to a sales call recording (Fathom, Zoom, Loom or Google Drive). Your review notes show up here.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Send a call for review</h1><p class="sub">Paste the link to a sales call recording from Fathom, Zoom, Loom or Google Drive. My notes will show up under the call.</p></div></div>
 <div class="wrap pagepad narrowish">
 <form class="card form" id="cc-call-form">
-<label>Call name<input name="title" maxlength="120" placeholder="For example: Maria, Dec 9"></label>
+<label>Call name<input name="title" maxlength="120" placeholder="The prospect's first name and the date"></label>
 <label>Recording link<input name="link" maxlength="500" placeholder="https://"></label>
 <label>Anything you want me to look at? (optional)<textarea name="notes" rows="3" maxlength="1500"></textarea></label>
 <p class="err" id="cc-call-err" role="alert"></p>
 <button class="btn" type="submit">Send for review</button> <span class="status inline" id="cc-call-status"></span>
 </form>
-<p class="small muted">Make sure the link opens for anyone who has it, or for justin@closeculture.io.</p>
+<p class="small muted">Make sure I can open it. Set the link so anyone who has it can view it, or share it with justin@closeculture.io.</p>
 <h2 class="sect">Your calls</h2>
 <div id="cc-call-list"><p class="muted">Loading...</p></div>
 </div>
 ${foot({ type: "calls" })}`);
 
 write("room", `${head("Coaching room", "/portal/room/")}
-<div class="band"><div class="wrap"><p class="eyebrow">Coaching room</p><h1>Your private room</h1><p class="sub">Your next call, your action items, call recaps, recordings and coaching docs. Only you and Justin can see this.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Coaching room</p><h1>Your private room</h1><p class="sub">Your next call, your action items, and the recaps, recordings and docs from our sessions. Only you and I can see this.</p></div></div>
 <div class="wrap pagepad">
 <div class="twocol">
 <section class="card"><p class="eyebrow">Next call</p><div id="cc-room-next"><p class="muted">Loading...</p></div></section>
@@ -352,6 +353,7 @@ write("admin/client", `${head("Client", "")}
 </div>
 ${foot({ type: "adminClient" })}`);
 
+fs.writeFileSync(path.join(ROOT, "netlify", "lib", "script-report.mjs"), `// Written by tools/build-portal.mjs. Shown only on the admin page.\nexport const SCRIPT_REPORT = ${JSON.stringify({ builtAt: new Date().toISOString(), issues, notes, flags }, null, 2)};\n`);
 fs.writeFileSync(path.join(SRC, "last-build-report.txt"), [
   `Built ${lessons.length} lessons from ${course.doc}`,
   "", "To look at:", ...(issues.length ? issues : ["(none)"]),

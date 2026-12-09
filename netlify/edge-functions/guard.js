@@ -5,13 +5,16 @@ import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.
 
 export default async (request, context) => {
   const url = new URL(request.url);
-  const key = productForPath(url.pathname);
+  let clean = url.pathname;
+  try { clean = decodeURIComponent(url.pathname); } catch { return new Response("Bad request", { status: 400 }); }
+  clean = clean.toLowerCase().replace(/\/{2,}/g, "/");
+  const key = productForPath(clean);
   if (!key || !PRODUCTS[key].guarded) return context.next();
 
   const secret = await signingSecret((k) => Netlify.env.get(k));
   const session = await verify(readCookie(request.headers.get("cookie"), SESSION_COOKIE), secret);
   if (session && Array.isArray(session.p) && session.p.includes(key)) {
-    if (url.pathname.startsWith("/portal/admin") && !adminEmails((k) => Netlify.env.get(k)).includes(session.e)) {
+    if (clean.startsWith("/portal/admin") && !adminEmails((k) => Netlify.env.get(k)).includes(session.e)) {
       return Response.redirect(new URL("/portal/", url).toString(), 302);
     }
     const res = await context.next();
@@ -21,7 +24,7 @@ export default async (request, context) => {
     return out;
   }
 
-  const isPage = url.pathname.endsWith("/") || !url.pathname.split("/").pop().includes(".");
+  const isPage = clean.endsWith("/") || !clean.split("/").pop().includes(".");
   if (!isPage) return new Response("Sign in to download this file.", { status: 401, headers: { "Cache-Control": "no-store" } });
   const login = new URL("/login/", url);
   login.searchParams.set("p", key);

@@ -18,7 +18,7 @@
   function api(url, body) {
     var o = { credentials: "same-origin", headers: { "Content-Type": "application/json" } };
     if (body) { o.method = "POST"; o.body = JSON.stringify(body); }
-    return fetch(url, o).then(function (r) { return r.json().catch(function () { return { ok: false }; }); }).catch(function () { return { ok: false, message: "Couldn't reach the server. Check your connection." }; });
+    return fetch(url, o).then(function (r) { return r.json().catch(function () { return { ok: false }; }); }).catch(function () { return { ok: false, message: "Couldn't connect. Check your internet and try again." }; });
   }
   function formData(f) { var o = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) o[el.name] = el.value; }); return o; }
   function flash(el, text) { if (!el) return; el.textContent = text; setTimeout(function () { if (el.textContent === text) el.textContent = ""; }, 3500); }
@@ -26,7 +26,7 @@
 
   // ---------- shared renderers ----------
   function nextCallHtml(n) {
-    if (!n || (!n.at && !n.link)) return '<p class="muted">Not scheduled yet. Justin will add it here.</p>';
+    if (!n || (!n.at && !n.link)) return '<p class="muted">Not set yet. I\'ll add it here.</p>';
     return (n.at ? '<p class="big">' + esc(when(n.at)) + "</p>" : "") + (n.note ? "<p>" + esc(n.note) + "</p>" : "") +
       (safeLink(n.link) ? '<p><a class="btn btn-sm" href="' + safeLink(n.link) + '" target="_blank" rel="noopener">Open call link</a></p>' : "");
   }
@@ -37,11 +37,11 @@
       (admin ? '<button class="linkbtn" data-del-room="' + esc(x.id) + '">Delete</button>' : "") + "</article>";
   }
   function callHtml(c, admin) {
-    var rv = c.review ? '<div class="review"><p class="eyebrow">Review &middot; ' + esc(day(c.review.at)) + "</p>" + para(c.review.text) + "</div>" : '<p class="pill">Waiting for review</p>';
+    var rv = c.review ? '<div class="review"><p class="eyebrow">My notes &middot; ' + esc(day(c.review.at)) + "</p>" + para(c.review.text) + "</div>" : '<p class="pill">Waiting for review</p>';
     var form = admin ? '<form class="form reviewform" data-review="' + esc(c.id) + '"><label>Your review<textarea name="text" rows="5" maxlength="4000">' + esc(c.review ? c.review.text : "") + '</textarea></label><button class="btn btn-sm" type="submit">Save review</button> <span class="status inline"></span></form>' : rv;
     return '<article class="card item"><p class="eyebrow">Sent ' + esc(day(c.at)) + "</p><h3>" + esc(c.title) + "</h3>" +
       (safeLink(c.link) ? '<p><a class="textlink" href="' + safeLink(c.link) + '" target="_blank" rel="noopener">Open recording</a></p>' : "") +
-      (c.notes ? '<p class="muted">Their note: ' + para(c.notes) + "</p>" : "") + form + "</article>";
+      (c.notes ? '<p class="muted">' + (admin ? "Their note: " : "Your note: ") + para(c.notes) + "</p>" : "") + form + "</article>";
   }
   function checkinHtml(c) {
     return '<article class="card item"><p class="eyebrow">Week of ' + esc(wk(c.week)) + " &middot; " + esc(c.score) + "/10</p>" +
@@ -87,14 +87,14 @@
     client(function draw(d, week) {
       $("#cc-t-next").innerHTML = nextCallHtml(d.nextCall);
       var ci = d.checkins.filter(function (c) { return c.week === week; })[0];
-      $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Thanks. It\'s ready for your next call.</p>' : '<p class="big">Not sent yet</p><p class="muted">Takes two minutes. Send it a day before your call.</p>';
+      $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Got it. I\'ll go over it before our call.</p>' : '<p class="big">Not sent yet</p><p class="muted">It's quick. Send it the day before our call.</p>';
       var ws = Object.keys(d.numbers).sort(), last = ws.length ? d.numbers[ws[ws.length - 1]] : null;
       $("#cc-t-numbers").innerHTML = last ? '<p class="big">' + (last.cash != null ? money(last.cash) : val(last.closes) + " closes") + '</p><p class="muted">Week of ' + wk(ws[ws.length - 1]) + (last.closes != null && last.cash != null ? ", " + val(last.closes) + " closes" : "") + "</p>" : '<p class="big">No weeks logged</p><p class="muted">Log your first week.</p>';
       var waiting = d.calls.filter(function (c) { return !c.review; }).length, reviewed = d.calls.length - waiting;
       $("#cc-t-calls").innerHTML = d.calls.length ? '<p class="big">' + reviewed + " reviewed</p><p class=\"muted\">" + waiting + " waiting for review</p>" : '<p class="big">None sent yet</p><p class="muted">Send a call for review.</p>';
       $("#cc-t-actions").innerHTML = actionsHtml(d.actions.filter(function (a) { return !a.done; }).slice(0, 5), false);
       bindToggles($("#cc-t-actions"), function (nd) { draw(nd, week); });
-      $("#cc-t-room").innerHTML = d.room.length ? '<p class="eyebrow small0">' + esc(LABEL[d.room[0].type]) + " &middot; " + esc(day(d.room[0].at)) + "</p><p class=\"big\">" + esc(d.room[0].title) + '</p><p><a class="textlink" href="/portal/room/">Open it</a></p>' : '<p class="muted">Recaps and docs from your calls will show up here.</p>';
+      $("#cc-t-room").innerHTML = d.room.length ? '<p class="eyebrow small0">' + esc(LABEL[d.room[0].type]) + " &middot; " + esc(day(d.room[0].at)) + "</p><p class=\"big\">" + esc(d.room[0].title) + '</p><p><a class="textlink" href="/portal/room/">Open it</a></p>' : '<p class="muted">After each session, I\'ll post the recap and recording here.</p>';
     });
   }
 
@@ -111,7 +111,7 @@
         busy(f, false);
         if (!r.ok) { $("#cc-ci-err").textContent = r.message || "Couldn't send it. Try again."; return; }
         f.reset(); drawCi(r.data, r.week); window.scrollTo({ top: 0, behavior: "smooth" });
-        $("#cc-ci-status").textContent = "Sent. Thanks, it's ready for your next call.";
+        $("#cc-ci-status").textContent = "Got it. I'll go over it before our call.";
       });
     });
   }
@@ -146,7 +146,7 @@
   }
 
   if (type === "calls") {
-    var drawCalls = function (d) { $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here with my notes.</p>'; };
+    var drawCalls = function (d) { $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here. My notes go under each one.</p>'; };
     client(drawCalls);
     $("#cc-call-form").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target, b = formData(f); b.action = "call"; busy(f, true); $("#cc-call-err").textContent = "";
@@ -163,7 +163,7 @@
       $("#cc-room-next").innerHTML = nextCallHtml(d.nextCall);
       $("#cc-room-actions").innerHTML = actionsHtml(d.actions, false);
       bindToggles($("#cc-room-actions"), drawRoom);
-      $("#cc-room-items").innerHTML = d.room.length ? d.room.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">Recaps, recordings and docs from your coaching calls will show up here.</p>';
+      $("#cc-room-items").innerHTML = d.room.length ? d.room.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap, recording and any docs here.</p>';
     });
   }
 
@@ -171,6 +171,14 @@
   if (type === "admin") {
     api("/api/portal/admin").then(function (d) {
       var tb = $("#cc-admin-rows");
+      var sc = $("#cc-script-check");
+      if (sc && d && d.ok && d.scriptReport) {
+        var R = d.scriptReport, li = function (a) { return "<ul>" + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; };
+        sc.innerHTML = '<p class="eyebrow">Script check from the last build</p>' +
+          (R.issues.length ? "<p><b>" + R.issues.length + " thing" + (R.issues.length > 1 ? "s" : "") + " to look at:</b></p>" + li(R.issues) : "<p>No problems found in the script text.</p>") +
+          (R.flags && R.flags.length ? "<details><summary>Words to check (" + R.flags.length + ")</summary>" + li(R.flags) + "</details>" : "") +
+          "<details><summary>What was hidden or renamed (" + R.notes.length + ")</summary>" + li(R.notes) + "</details>";
+      }
       if (!d || !d.ok) { tb.innerHTML = '<tr><td colspan="8">Couldn\'t load clients. Sign in with your admin email.</td></tr>'; return; }
       if (!d.clients.length) { tb.innerHTML = '<tr><td colspan="8">No clients have signed in yet.</td></tr>'; return; }
       var total = C.lessons.length, ids = {}; C.lessons.forEach(function (l) { ids[l.id] = 1; });

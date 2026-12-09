@@ -39,7 +39,7 @@
       else if (nl) { cont.href = nl.url; cont.firstChild.nodeValue = "Continue where you left off "; }
       else { cont.href = "/portal/" + C.slug + "/"; cont.firstChild.nodeValue = "Review the course "; }
     }
-    if (line) line.textContent = !n ? "Start with Start Here. It shows you the whole call on one page." : nl ? "Next up: " + nl.title + "." : "You've finished every lesson. Go back to the part you scored lowest on and drill it.";
+    if (line) line.textContent = !n ? "Start with the first lesson. It shows you the whole call on one page." : nl ? "Next up: " + nl.title + "." : "You've finished every lesson. Go back to the part you scored lowest on and drill it.";
     var undo = $("[data-undo]");
     if (undo) undo.hidden = !done[undo.getAttribute("data-undo")];
   }
@@ -77,7 +77,7 @@
       var hello = $("#cc-hello");
       if (hello) hello.textContent = s.name ? "Welcome back, " + s.name.split(" ")[0] : "Welcome back";
       var lic = $("#cc-licensed");
-      if (lic && s.email) lic.textContent = "Private coaching portal. Signed in as " + (s.name || s.email) + ". Please don't share your access.";
+      if (lic && s.email) lic.textContent = "Private coaching portal. Signed in as " + s.email + ". Please don't share your login.";
     });
 
 })();
