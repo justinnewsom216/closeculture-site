@@ -161,3 +161,13 @@ a.tile:hover{border-color:var(--orange);color:var(--ink)}
 .btn-ghost-dark{background:transparent;color:#fff;border:1.5px solid #555}
 .btn-ghost-dark:hover{background:#262626;color:#fff}
 .band .status{color:#7fd19b}
+
+/* courses list and room videos */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.ccard{display:block;margin:0;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.ccard:hover{border-color:var(--orange);color:var(--ink)}
+.ccard[hidden]{display:none}
+.ccard h3{margin:0 0 6px;font-size:22px;font-weight:800;line-height:1.2}
+.ccard .mcount{margin-top:14px}
+.item .video{margin:4px 0 14px}
+[hidden]{display:none !important}

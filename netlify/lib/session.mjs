@@ -20,13 +20,13 @@ export function validEmail(e) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length < 200;
 }
 
-function cookie(name, value, maxAge) {
+export function cookie(name, value, maxAge) {
   return `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }
 
 // Signs the buyer in for one course (adding to any courses they're already signed in to),
 // records the device, and returns the redirect with cookies set.
-export async function completeLogin(req, email, key, name) {
+export async function completeLogin(req, email, key, name, tracks) {
   const existing = await getSession(req);
   const products = new Set(existing && existing.e === email ? existing.p : []);
   products.add(key);
@@ -36,7 +36,10 @@ export async function completeLogin(req, email, key, name) {
   await recordDevice(email, device, name);
 
   const maxAge = SESSION_DAYS * 86400;
-  const token = await sign({ e: email, p: [...products], d: device, x: Math.floor(Date.now() / 1000) + maxAge }, await cfg.secret());
+  const payload = { e: email, p: [...products], d: device, x: Math.floor(Date.now() / 1000) + maxAge };
+  const t = Array.isArray(tracks) && tracks.length ? tracks : existing && existing.e === email && existing.t;
+  if (t) payload.t = t;
+  const token = await sign(payload, await cfg.secret());
   const headers = new Headers({ Location: PRODUCTS[key].accessPath, "Cache-Control": "no-store" });
   headers.append("Set-Cookie", cookie(SESSION_COOKIE, token, maxAge));
   headers.append("Set-Cookie", cookie(DEVICE_COOKIE, device, 400 * 86400));
@@ -66,4 +69,11 @@ export async function limited(k, max) {
   const n = ((await getJSON(key)) || 0) + 1;
   await setJSON(key, n);
   return n > max;
+}
+
+// Re-signs the current session with new products or tracks. Returns a Set-Cookie value.
+export async function reissue(session, changes) {
+  const payload = { ...session, ...changes };
+  const left = Math.max(60, payload.x - Math.floor(Date.now() / 1000));
+  return cookie(SESSION_COOKIE, await sign(payload, await cfg.secret()), left);
 }

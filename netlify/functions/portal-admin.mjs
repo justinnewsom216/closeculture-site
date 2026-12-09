@@ -6,7 +6,7 @@ import { adminEmails } from "../lib/products.mjs";
 import { SCRIPT_REPORT } from "../lib/script-report.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
 
-const ROOM_TYPES = ["recap", "recording", "doc", "note"];
+const ROOM_TYPES = ["recap", "video", "recording", "doc", "note"];
 
 export default async (req) => {
   const s = await getSession(req);
@@ -23,7 +23,7 @@ export default async (req) => {
       const d = await loadData(email);
       const weeks = Object.keys(d.numbers).sort();
       clients.push({
-        email, name: rec.name || "", done: rec.done || {}, lastSeen: rec.lastSeen || 0, firstSeen: rec.firstSeen || 0,
+        email, name: rec.name || "", tracks: rec.tracks || ["rep"], removed: !!rec.removedAt, done: rec.done || {}, lastSeen: rec.lastSeen || 0, firstSeen: rec.firstSeen || 0,
         checkinThisWeek: d.checkins.some((c) => c.week === week),
         lastCheckin: d.checkins[0] ? d.checkins[0].at : 0,
         lastNumbers: weeks.length ? { week: weeks[weeks.length - 1], ...d.numbers[weeks[weeks.length - 1]] } : null,
@@ -41,7 +41,7 @@ export default async (req) => {
   const d = await loadData(email);
   if (req.method === "GET") {
     const rec = (await getJSON("portal:user:" + email)) || {};
-    return json({ ok: true, email, name: rec.name || "", week: weekOf(), done: rec.done || {}, lastSeen: rec.lastSeen || 0, data: d });
+    return json({ ok: true, email, name: rec.name || "", tracks: rec.tracks || ["rep"], week: weekOf(), done: rec.done || {}, lastSeen: rec.lastSeen || 0, data: d });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
 

@@ -1,0 +1,18 @@
+{
+  "title": "Founder Sales System",
+  "slug": "founder-system",
+  "tracks": ["founder"],
+  "order": 2,
+  "doc": "scripts.docx",
+  "blurb": "One line on what this course covers.",
+  "note": "Copy this folder, rename it (no underscore at the start), put the scripts doc next to this file, and fill in the titles below. Each lesson's text comes from the doc's 'Video N:' heading with the same number. tracks: rep, founder, or both.",
+  "modules": [
+    {
+      "title": "Module 1: Name of the module",
+      "lessons": [
+        { "n": 1, "title": "First lesson title", "time": "2:00", "video": "" },
+        { "n": 2, "title": "Second lesson title", "time": "2:00", "video": "" }
+      ]
+    }
+  ]
+}

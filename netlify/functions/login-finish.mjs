@@ -19,7 +19,7 @@ export default async (req) => {
     return expired(url, t.p, "u");
   }
   await setJSON(usedKey, { at: Date.now(), ua: (req.headers.get("user-agent") || "").slice(0, 160) });
-  return completeLogin(req, t.e, t.p, "");
+  return completeLogin(req, t.e, t.p, "", t.t);
 };
 
 function expired(url, p, why) {

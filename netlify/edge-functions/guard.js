@@ -2,6 +2,7 @@
 // sends everyone else to the sign-in page. Courses with guarded: false pass through unchanged.
 import { PRODUCTS, productForPath, adminEmails } from "../lib/products.mjs";
 import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.mjs";
+import { COURSES } from "../lib/portal-courses.mjs";
 
 export default async (request, context) => {
   const url = new URL(request.url);
@@ -16,6 +17,15 @@ export default async (request, context) => {
   if (session && Array.isArray(session.p) && session.p.includes(key)) {
     if (clean.startsWith("/portal/admin") && !adminEmails((k) => Netlify.env.get(k)).includes(session.e)) {
       return Response.redirect(new URL("/portal/", url).toString(), 302);
+    }
+    const seg = clean.split("/")[2] || "";
+    const course = clean.startsWith("/portal/") ? COURSES.find((c) => c.slug === seg) : null;
+    if (course) {
+      const isAdmin = adminEmails((k) => Netlify.env.get(k)).includes(session.e);
+      const tracks = Array.isArray(session.t) && session.t.length ? session.t : ["rep"];
+      if (!isAdmin && !course.tracks.some((t) => tracks.includes(t))) {
+        return Response.redirect(new URL("/portal/courses/", url).toString(), 302);
+      }
     }
     const res = await context.next();
     const out = new Response(res.body, res);

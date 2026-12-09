@@ -1,6 +1,19 @@
 // Shared helpers for the coaching portal.
 import { getJSON, setJSON } from "./store.mjs";
 
+// Which course tracks a client gets, from their HighLevel tags.
+// portal-rep -> rep courses, portal-founder -> founder courses. No track tag means rep.
+export function tracksFromTags(tags) {
+  const t = (tags || []).map((x) => String(x).toLowerCase());
+  const out = [];
+  if (t.includes("portal-rep")) out.push("rep");
+  if (t.includes("portal-founder")) out.push("founder");
+  return out.length ? out : ["rep"];
+}
+export function sessionTracks(s) {
+  return s && Array.isArray(s.t) && s.t.length ? s.t : ["rep"];
+}
+
 export async function touchClient(email) {
   const k = "portal:user:" + email;
   const rec = (await getJSON(k)) || { email, done: {}, firstSeen: Date.now() };

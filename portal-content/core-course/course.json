@@ -1,55 +1,196 @@
 {
   "title": "B2C Sales Process Core Course",
   "slug": "core",
+  "idPrefix": "l",
+  "tracks": [
+    "rep"
+  ],
+  "order": 1,
   "doc": "scripts.docx",
-  "note": "Titles, order and times here are the locked structure. Lesson text comes from scripts.docx by video number. To add a video later, paste its share link into the lesson's video field.",
+  "blurb": "Discovery, the pitch and the objection frameworks.",
+  "note": "Titles, order and times here are the locked structure. Lesson text comes from the scripts doc by video number. tracks decides who sees it: rep, founder, or both. To add a video, paste its share link into the lesson's video field.",
   "modules": [
     {
       "title": "Module 0: Start Here",
       "lessons": [
-        { "n": 1, "title": "Start Here: The Whole Call on One Page", "time": "2:00", "video": "" }
+        {
+          "n": 1,
+          "title": "Start Here: The Whole Call on One Page",
+          "time": "2:00",
+          "video": ""
+        }
       ]
     },
     {
       "title": "Module 1: Discovery",
       "lessons": [
-        { "n": 2, "title": "The Start Question: Brand New or Established", "time": "2:00", "video": "" },
-        { "n": 3, "title": "Outcome", "time": "2:45", "video": "" },
-        { "n": 4, "title": "Current Situation and Current Process", "time": "2:15", "video": "" },
-        { "n": 5, "title": "The Short Belief/Fear Version in Discovery", "time": "2:15", "video": "" },
-        { "n": 6, "title": "The Gap", "time": "2:00", "video": "" },
-        { "n": 7, "title": "Commit and the Two-Try Cap", "time": "2:30", "video": "" },
-        { "n": 8, "title": "Remind Them of Their Proof", "time": "2:00", "video": "" },
-        { "n": 9, "title": "Solution", "time": "1:30", "video": "" }
+        {
+          "n": 2,
+          "title": "The Start Question: Brand New or Established",
+          "time": "2:00",
+          "video": ""
+        },
+        {
+          "n": 3,
+          "title": "Outcome",
+          "time": "2:45",
+          "video": ""
+        },
+        {
+          "n": 4,
+          "title": "Current Situation and Current Process",
+          "time": "2:15",
+          "video": ""
+        },
+        {
+          "n": 5,
+          "title": "The Short Belief/Fear Version in Discovery",
+          "time": "2:15",
+          "video": ""
+        },
+        {
+          "n": 6,
+          "title": "The Gap",
+          "time": "2:00",
+          "video": ""
+        },
+        {
+          "n": 7,
+          "title": "Commit and the Two-Try Cap",
+          "time": "2:30",
+          "video": ""
+        },
+        {
+          "n": 8,
+          "title": "Remind Them of Their Proof",
+          "time": "2:00",
+          "video": ""
+        },
+        {
+          "n": 9,
+          "title": "Solution",
+          "time": "1:30",
+          "video": ""
+        }
       ]
     },
     {
       "title": "Module 2: The Pitch",
       "lessons": [
-        { "n": 10, "title": "Program Prep and the Pitch Card", "time": "2:15", "video": "" },
-        { "n": 11, "title": "Bridge", "time": "1:00", "video": "" },
-        { "n": 12, "title": "Recap", "time": "1:30", "video": "" },
-        { "n": 13, "title": "Fit", "time": "1:30", "video": "" },
-        { "n": 14, "title": "Price and Flush", "time": "1:45", "video": "" },
-        { "n": 15, "title": "What It's Not", "time": "1:15", "video": "" },
-        { "n": 16, "title": "The Path", "time": "2:00", "video": "" },
-        { "n": 17, "title": "What's Included", "time": "1:30", "video": "" },
-        { "n": 18, "title": "The Pact", "time": "2:00", "video": "" },
-        { "n": 19, "title": "Close", "time": "1:30", "video": "" },
-        { "n": 20, "title": "Where to Next", "time": "1:15", "video": "" }
+        {
+          "n": 10,
+          "title": "Program Prep and the Pitch Card",
+          "time": "2:15",
+          "video": ""
+        },
+        {
+          "n": 11,
+          "title": "Bridge",
+          "time": "1:00",
+          "video": ""
+        },
+        {
+          "n": 12,
+          "title": "Recap",
+          "time": "1:30",
+          "video": ""
+        },
+        {
+          "n": 13,
+          "title": "Fit",
+          "time": "1:30",
+          "video": ""
+        },
+        {
+          "n": 14,
+          "title": "Price and Flush",
+          "time": "1:45",
+          "video": ""
+        },
+        {
+          "n": 15,
+          "title": "What It's Not",
+          "time": "1:15",
+          "video": ""
+        },
+        {
+          "n": 16,
+          "title": "The Path",
+          "time": "2:00",
+          "video": ""
+        },
+        {
+          "n": 17,
+          "title": "What's Included",
+          "time": "1:30",
+          "video": ""
+        },
+        {
+          "n": 18,
+          "title": "The Pact",
+          "time": "2:00",
+          "video": ""
+        },
+        {
+          "n": 19,
+          "title": "Close",
+          "time": "1:30",
+          "video": ""
+        },
+        {
+          "n": 20,
+          "title": "Where to Next",
+          "time": "1:15",
+          "video": ""
+        }
       ]
     },
     {
       "title": "Module 3: Objection Frameworks",
       "comingSoon": "Individual objection videos",
       "lessons": [
-        { "n": 21, "title": "The Sorting Question", "time": "2:00", "video": "" },
-        { "n": 22, "title": "Smokescreen Framework", "time": "3:30", "video": "" },
-        { "n": 23, "title": "Partner", "time": "4:00", "video": "" },
-        { "n": 24, "title": "Worth", "time": "3:30", "video": "" },
-        { "n": 25, "title": "Logistics", "time": "3:00", "video": "" },
-        { "n": 26, "title": "Limiting Belief", "time": "3:00", "video": "" },
-        { "n": 27, "title": "Fear", "time": "2:45", "video": "" }
+        {
+          "n": 21,
+          "title": "The Sorting Question",
+          "time": "2:00",
+          "video": ""
+        },
+        {
+          "n": 22,
+          "title": "Smokescreen Framework",
+          "time": "3:30",
+          "video": ""
+        },
+        {
+          "n": 23,
+          "title": "Partner",
+          "time": "4:00",
+          "video": ""
+        },
+        {
+          "n": 24,
+          "title": "Worth",
+          "time": "3:30",
+          "video": ""
+        },
+        {
+          "n": 25,
+          "title": "Logistics",
+          "time": "3:00",
+          "video": ""
+        },
+        {
+          "n": 26,
+          "title": "Limiting Belief",
+          "time": "3:00",
+          "video": ""
+        },
+        {
+          "n": 27,
+          "title": "Fear",
+          "time": "2:45",
+          "video": ""
+        }
       ]
     }
   ]

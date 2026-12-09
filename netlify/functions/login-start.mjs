@@ -1,7 +1,8 @@
 // Step 1 of sign-in: the buyer types their email. If it bought the course, they get a one-time sign-in link.
 import { PRODUCTS } from "../lib/products.mjs";
 import { sign, randomId } from "../lib/token.mjs";
-import { cfg, stripePurchased, ghlHasTag, ghlContact, ghlSendEmail } from "../lib/services.mjs";
+import { cfg, stripePurchased, ghlHasTag, ghlContact, ghlSendEmail, ghlFindContact } from "../lib/services.mjs";
+import { tracksFromTags } from "../lib/portal.mjs";
 import { json, normEmail, validEmail, limited } from "../lib/session.mjs";
 import { setJSON } from "../lib/store.mjs";
 
@@ -34,7 +35,9 @@ export default async (req, context) => {
       const nm = [contact.firstName, contact.lastName].filter(Boolean).join(" ").trim() || String(contact.contactName || "").trim();
       if (nm) await setJSON("portal:name:" + email, nm.slice(0, 80));
     }
-    const token = await sign({ e: email, p: key, n: randomId(), x: Math.floor(Date.now() / 1000) + 20 * 60 }, await cfg.secret());
+    const tp = { e: email, p: key, n: randomId(), x: Math.floor(Date.now() / 1000) + 20 * 60 };
+    if (key === "cp") tp.t = tracksFromTags(((await ghlFindContact(email)) || contact).tags);
+    const token = await sign(tp, await cfg.secret());
     const origin = new URL(req.url).origin;
     const base = /^https:\/\/((www\.)?closeculture\.io|[a-z0-9-]+--closeculture\.netlify\.app)$/.test(origin) ? origin : cfg.site();
     const link = `${base}/api/login/finish?t=${encodeURIComponent(token)}`;

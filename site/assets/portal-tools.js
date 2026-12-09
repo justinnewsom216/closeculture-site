@@ -1,7 +1,17 @@
 // Coaching portal tools: dashboard tiles, check-in, numbers, call reviews, coaching room, admin pages.
 (function () {
-  var C = window.CC_COURSE || { lessons: [], modules: [], page: {} };
-  var type = C.page.type;
+  var CC = window.CC || { courses: [], page: {} };
+  var type = (CC.page || {}).type;
+  var TRACK_LABEL = { rep: "Sales reps", founder: "Founders" };
+  function coursesFor(tracks) { tracks = tracks && tracks.length ? tracks : ["rep"]; return CC.courses.filter(function (c) { return c.tracks.some(function (t) { return tracks.indexOf(t) >= 0; }); }); }
+  function videoEmbed(u) {
+    var m, src = null;
+    if ((m = u.match(/youtu\.be\/([\w-]+)/)) || (m = u.match(/youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)([\w-]+)/))) src = "https://www.youtube-nocookie.com/embed/" + m[1];
+    else if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/))) src = "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] : "");
+    else if ((m = u.match(/loom\.com\/(?:share|embed)\/(\w+)/))) src = "https://www.loom.com/embed/" + m[1];
+    if (/\.mp4(\?|$)/i.test(u)) return '<div class="video"><video controls preload="metadata" src="' + esc(u) + '"></video></div>';
+    return src ? '<div class="video"><iframe src="' + esc(src) + '" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "";
+  }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var para = function (s) { return esc(s).replace(/\n/g, "<br>"); };
@@ -13,7 +23,7 @@
   var when = function (iso) { if (!iso) return ""; var d = new Date(iso); return d.toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }); };
   var ago = function (t) { if (!t) return "Never"; var d = (Date.now() - t) / 86400000; return d < 1 ? "Today" : d < 2 ? "Yesterday" : Math.floor(d) + " days ago"; };
   var safeLink = function (u) { return /^https:\/\//.test(u || "") ? esc(u) : ""; };
-  var LABEL = { recap: "Call recap", recording: "Recording", doc: "Coaching doc", note: "Note" };
+  var LABEL = { recap: "Call recap", video: "Video", recording: "Recording", doc: "Coaching doc", note: "Note" };
 
   function api(url, body) {
     var o = { credentials: "same-origin", headers: { "Content-Type": "application/json" } };
@@ -31,9 +41,11 @@
       (safeLink(n.link) ? '<p><a class="btn btn-sm" href="' + safeLink(n.link) + '" target="_blank" rel="noopener">Open call link</a></p>' : "");
   }
   function roomItemHtml(x, admin) {
+    var player = x.type === "video" && safeLink(x.link) ? videoEmbed(x.link) : "";
     return '<article class="card item"><p class="eyebrow">' + esc(LABEL[x.type] || "Note") + " &middot; " + esc(day(x.at)) + "</p><h3>" + esc(x.title) + "</h3>" +
+      player +
       (x.body ? '<div class="body">' + para(x.body) + "</div>" : "") +
-      (safeLink(x.link) ? '<p><a class="textlink" href="' + safeLink(x.link) + '" target="_blank" rel="noopener">Open link</a></p>' : "") +
+      (safeLink(x.link) && !player ? '<p><a class="textlink" href="' + safeLink(x.link) + '" target="_blank" rel="noopener">' + (x.type === "video" ? "Watch the video" : "Open link") + "</a></p>" : "") +
       (admin ? '<button class="linkbtn" data-del-room="' + esc(x.id) + '">Delete</button>' : "") + "</article>";
   }
   function callHtml(c, admin) {
@@ -163,7 +175,7 @@
       $("#cc-room-next").innerHTML = nextCallHtml(d.nextCall);
       $("#cc-room-actions").innerHTML = actionsHtml(d.actions, false);
       bindToggles($("#cc-room-actions"), drawRoom);
-      $("#cc-room-items").innerHTML = d.room.length ? d.room.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap, recording and any docs here.</p>';
+      $("#cc-room-items").innerHTML = d.room.length ? d.room.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap and any videos or docs here.</p>';
     });
   }
 
@@ -181,12 +193,12 @@
       }
       if (!d || !d.ok) { tb.innerHTML = '<tr><td colspan="8">Couldn\'t load clients. Sign in with your admin email.</td></tr>'; return; }
       if (!d.clients.length) { tb.innerHTML = '<tr><td colspan="8">No clients have signed in yet.</td></tr>'; return; }
-      var total = C.lessons.length, ids = {}; C.lessons.forEach(function (l) { ids[l.id] = 1; });
       tb.innerHTML = d.clients.map(function (c) {
-        var n = Object.keys(c.done || {}).filter(function (k) { return ids[k]; }).length, pct = Math.round((n / total) * 100);
+        var cs = coursesFor(c.tracks), all = cs.reduce(function (a, x) { return a.concat(x.lessons); }, []), total = all.length;
+        var n = all.filter(function (l) { return (c.done || {})[l.id]; }).length, pct = total ? Math.round((n / total) * 100) : 0;
         var ln = c.lastNumbers ? (c.lastNumbers.cash != null ? money(c.lastNumbers.cash) : val(c.lastNumbers.closes) + " closes") + ' <span class="muted">(' + wk(c.lastNumbers.week) + ")</span>" : '<span class="muted">None</span>';
         return '<tr><td><a class="textlink" href="/portal/admin/client/?e=' + encodeURIComponent(c.email) + '">' + esc(c.name || c.email) + "</a>" + (c.name ? '<br><span class="muted small">' + esc(c.email) + "</span>" : "") + "</td>" +
-          '<td><span class="bar mini"><i style="width:' + pct + '%"></i></span>' + n + "/" + total + "</td>" +
+          "<td>" + (total ? '<span class="bar mini"><i style="width:' + pct + '%"></i></span>' + n + "/" + total : '<span class="muted">None yet</span>') + '<br><span class="muted small">' + esc((c.tracks || ["rep"]).map(function (t) { return TRACK_LABEL[t]; }).join(", ")) + (c.removed ? ", access removed" : "") + "</span></td>" +
           "<td>" + (c.checkinThisWeek ? '<span class="pill ok">Sent</span>' : '<span class="pill">Not yet</span>') + "</td>" +
           "<td>" + ln + "</td><td>" + (c.callsWaiting ? '<span class="pill warn">' + c.callsWaiting + "</span>" : "0") + "</td><td>" + c.openActions + "</td>" +
           "<td>" + (c.nextCall && c.nextCall.at ? esc(new Date(c.nextCall.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })) : '<span class="muted">Not set</span>') + "</td><td>" + ago(c.lastSeen) + "</td></tr>";
@@ -199,7 +211,7 @@
     var email = new URLSearchParams(location.search).get("e") || "";
     var url = "/api/portal/admin?e=" + encodeURIComponent(email);
     var err = $("#cc-ac-err");
-    var draw = function (d, done, lastSeen) {
+    var draw = function (d, done, lastSeen, tracks) {
       $("#cc-ac-actions").innerHTML = actionsHtml(d.actions, true);
       $("#cc-ac-roomlist").innerHTML = d.room.map(function (x) { return roomItemHtml(x, true); }).join("") || '<p class="muted">Nothing posted yet.</p>';
       $("#cc-ac-calls").innerHTML = d.calls.map(function (c) { return callHtml(c, true); }).join("") || '<p class="muted">No calls sent yet.</p>';
@@ -212,8 +224,12 @@
         nf.elements.link.value = d.nextCall.link || ""; nf.elements.note.value = d.nextCall.note || "";
       }
       if (done) {
-        var n = C.lessons.filter(function (l) { return done[l.id]; }).length;
-        $("#cc-ac-course").innerHTML = "<p>" + n + " of " + C.lessons.length + ' lessons done.</p><ul class="lessonsdone">' + C.lessons.map(function (l) { return '<li class="' + (done[l.id] ? "isdone" : "") + '">' + esc(l.title) + "</li>"; }).join("") + "</ul>";
+        var cs = coursesFor(tracks);
+        $("#cc-ac-tracks").textContent = "Track: " + (tracks && tracks.length ? tracks : ["rep"]).map(function (t) { return TRACK_LABEL[t]; }).join(", ") + ". Change it with the portal-rep or portal-founder tag in GoHighLevel.";
+        $("#cc-ac-course").innerHTML = cs.length ? cs.map(function (c) {
+          var n = c.lessons.filter(function (l) { return done[l.id]; }).length;
+          return "<p><b>" + esc(c.title) + "</b>: " + n + " of " + c.lessons.length + ' lessons done.</p><ul class="lessonsdone">' + c.lessons.map(function (l) { return '<li class="' + (done[l.id] ? "isdone" : "") + '">' + esc(l.title) + "</li>"; }).join("") + "</ul>";
+        }).join("") : '<p class="muted">No courses for this track yet.</p>';
         $("#cc-ac-sub").textContent = "Last seen: " + ago(lastSeen);
         if ($("#cc-ac-email").textContent) $("#cc-ac-sub").textContent = " \u00b7 Last seen: " + ago(lastSeen);
       }
@@ -237,7 +253,7 @@
       $("#cc-ac-email").textContent = name ? email : "";
       $("#cc-ac-nameform").elements.name.value = name || "";
     };
-    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } showName(r.name); draw(r.data, r.done, r.lastSeen); });
+    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } showName(r.name); draw(r.data, r.done, r.lastSeen, r.tracks); });
     $("#cc-ac-nameform").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target;
       api(url, { action: "setName", name: f.elements.name.value }).then(function (r) { if (r.ok) { showName(r.name); flash(f.querySelector(".status"), "Saved"); } });

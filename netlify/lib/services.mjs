@@ -75,6 +75,11 @@ export async function ghlContact(email, name) {
   return data && data.contact ? data.contact : null;
 }
 
+export async function ghlFindContact(email) {
+  const data = await ghl("GET", `/contacts/search/duplicate?locationId=${cfg.locationId()}&email=${encodeURIComponent(email)}`);
+  return (data && data.contact) || null;
+}
+
 export async function ghlHasTag(email, tag) {
   const data = await ghl("GET", `/contacts/search/duplicate?locationId=${cfg.locationId()}&email=${encodeURIComponent(email)}`);
   const c = data && data.contact;
