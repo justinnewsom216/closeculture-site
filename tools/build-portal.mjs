@@ -142,7 +142,7 @@ const back = `<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="current
 function sidebar(activeId) {
   const mods = course.modules.map((m, mi) => {
     const items = lessons.filter((l) => l.mi === mi).map((l) =>
-      `<a href="${l.url}" data-lesson="${l.id}"${l.id === activeId ? ' class="cur" aria-current="page"' : ""}><span class="dot"></span><span><span class="ln">${l.n}.</span> ${esc(l.title)}</span></a>`).join("");
+      `<a href="${l.url}" data-lesson="${l.id}"${l.id === activeId ? ' class="cur" aria-current="page"' : ""}><span class="dot"></span><span>${esc(l.title)}</span></a>`).join("");
     const soon = m.comingSoon ? `<span class="soonrow"><span class="dot"></span><span>${esc(m.comingSoon)}<em>Coming soon</em></span></span>` : "";
     return `<p class="mtitle">${esc(m.title)}</p>${items}${soon}`;
   }).join("");
@@ -205,12 +205,12 @@ ${foot({ type: "lesson", id: l.id })}`);
 const totalSec = lessons.reduce((s, l) => { const [m, sec] = l.time.split(":").map(Number); return s + m * 60 + sec; }, 0);
 const overview = course.modules.map((m, mi) => {
   const rows = lessons.filter((l) => l.mi === mi).map((l) =>
-    `<a class="lrow" href="${l.url}" data-lesson="${l.id}"><span class="dot"></span><span class="lt"><span class="ln">${l.n}.</span> ${esc(l.title)}</span><span class="tm">${esc(l.time)}</span></a>`).join("");
+    `<a class="lrow" href="${l.url}" data-lesson="${l.id}"><span class="dot"></span><span class="lt">${esc(l.title)}</span><span class="tm">${esc(l.time)}</span></a>`).join("");
   const soon = m.comingSoon ? `<div class="lrow soonrow"><span class="dot"></span><span class="lt">${esc(m.comingSoon)}</span><span class="tm">Coming soon</span></div>` : "";
   return `<section class="card mod"><p class="eyebrow">${esc(m.title)}</p>${rows}${soon}</section>`;
 }).join("");
 write(course.slug, `${head(course.title)}
-<div class="band"><div class="wrap"><p class="eyebrow">Core course</p><h1>${esc(course.title)}</h1><p class="sub">${lessons.length} short videos covering discovery, the pitch and the objection frameworks. About ${Math.round(totalSec / 60)} minutes in total. Watch it in order once, then go back to the part you're working on.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start lesson 1 ${arrow}</a></p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Core course</p><h1>${esc(course.title)}</h1><p class="sub">${lessons.length} short videos covering discovery, the pitch and the objection frameworks. About ${Math.round(totalSec / 60)} minutes in total. Watch it in order once, then go back to the part you're working on.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start the course ${arrow}</a></p></div></div>
 <div class="wrap pagepad"><div class="prog wide"><span id="cc-prog-text">0 of ${lessons.length} done</span><div class="bar"><i id="cc-prog-bar"></i></div></div>${overview}</div>
 ${foot({ type: "overview" })}`);
 
@@ -228,7 +228,7 @@ const next = [
 
 write("", `${head("Dashboard")}
 <div class="band"><div class="wrap dash-hero">
-<div><p class="eyebrow">Coaching portal</p><h1 id="cc-hello">Welcome back</h1><p class="sub" id="cc-next-line">Pick up where you left off.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start lesson 1 ${arrow}</a></p></div>
+<div><p class="eyebrow">Coaching portal</p><h1 id="cc-hello">Welcome back</h1><p class="sub" id="cc-next-line">Pick up where you left off.</p><p><a class="btn" id="cc-continue" href="${lessons[0].url}">Start the course ${arrow}</a></p></div>
 <div class="ring" aria-label="Course progress"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle cx="60" cy="60" r="52" class="rfg" id="cc-ring"/></svg><div class="rtxt"><b id="cc-pct">0%</b><span>core course</span></div></div>
 </div></div>
 <div class="wrap pagepad">

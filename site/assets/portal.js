@@ -35,11 +35,11 @@
     });
     var cont = $("#cc-continue"), nl = nextLesson(), line = $("#cc-next-line");
     if (cont) {
-      if (!n) { cont.href = C.lessons[0].url; cont.firstChild.nodeValue = "Start lesson 1 "; }
-      else if (nl) { cont.href = nl.url; cont.firstChild.nodeValue = "Continue: lesson " + nl.n + " "; }
+      if (!n) { cont.href = C.lessons[0].url; cont.firstChild.nodeValue = "Start the course "; }
+      else if (nl) { cont.href = nl.url; cont.firstChild.nodeValue = "Continue where you left off "; }
       else { cont.href = "/portal/" + C.slug + "/"; cont.firstChild.nodeValue = "Review the course "; }
     }
-    if (line) line.textContent = !n ? "Start with lesson 1. It shows you the whole call on one page." : nl ? "Next up: " + nl.title + "." : "You've finished every lesson. Go back to the part you scored lowest on and drill it.";
+    if (line) line.textContent = !n ? "Start with Start Here. It shows you the whole call on one page." : nl ? "Next up: " + nl.title + "." : "You've finished every lesson. Go back to the part you scored lowest on and drill it.";
     var undo = $("[data-undo]");
     if (undo) undo.hidden = !done[undo.getAttribute("data-undo")];
   }
@@ -97,7 +97,7 @@
           var nl = C.lessons.filter(function (l) { return !(c.done || {})[l.id]; })[0];
           var mod = nl ? C.modules[nl.mi].title : "Finished";
           var pct = Math.round((n / C.lessons.length) * 100);
-          return "<tr><td>" + esc(c.email) + "</td><td><span class=\"bar mini\"><i style=\"width:" + pct + "%\"></i></span>" + n + " of " + C.lessons.length + "</td><td>" + esc(mod) + "</td><td>" + (last && byId[last] ? esc(byId[last].n + ". " + byId[last].title) : "None yet") + "</td><td>" + when(c.lastSeen) + "</td></tr>";
+          return "<tr><td>" + esc(c.email) + "</td><td><span class=\"bar mini\"><i style=\"width:" + pct + "%\"></i></span>" + n + " of " + C.lessons.length + "</td><td>" + esc(mod) + "</td><td>" + (last && byId[last] ? esc(byId[last].title) : "None yet") + "</td><td>" + when(c.lastSeen) + "</td></tr>";
         }).join("");
       });
   }
