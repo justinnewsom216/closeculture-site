@@ -35,7 +35,8 @@
 <section class="card"><p class="eyebrow">Post to their coaching room</p>
 <form class="form" id="cc-ac-room">
 <div class="row2"><label>Type<select name="type"><option value="recap">Call recap</option><option value="video">Video</option><option value="recording">Recording</option><option value="doc">Coaching doc</option><option value="note">Note</option></select></label><label>Title<input name="title" maxlength="120" placeholder="For example: Call 3 recap"></label></div>
-<label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom, Google Doc or PDF for the rest)"></label>
+<label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom or Google Doc for the rest)"></label>
+<label>File (optional)<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"><span class="hint">PDF, Word, Excel, PowerPoint, images or text. Up to 4 MB.</span></label>
 <label>Text (optional)<textarea name="body" rows="5" maxlength="4000" placeholder="Summary, what we covered, what to do next"></textarea></label>
 <button class="btn" type="submit">Post to room</button> <span class="status inline"></span>
 </form>

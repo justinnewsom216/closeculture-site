@@ -179,3 +179,10 @@ a.tile:hover{border-color:var(--orange);color:var(--ink)}
 .vrow input{width:100%;padding:10px 12px;font:inherit;font-size:15px;border:1.5px solid var(--line2);border-radius:10px}
 .vrow input:focus{outline:none;border-color:var(--orange)}
 .vlink{display:flex;align-items:center;justify-content:center;height:100%;position:absolute;inset:0}
+
+.admintab{margin-left:auto;color:var(--deep) !important}
+.addclient input{flex:1;min-width:160px}
+.addclient{flex-wrap:wrap}
+.hint{display:block;font-weight:500;font-size:13px;color:var(--soft);margin-top:6px}
+.form input[type=file]{padding:10px;background:var(--bg)}
+.filelink{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}

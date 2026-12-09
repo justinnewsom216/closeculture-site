@@ -8,6 +8,9 @@ import { COURSES } from "../lib/portal-courses.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
 
 const ROOM_TYPES = ["recap", "video", "recording", "doc", "note"];
+const MAX_FILE = 4 * 1024 * 1024;
+const FILE_TYPES = /^(application\/pdf|image\/(png|jpe?g|gif|webp)|text\/plain|text\/csv|application\/(msword|vnd\.openxmlformats-officedocument\.[a-z.]+|vnd\.ms-excel|vnd\.ms-powerpoint))$/;
+const FILE_EXT = /\.(pdf|png|jpe?g|gif|webp|txt|csv|docx?|xlsx?|pptx?)$/i;
 
 export default async (req) => {
   const s = await getSession(req);
@@ -28,6 +31,20 @@ export default async (req) => {
     if (link) videos[lesson] = link; else delete videos[lesson];
     await setJSON("portal:videos", videos);
     return json({ ok: true, videos });
+  }
+
+  // Add a client before they've signed in, so you can set up their room.
+  if (req.method === "POST" && url.searchParams.get("add") === "1") {
+    let ab = {};
+    try { ab = await req.json(); } catch { return json({ ok: false }, 400); }
+    const em = normEmail(ab.email);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return json({ ok: false, message: "Enter a valid email." }, 400);
+    if (!idx.includes(em)) { idx.push(em); await setJSON("portal:clients", idx); }
+    const rec = (await getJSON("portal:user:" + em)) || { email: em, done: {}, firstSeen: 0, lastSeen: 0 };
+    const nm = clean(ab.name, 80);
+    if (nm) { rec.name = nm; rec.nameSet = true; }
+    await setJSON("portal:user:" + em, rec);
+    return json({ ok: true, email: em });
   }
 
   if (req.method === "GET" && !url.searchParams.get("e")) {
@@ -81,14 +98,30 @@ export default async (req) => {
       const title = clean(b.title, LIMITS.title);
       const body = clean(b.body, LIMITS.long);
       if (!title) return bad("Add a title.");
-      if (!body && !link) return bad("Add some text or a link.");
-      d.room.unshift({ id: rid(), at: Date.now(), type, title, body, link });
+      let file = null;
+      if (b.file && b.file.data) {
+        const name = clean(b.file.name, 120) || "file";
+        const ftype = String(b.file.type || "application/octet-stream").slice(0, 100);
+        if (!FILE_TYPES.test(ftype) && !FILE_EXT.test(name)) return bad("That file type isn't supported. Use PDF, Word, Excel, PowerPoint, an image or a text file.");
+        const data = String(b.file.data);
+        if (!/^[A-Za-z0-9+/=]+$/.test(data)) return bad("That file didn't upload correctly. Try again.");
+        const size = Math.floor((data.length * 3) / 4);
+        if (size > MAX_FILE) return bad("That file is over 4 MB. Share it as a Google Drive link instead.");
+        const fid = rid() + rid();
+        await setJSON("portal:file:" + fid, { owner: email, name, type: ftype, size, data, at: Date.now() });
+        file = { id: fid, name, type: ftype, size };
+      }
+      if (!body && !link && !file) return bad("Add some text, a link or a file.");
+      d.room.unshift({ id: rid(), at: Date.now(), type, title, body, link, file });
       d.room = d.room.slice(0, LIMITS.list);
       break;
     }
-    case "roomDelete":
+    case "roomDelete": {
+      const gone = d.room.find((x) => x.id === b.id);
+      if (gone && gone.file) await setJSON("portal:file:" + gone.file.id, { deleted: true });
       d.room = d.room.filter((x) => x.id !== b.id);
       break;
+    }
     case "actionAdd": {
       const text = clean(b.text, 300);
       if (!text) return bad("Write the action item.");

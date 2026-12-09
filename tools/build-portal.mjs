@@ -283,7 +283,11 @@ write("admin", `${head("Admin", "")}
 <div class="band"><div class="wrap"><p class="eyebrow">Admin</p><h1>Client progress</h1><p class="sub">Only you can see this page. Click a client to post recaps, videos, action items and call reviews.</p></div></div>
 <div class="wrap pagepad">
 <section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Courses</th><th>Check-in this week</th><th>Latest numbers</th><th>Calls to review</th><th>Open actions</th><th>Next call</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
-<section class="card"><p class="eyebrow">Add a client</p><p>In GoHighLevel, add the tag <b>portal-client</b> to their contact, plus <b>portal-rep</b> or <b>portal-founder</b> for the courses they should see. No track tag means rep. Then send them <b>closeculture.io/login/?p=cp</b>. They type their email and get a one-time sign-in link.</p><p>To end someone's access, remove <b>portal-client</b>. They're signed out the next time they open the portal.</p></section>
+<section class="card"><p class="eyebrow">Add a client</p>
+<form class="form inlineform addclient" id="cc-add-client"><input name="email" type="email" placeholder="Client's email" required><input name="name" placeholder="Their name"><button class="btn" type="submit">Add client</button></form>
+<p class="err" id="cc-add-err" role="alert"></p>
+<p class="small">This puts them on your list so you can set up their room now. To let them sign in, their GoHighLevel contact needs the tag <b>portal-client</b>, plus <b>portal-rep</b> or <b>portal-founder</b> for the courses they should see (no track tag means rep). Then send them <b>closeculture.io/login/?p=cp</b>.</p>
+<p class="small">To end someone's access, remove <b>portal-client</b>. They're signed out the next time they open the portal.</p></section>
 <section class="card"><p class="eyebrow">Course videos</p><p>Paste a video link for each lesson as you film them. It shows up for clients right away.</p><p><a class="btn btn-sm" href="/portal/admin/videos/">Add course videos</a></p></section>
 <section class="card" id="cc-script-check"><p class="eyebrow">Script check from the last build</p><p class="muted">Loading...</p></section>
 </div>
@@ -367,7 +371,8 @@ write("admin/client", `${head("Client", "")}
 <section class="card"><p class="eyebrow">Post to their coaching room</p>
 <form class="form" id="cc-ac-room">
 <div class="row2"><label>Type<select name="type"><option value="recap">Call recap</option><option value="video">Video</option><option value="recording">Recording</option><option value="doc">Coaching doc</option><option value="note">Note</option></select></label><label>Title<input name="title" maxlength="120" placeholder="For example: Call 3 recap"></label></div>
-<label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom, Google Doc or PDF for the rest)"></label>
+<label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom or Google Doc for the rest)"></label>
+<label>File (optional)<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"><span class="hint">PDF, Word, Excel, PowerPoint, images or text. Up to 4 MB.</span></label>
 <label>Text (optional)<textarea name="body" rows="5" maxlength="4000" placeholder="Summary, what we covered, what to do next"></textarea></label>
 <button class="btn" type="submit">Post to room</button> <span class="status inline"></span>
 </form>

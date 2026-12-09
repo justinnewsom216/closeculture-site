@@ -46,6 +46,7 @@
       player +
       (x.body ? '<div class="body">' + para(x.body) + "</div>" : "") +
       (safeLink(x.link) && !player ? '<p><a class="textlink" href="' + safeLink(x.link) + '" target="_blank" rel="noopener">' + (x.type === "video" ? "Watch the video" : "Open link") + "</a></p>" : "") +
+      (x.file && x.file.id ? '<p><a class="filelink" href="/api/portal/file?id=' + encodeURIComponent(x.file.id) + '" target="_blank" rel="noopener">' + esc(x.file.name) + '</a> <span class="muted small">' + Math.max(1, Math.round((x.file.size || 0) / 1024)) + " KB</span></p>" : "") +
       (admin ? '<button class="linkbtn" data-del-room="' + esc(x.id) + '">Delete</button>' : "") + "</article>";
   }
   function callHtml(c, admin) {
@@ -201,10 +202,21 @@
           "<td>" + (total ? '<span class="bar mini"><i style="width:' + pct + '%"></i></span>' + n + "/" + total : '<span class="muted">None yet</span>') + '<br><span class="muted small">' + esc((c.tracks || ["rep"]).map(function (t) { return TRACK_LABEL[t]; }).join(", ")) + (c.removed ? ", access removed" : "") + "</span></td>" +
           "<td>" + (c.checkinThisWeek ? '<span class="pill ok">Sent</span>' : '<span class="pill">Not yet</span>') + "</td>" +
           "<td>" + ln + "</td><td>" + (c.callsWaiting ? '<span class="pill warn">' + c.callsWaiting + "</span>" : "0") + "</td><td>" + c.openActions + "</td>" +
-          "<td>" + (c.nextCall && c.nextCall.at ? esc(new Date(c.nextCall.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })) : '<span class="muted">Not set</span>') + "</td><td>" + ago(c.lastSeen) + "</td></tr>";
+          "<td>" + (c.nextCall && c.nextCall.at ? esc(new Date(c.nextCall.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })) : '<span class="muted">Not set</span>') + "</td><td>" + (c.lastSeen ? ago(c.lastSeen) : '<span class="muted">Not signed in yet</span>') + "</td></tr>";
       }).join("");
     });
   }
+
+  // ---------- admin: add a client ----------
+  var addForm = $("#cc-add-client");
+  if (addForm) addForm.addEventListener("submit", function (e) {
+    e.preventDefault(); $("#cc-add-err").textContent = "";
+    var b = formData(addForm);
+    api("/api/portal/admin?add=1", b).then(function (r) {
+      if (!r.ok) { $("#cc-add-err").textContent = r.message || "Couldn't add them. Try again."; return; }
+      location.href = "/portal/admin/client/?e=" + encodeURIComponent(r.email);
+    });
+  });
 
   // ---------- admin: course videos ----------
   if (type === "adminVideos") {
@@ -249,8 +261,8 @@
           var n = c.lessons.filter(function (l) { return done[l.id]; }).length;
           return "<p><b>" + esc(c.title) + "</b>: " + n + " of " + c.lessons.length + ' lessons done.</p><ul class="lessonsdone">' + c.lessons.map(function (l) { return '<li class="' + (done[l.id] ? "isdone" : "") + '">' + esc(l.title) + "</li>"; }).join("") + "</ul>";
         }).join("") : '<p class="muted">No courses for this track yet.</p>';
-        $("#cc-ac-sub").textContent = "Last seen: " + ago(lastSeen);
-        if ($("#cc-ac-email").textContent) $("#cc-ac-sub").textContent = " \u00b7 Last seen: " + ago(lastSeen);
+        $("#cc-ac-sub").textContent = lastSeen ? "Last seen: " + ago(lastSeen) : "Not signed in yet";
+        if ($("#cc-ac-email").textContent) $("#cc-ac-sub").textContent = " \u00b7 " + (lastSeen ? "Last seen: " + ago(lastSeen) : "Not signed in yet");
       }
       bindAdmin();
     };
@@ -279,6 +291,17 @@
     });
     $("#cc-ac-next").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target, b = formData(f); b.action = "nextCall"; if (b.at) b.at = new Date(b.at).toISOString(); post(b, f.querySelector(".status")); });
     $("#cc-ac-action").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target; post({ action: "actionAdd", text: f.elements.text.value }).then(function (r) { if (r) f.reset(); }); });
-    $("#cc-ac-room").addEventListener("submit", function (e) { e.preventDefault(); var f = e.target, b = formData(f); b.action = "roomAdd"; post(b, f.querySelector(".status")).then(function (r) { if (r) f.reset(); }); });
+    $("#cc-ac-room").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, b = formData(f), input = f.elements.file, file = input && input.files && input.files[0];
+      delete b.file; b.action = "roomAdd";
+      var go = function () { busy(f, true); post(b, f.querySelector(".status")).then(function (r) { busy(f, false); if (r) f.reset(); }); };
+      if (!file) return go();
+      if (file.size > 4 * 1024 * 1024) { err.textContent = "That file is over 4 MB. Share it as a Google Drive link instead."; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      var rd = new FileReader();
+      rd.onload = function () { b.file = { name: file.name, type: file.type, data: String(rd.result).split(",")[1] || "" }; go(); };
+      rd.onerror = function () { err.textContent = "Couldn't read that file. Try again."; };
+      rd.readAsDataURL(file);
+    });
   }
 })();

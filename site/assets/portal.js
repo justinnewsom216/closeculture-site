@@ -134,6 +134,14 @@
       done = s.done || {};
       tracks = s.tracks || ["rep"];
       window.CC_STATE = s;
+      if (s.admin) {
+        var tabs = $(".tabs .wrap");
+        if (tabs && !tabs.querySelector(".admintab")) {
+          var a = document.createElement("a");
+          a.href = "/portal/admin/"; a.className = "admintab" + (location.pathname.indexOf("/portal/admin") === 0 ? " on" : ""); a.textContent = "Admin";
+          tabs.appendChild(a);
+        }
+      }
       paint();
       var hello = $("#cc-hello");
       if (hello) hello.textContent = s.name ? "Welcome back, " + s.name.split(" ")[0] : "Welcome back";
