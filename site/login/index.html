@@ -49,8 +49,9 @@
 <script>
 (function(){
 var q=new URLSearchParams(location.search),p=q.get("p")||"oa";
-var names={oa:"Offer Activation",ptp:"Pitch to Paid",fu:"Follow-Up and Recovery",lrr:"Land the Right Role",iim:"Is It Me or the Offer?",stc:"Setter to Closer"};
+var names={oa:"Offer Activation",ptp:"Pitch to Paid",fu:"Follow-Up and Recovery",lrr:"Land the Right Role",iim:"Is It Me or the Offer?",stc:"Setter to Closer",cp:"Coaching portal"};
 if(names[p])document.getElementById("cc-eyebrow").textContent=names[p];
+if(p==="cp"){document.getElementById("cc-lede").textContent="Enter the email you use for coaching. We'll send you a link that opens your portal.";}
 var note=document.getElementById("cc-note");
 if(q.get("expired")){note.textContent="That sign-in link expired or was already used. Send yourself a new one below.";note.style.display="block";}
 if(q.get("signedout")){note.textContent="You're signed out on this device.";note.style.display="block";}

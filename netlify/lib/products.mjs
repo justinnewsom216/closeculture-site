@@ -40,6 +40,14 @@ export const PRODUCTS = {
     buyerTag: "buyer-is-it-me",
     guarded: false,
   },
+  cp: {
+    name: "Close Culture Coaching Portal",
+    slug: "coaching-portal",
+    accessPath: "/portal/",
+    paymentLinks: [],
+    buyerTag: "portal-client",
+    guarded: true,
+  },
   stc: {
     name: "Setter to Closer",
     slug: "setter-to-closer",
@@ -56,4 +64,10 @@ export function productForPath(pathname) {
     if (pathname === base || pathname.startsWith(base + "/")) return key;
   }
   return null;
+}
+
+// Emails that can open /portal/admin/. Set ADMIN_EMAILS in Netlify (comma separated) to change.
+export function adminEmails(get) {
+  const v = (get && get("ADMIN_EMAILS")) || "justin@closeculture.io";
+  return v.split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
 }

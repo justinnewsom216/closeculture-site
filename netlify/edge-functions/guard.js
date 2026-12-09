@@ -1,6 +1,6 @@
-// Runs before every request under /access/. Lets a signed-in buyer through to their course,
+// Runs before every request under /access/ and /portal/. Lets a signed-in buyer through to their course,
 // sends everyone else to the sign-in page. Courses with guarded: false pass through unchanged.
-import { PRODUCTS, productForPath } from "../lib/products.mjs";
+import { PRODUCTS, productForPath, adminEmails } from "../lib/products.mjs";
 import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.mjs";
 
 export default async (request, context) => {
@@ -11,6 +11,9 @@ export default async (request, context) => {
   const secret = await signingSecret((k) => Netlify.env.get(k));
   const session = await verify(readCookie(request.headers.get("cookie"), SESSION_COOKIE), secret);
   if (session && Array.isArray(session.p) && session.p.includes(key)) {
+    if (url.pathname.startsWith("/portal/admin") && !adminEmails((k) => Netlify.env.get(k)).includes(session.e)) {
+      return Response.redirect(new URL("/portal/", url).toString(), 302);
+    }
     const res = await context.next();
     const out = new Response(res.body, res);
     out.headers.set("Cache-Control", "private, no-store");
@@ -25,4 +28,4 @@ export default async (request, context) => {
   return Response.redirect(login.toString(), 302);
 };
 
-export const config = { path: "/access/*" };
+export const config = { path: ["/access/*", "/portal", "/portal/*"] };

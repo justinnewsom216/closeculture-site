@@ -3,6 +3,11 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@netlify/blobs": "^8.1.0"
+    "@netlify/blobs": "^8.1.0",
+    "mammoth": "^1.13.1",
+    "node-html-parser": "^6.1.13"
+  },
+  "scripts": {
+    "build": "node tools/build-portal.mjs"
   }
 }

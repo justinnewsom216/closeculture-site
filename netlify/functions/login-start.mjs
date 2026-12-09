@@ -6,6 +6,8 @@ import { json, normEmail, validEmail, limited } from "../lib/session.mjs";
 
 const SENT = { ok: true, message: "If that email bought this course, a sign-in link is on its way. Check your inbox and spam folder." };
 
+const SENT_CP = { ok: true, message: "If that email has portal access, a sign-in link is on its way. Check your inbox and spam folder." };
+
 export default async (req, context) => {
   if (req.method !== "POST") return json({ ok: false }, 405);
   let body = {};
@@ -23,7 +25,7 @@ export default async (req, context) => {
     const p = PRODUCTS[key];
     let buyer = await stripePurchased(email, key);
     if (!buyer && (await ghlHasTag(email, p.buyerTag))) buyer = { name: "" };
-    if (!buyer) return json(SENT);
+    if (!buyer) return json(key === "cp" ? SENT_CP : SENT);
 
     const contact = await ghlContact(email, buyer.name);
     if (!contact) throw new Error("no contact");
@@ -32,7 +34,7 @@ export default async (req, context) => {
     const base = /^https:\/\/((www\.)?closeculture\.io|[a-z0-9-]+--closeculture\.netlify\.app)$/.test(origin) ? origin : cfg.site();
     const link = `${base}/api/login/finish?t=${encodeURIComponent(token)}`;
     await ghlSendEmail(contact.id, `Your sign-in link for ${p.name}`, emailHtml(p.name, link));
-    return json(SENT);
+    return json(key === "cp" ? SENT_CP : SENT);
   } catch (e) {
     console.error("login-start", e.message);
     return json({ ok: false, message: "We couldn't send the link just now. Try again in a minute, or email justin@closeculture.io." }, 502);
