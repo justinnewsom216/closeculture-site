@@ -153,8 +153,9 @@
         </div>
 
         <div class="cr-field">
-          <label for="prospect">Prospect's first name <span class="cr-opt">(optional)</span></label>
-          <input type="text" id="prospect" name="prospect" autocomplete="off">
+          <label for="prospect">Prospect's first name</label>
+          <input type="text" id="prospect" name="prospect" autocomplete="off" required>
+          <p class="cr-err">Add the prospect's first name.</p>
         </div>
 
         <div class="cr-transcript" id="transcriptBlock">
@@ -180,13 +181,15 @@
         </div>
 
         <div class="cr-field">
-          <label for="wentWrong">What do you think went wrong? <span class="cr-opt">(optional)</span></label>
-          <input type="text" id="wentWrong" name="wentWrong" maxlength="500">
+          <label for="wentWrong">What do you think went wrong?</label>
+          <input type="text" id="wentWrong" name="wentWrong" maxlength="500" required>
+          <p class="cr-err">Tell us what you think went wrong.</p>
         </div>
 
         <div class="cr-field">
-          <label for="question">One question you want answered about this call <span class="cr-opt">(optional)</span></label>
-          <input type="text" id="question" name="question" maxlength="500">
+          <label for="question">One question you want answered about this call</label>
+          <input type="text" id="question" name="question" maxlength="500" required>
+          <p class="cr-err">Add the one question you want answered.</p>
         </div>
 
         <div class="cr-hp" aria-hidden="true">
@@ -277,7 +280,7 @@
 
   function validate(){
     var first = null;
-    ["fullName","email","role","callDate","outcome"].forEach(function(id){
+    ["fullName","email","role","callDate","outcome","prospect","wentWrong","question"].forEach(function(id){
       var el = document.getElementById(id);
       var bad = !el.value.trim() || (id === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
       if (id === "callDate" && el.value && el.value > el.max) bad = true;
