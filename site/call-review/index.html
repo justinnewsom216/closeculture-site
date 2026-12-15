@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your sales call graded | Close Culture</title>
+<meta name="description" content="Send your call and get back a scored report with what you did well, what to tighten up, and drills for this week.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Get your sales call graded | Close Culture">
+<meta property="og:description" content="Send your call and get back a scored report with what you did well, what to tighten up, and drills for this week.">
+<meta property="og:image" content="/assets/og.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Call review intake page. Page-only styles, built on the site.css variables. */
+.cr-hero{padding:64px 0 28px}
+.cr-hero .lede{margin-bottom:0}
+.cr-sample{margin:32px auto 0;max-width:300px}
+.cr-sample img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cr-sample .ph{aspect-ratio:8.5/11;border:1.5px dashed var(--line2);border-radius:14px;display:grid;place-items:center;color:var(--soft);font-weight:700;font-size:17px;padding:24px;text-align:center}
+.cr-form-sec{padding:28px 0 96px}
+.cr-form{display:flex;flex-direction:column;gap:24px}
+.cr-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cr-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cr-field label,.cr-legend{font-size:17px;font-weight:700;color:var(--ink)}
+.cr-opt{font-weight:500;color:var(--soft)}
+.cr-help{font-size:16px;color:var(--soft);margin:-2px 0 0;line-height:1.5}
+.cr-form input[type=text],.cr-form input[type=email],.cr-form input[type=url],.cr-form input[type=date],.cr-form select,.cr-form textarea{
+  width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px;min-height:52px;-webkit-appearance:none;appearance:none}
+.cr-form select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A3A3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:44px}
+.cr-form textarea{min-height:220px;resize:vertical;line-height:1.5}
+.cr-form input:focus,.cr-form select:focus,.cr-form textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(199,107,43,.18)}
+.cr-form [aria-invalid=true]{border-color:var(--deep)}
+.cr-err{display:none;font-size:16px;font-weight:600;color:var(--deep);margin:0}
+.cr-field.bad .cr-err,.cr-transcript.bad .cr-err,.cr-check.bad .cr-err{display:block}
+.cr-transcript{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;display:flex;flex-direction:column;gap:14px}
+.cr-or{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cr-or::before,.cr-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cr-drop{position:relative;border:1.5px dashed var(--line2);border-radius:12px;padding:20px;text-align:center;background:#fff;transition:background .15s,border-color .15s}
+.cr-drop.over{background:var(--sand);border-color:var(--orange)}
+.cr-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.cr-drop .t{font-weight:700;font-size:17px}
+.cr-drop .s{font-size:15px;color:var(--soft);margin-top:2px}
+.cr-file{display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--sand);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:600}
+.cr-file.on{display:flex}
+.cr-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cr-file button{flex:none;background:none;border:0;font:inherit;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.cr-check{display:flex;flex-direction:column;gap:6px}
+.cr-check label{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer}
+.cr-check input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--orange)}
+.cr-submit{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.cr-submit .btn{width:100%}
+.cr-submit .btn[disabled]{background:var(--sand);color:var(--soft);cursor:default}
+.cr-private{margin:0;text-align:center;font-size:16px;color:var(--soft)}
+.cr-alert{display:none}
+.cr-alert.on{display:block}
+.cr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cr-thanks{display:none;padding:32px 28px}
+.cr-thanks.on{display:block}
+.cr-thanks p{margin:0;font-size:19px;color:var(--ink2)}
+@media (max-width:640px){
+  .cr-hero{padding:44px 0 20px}
+  .cr-sample{max-width:190px;margin-top:24px}
+  .cr-row{grid-template-columns:1fr}
+  .cr-form-sec{padding:20px 0 68px}
+  .cr-form-sec .box{padding:22px 18px}
+  .narrow{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="Close Culture home"><img src="/assets/cc-mark.png" alt=""><span>CLOSE <b>CULTURE</b></span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#community-home" class="hide-sm">Community</a>
+<a href="/courses/">Courses</a>
+<a href="/#coaching" class="hide-sm">Coaching</a>
+<a href="/#about" class="hide-sm">About</a>
+<a class="btn" data-link="skool" href="https://www.skool.com/justsales-4141/about">Join free</a>
+</nav></div></header>
+
+<main>
+<section class="cr-hero center" id="top">
+  <div class="narrow">
+    <h1 class="display">Get your sales call <em>graded</em></h1>
+    <p class="lede">Send your call and get back a scored report with what you did well, what to tighten up, and drills for this week.</p>
+    <figure class="cr-sample" style="margin-left:auto;margin-right:auto">
+      <!-- SWAP: replace the placeholder div with the sample report image, for example:
+           <img src="/assets/call-review-sample.png" alt="Front page of a sample call report" width="840" height="1087" loading="lazy"> -->
+      <img src="/assets/call-review-sample.png" alt="Front page of a sample call report" width="840" height="1087" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="cr-form-sec">
+  <div class="narrow">
+
+    <div class="box cr-thanks" id="thanks" tabindex="-1" role="status">
+      <h2 class="h2">Got it.</h2>
+      <p>Your report usually comes back within 48 hours by email. Keep running calls in the meantime.</p>
+    </div>
+
+    <div class="box" id="formBox">
+      <form class="cr-form" id="crForm" novalidate>
+
+        <p class="note cr-alert" id="formAlert" role="alert"></p>
+
+        <div class="cr-row">
+          <div class="cr-field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+            <p class="cr-err">Add your full name.</p>
+          </div>
+          <div class="cr-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+            <p class="cr-err">Add an email we can send your report to.</p>
+          </div>
+        </div>
+
+        <div class="cr-field">
+          <label for="role">Who are you</label>
+          <select id="role" name="role" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Skool member</option>
+            <option>1:1 client</option>
+            <option>Rep on Justin's team</option>
+          </select>
+          <p class="cr-err">Pick one.</p>
+        </div>
+
+        <div class="cr-row">
+          <div class="cr-field">
+            <label for="callDate">Call date</label>
+            <input type="date" id="callDate" name="callDate" required>
+            <p class="cr-err">Add the date of the call.</p>
+          </div>
+          <div class="cr-field">
+            <label for="outcome">Outcome</label>
+            <select id="outcome" name="outcome" required>
+              <option value="" selected disabled>Choose one</option>
+              <option>Closed</option>
+              <option>Not closed</option>
+              <option>Follow-up booked</option>
+            </select>
+            <p class="cr-err">Pick the outcome.</p>
+          </div>
+        </div>
+
+        <div class="cr-field">
+          <label for="prospect">Prospect's first name</label>
+          <input type="text" id="prospect" name="prospect" autocomplete="off" required>
+          <p class="cr-err">Add the prospect's first name.</p>
+        </div>
+
+        <div class="cr-transcript" id="transcriptBlock">
+          <div class="cr-field">
+            <label for="transcript">Transcript</label>
+            <p class="cr-help">Paste it here, or upload the file below. One of the two is enough.</p>
+            <textarea id="transcript" name="transcript" spellcheck="false"></textarea>
+          </div>
+          <div class="cr-or">or</div>
+          <div class="cr-drop" id="drop">
+            <input type="file" id="file" name="file" accept=".txt,.docx,.pdf,.vtt,.srt" aria-label="Upload transcript file">
+            <div class="t">Upload a transcript file</div>
+            <div class="s">.txt, .docx, .pdf, .vtt or .srt, up to 10&nbsp;MB</div>
+          </div>
+          <div class="cr-file" id="fileChip"><span id="fileName"></span><button type="button" id="fileRemove">Remove</button></div>
+          <p class="cr-err" id="transcriptErr">Paste the transcript or upload a file.</p>
+        </div>
+
+        <div class="cr-field">
+          <label for="recording">Fathom or recording link <span class="cr-opt">(optional)</span></label>
+          <input type="url" id="recording" name="recording" inputmode="url" placeholder="https://">
+          <p class="cr-err">That link doesn't look right. It should start with https://</p>
+        </div>
+
+        <div class="cr-field">
+          <label for="wentWrong">What do you think went wrong?</label>
+          <input type="text" id="wentWrong" name="wentWrong" maxlength="500" required>
+          <p class="cr-err">Tell us what you think went wrong.</p>
+        </div>
+
+        <div class="cr-field">
+          <label for="question">One question you want answered about this call</label>
+          <input type="text" id="question" name="question" maxlength="500" required>
+          <p class="cr-err">Add the one question you want answered.</p>
+        </div>
+
+        <div class="cr-hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="cr-check" id="consentBlock">
+          <label><input type="checkbox" id="consent" name="consent" required> I have the right to share this call and the prospect agreed to be recorded.</label>
+          <p class="cr-err">Check this box to send your call.</p>
+        </div>
+
+        <div class="cr-submit">
+          <button class="btn btn-lg" type="submit" id="submitBtn">
+            <span id="submitLabel">Send my call</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="cr-private">Your call stays private and is only used to coach you.</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+<p style="margin:0;color:var(--ink);font-weight:800;letter-spacing:.14em">CLOSE <span style="color:var(--deep)">CULTURE</span></p>
+<div class="links"><a href="/courses/">Courses</a><a href="/refund/">All sales final</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div>
+<p style="margin:0 0 8px">Close Culture is the seller of all products offered on this site. Payments are processed by Stripe.</p>
+<p style="margin:0">Results vary and depend on your offer, your company and the work you put in. Nothing on this site promises a job, placement, income or close rate. Not affiliated with or endorsed by Skool. &copy; <span data-year>2026</span> Close Culture.</p>
+</div></footer>
+
+<script>
+(function(){
+  // Paste the Google Apps Script web app URL here after you deploy it (see SETUP.md).
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbymNO0jxCz-l619goKzEsv6AImRmGEz0G-Nnd1PcBVkbFBsTJVzNHfol8obqwFl911Hjw/exec";
+  var MAX_BYTES = 10 * 1024 * 1024;
+  var ALLOWED = ["txt","docx","pdf","vtt","srt"];
+
+  var form = document.getElementById("crForm");
+  var fileInput = document.getElementById("file");
+  var drop = document.getElementById("drop");
+  var chip = document.getElementById("fileChip");
+  var fileName = document.getElementById("fileName");
+  var alertBox = document.getElementById("formAlert");
+  var btn = document.getElementById("submitBtn");
+  var btnLabel = document.getElementById("submitLabel");
+  var picked = null;
+
+  var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();
+
+  // Call date can't be in the future.
+  var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  document.getElementById("callDate").max = d.toISOString().slice(0,10);
+
+  function ext(n){ var i = n.lastIndexOf("."); return i < 0 ? "" : n.slice(i+1).toLowerCase(); }
+
+  function setFile(f){
+    alertBox.classList.remove("on");
+    if (!f) { picked = null; chip.classList.remove("on"); fileInput.value = ""; return; }
+    if (ALLOWED.indexOf(ext(f.name)) < 0) { showAlert("That file type won't work. Use .txt, .docx, .pdf, .vtt or .srt."); fileInput.value = ""; return; }
+    if (f.size > MAX_BYTES) { showAlert("That file is over 10 MB. Paste the transcript instead, or upload a smaller file."); fileInput.value = ""; return; }
+    picked = f; fileName.textContent = f.name; chip.classList.add("on");
+    document.getElementById("transcriptBlock").classList.remove("bad");
+  }
+
+  fileInput.addEventListener("change", function(){ setFile(fileInput.files[0]); });
+  document.getElementById("fileRemove").addEventListener("click", function(){ setFile(null); });
+  ["dragenter","dragover"].forEach(function(e){ drop.addEventListener(e, function(){ drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(e){ drop.addEventListener(e, function(){ drop.classList.remove("over"); }); });
+
+  function showAlert(msg){ alertBox.textContent = msg; alertBox.classList.add("on"); }
+
+  function mark(el, bad){
+    var wrap = el.closest(".cr-field") || el.closest(".cr-check");
+    if (wrap) wrap.classList.toggle("bad", bad);
+    el.setAttribute("aria-invalid", bad ? "true" : "false");
+    return bad;
+  }
+
+  form.addEventListener("input", function(e){
+    var w = e.target.closest(".cr-field, .cr-check");
+    if (w && w.classList.contains("bad")) { w.classList.remove("bad"); e.target.setAttribute("aria-invalid","false"); }
+    if (e.target.id === "transcript") document.getElementById("transcriptBlock").classList.remove("bad");
+  });
+
+  function validate(){
+    var first = null;
+    ["fullName","email","role","callDate","outcome","prospect","wentWrong","question"].forEach(function(id){
+      var el = document.getElementById(id);
+      var bad = !el.value.trim() || (id === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      if (id === "callDate" && el.value && el.value > el.max) bad = true;
+      if (mark(el, bad) && !first) first = el;
+    });
+    var rec = document.getElementById("recording");
+    if (mark(rec, rec.value.trim() !== "" && !/^https?:\/\/\S+$/i.test(rec.value.trim())) && !first) first = rec;
+    var t = document.getElementById("transcript");
+    var tBad = !t.value.trim() && !picked;
+    document.getElementById("transcriptBlock").classList.toggle("bad", tBad);
+    if (tBad && !first) first = t;
+    var c = document.getElementById("consent");
+    if (mark(c, !c.checked) && !first) first = c;
+    return first;
+  }
+
+  function readBase64(f){
+    return new Promise(function(res, rej){
+      var r = new FileReader();
+      r.onload = function(){ res(String(r.result).split(",")[1] || ""); };
+      r.onerror = function(){ rej(r.error); };
+      r.readAsDataURL(f);
+    });
+  }
+
+  function done(){
+    document.getElementById("formBox").style.display = "none";
+    var t = document.getElementById("thanks");
+    t.classList.add("on");
+    t.scrollIntoView({behavior:"smooth", block:"start"});
+    t.focus({preventScroll:true});
+  }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    alertBox.classList.remove("on");
+    var first = validate();
+    if (first) { first.focus(); first.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+    if (document.getElementById("website").value) { done(); return; } // bot
+
+    btn.disabled = true; btnLabel.textContent = "Sending...";
+    try {
+      var p = {
+        fullName: form.fullName.value.trim(),
+        email: form.email.value.trim(),
+        role: form.role.value,
+        callDate: form.callDate.value,
+        outcome: form.outcome.value,
+        prospect: form.prospect.value.trim(),
+        transcript: form.transcript.value,
+        recording: form.recording.value.trim(),
+        wentWrong: form.wentWrong.value.trim(),
+        question: form.question.value.trim(),
+        consent: form.consent.checked,
+        file: null
+      };
+      if (picked) p.file = { name: picked.name, type: picked.type || "", data: await readBase64(picked) };
+
+      if (ENDPOINT.indexOf("PASTE_") === 0) { // preview mode, nothing is sent
+        console.log("Preview mode. Would send:", Object.assign({}, p, {file: p.file ? {name:p.file.name, bytes:picked.size} : null, transcript: p.transcript.length + " chars"}));
+        await new Promise(function(r){ setTimeout(r, 600); });
+        done(); return;
+      }
+
+      // text/plain keeps this a simple request so Apps Script accepts it without a preflight.
+      var res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(p) });
+      var out = await res.json();
+      if (!out.ok) throw new Error(out.error || "Something went wrong");
+      done();
+    } catch (err) {
+      console.error(err);
+      showAlert("That didn't go through. Check your connection and try again. If it keeps failing, email the transcript to Justin.");
+      alertBox.scrollIntoView({behavior:"smooth", block:"center"});
+      btn.disabled = false; btnLabel.textContent = "Send my call";
+    }
+  });
+})();
+</script>
+</body>
+</html>
