@@ -198,3 +198,21 @@ a.tile:hover{border-color:var(--orange);color:var(--ink)}
 .viewas{background:#C76B2B;color:#0B0B0B;font-weight:600;font-size:14px}
 .viewas .wrap{padding-top:10px;padding-bottom:10px}
 .viewas a{color:#0B0B0B;text-decoration:underline;margin-left:8px}
+/* progress, mark done, send work, replies */
+.prog{margin:0 0 18px}
+.prog span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.tile .bar{margin-top:10px}
+.work{margin-top:14px;padding-top:12px;border-top:1px solid #E2DED6}
+.donebox{display:inline-flex !important;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.donebox input{width:18px;height:18px;margin:0;accent-color:#C76B2B}
+.donebox.isdone{color:#2E7D4F}
+.card.item.itemdone h3{text-decoration:line-through;text-decoration-color:#C76B2B}
+.sendwork{margin-top:12px}
+.sendwork summary{cursor:pointer;font-weight:700;color:#A84A10}
+.sendwork form{margin-top:10px}
+.thread{margin-top:12px;display:grid;gap:8px}
+.msg{border:1px solid #E2DED6;border-radius:10px;padding:10px 14px;background:#FAFAF8}
+.msg.coach{border-color:#C76B2B;background:#FFF7F0}
+.msg p{margin:4px 0}
+.replyform{margin-top:10px}
+.donestate{margin:10px 0 0}

@@ -50,6 +50,51 @@
     return (n.at ? '<p class="big">' + esc(when(n.at)) + "</p>" : "") + (n.note ? "<p>" + esc(n.note) + "</p>" : "") +
       (safeLink(n.link) ? '<p><a class="btn btn-sm" href="' + safeLink(n.link) + '" target="_blank" rel="noopener">Open call link</a></p>' : "");
   }
+  function fileLink(f) { return f && f.id ? '<a class="filelink" href="/api/portal/file?id=' + encodeURIComponent(f.id) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a> <span class="muted small">' + Math.max(1, Math.round((f.size || 0) / 1024)) + " KB</span>" : ""; }
+  function repliesHtml(x, admin) {
+    var rs = x.replies || [];
+    if (!rs.length) return "";
+    return '<div class="thread">' + rs.map(function (r) {
+      var who = r.from === "coach" ? (admin ? "You" : "Justin") : (admin ? "Them" : "You");
+      return '<div class="msg ' + (r.from === "coach" ? "coach" : "client") + '"><p class="eyebrow">' + who + " &middot; " + esc(day(r.at)) + "</p>" + (r.text ? "<p>" + para(r.text) + "</p>" : "") +
+        (safeLink(r.link) ? '<p><a class="textlink" href="' + safeLink(r.link) + '" target="_blank" rel="noopener">Open link</a></p>' : "") + (r.file ? "<p>" + fileLink(r.file) + "</p>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function workHtml(x, admin) {
+    if (admin) {
+      return '<p class="donestate">' + (x.done ? '<span class="pill ok">Done ' + esc(day(x.done.at)) + "</span>" : '<span class="pill">Not done yet</span>') + "</p>" + repliesHtml(x, true) +
+        '<form class="form replyform" data-reply="' + esc(x.id) + '"><label>Reply to them<textarea name="text" rows="2" maxlength="4000"></textarea></label><input name="link" placeholder="Link (optional) https://"><button class="btn btn-sm" type="submit">Send reply</button> <span class="status inline"></span></form>';
+    }
+    return '<div class="work"><label class="donebox' + (x.done ? " isdone" : "") + '"><input type="checkbox" data-done="' + esc(x.id) + '"' + (x.done ? " checked" : "") + (VIEW_AS ? " disabled" : "") + "> " + (x.done ? "Done " + esc(day(x.done.at)) : "Mark done") + "</label>" +
+      repliesHtml(x, false) +
+      '<details class="sendwork"' + (VIEW_AS ? "" : "") + '><summary>Send your work or a question</summary><form class="form" data-send="' + esc(x.id) + '">' +
+      '<label>Note or question<textarea name="text" rows="3" maxlength="4000"></textarea></label>' +
+      '<label>Link (optional)<input name="link" placeholder="https:// (Google Doc, Drive or Loom)"></label>' +
+      '<label>File (optional)<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"><span class="hint">PDF, Word, Excel, PowerPoint, images or text. Up to 4 MB.</span></label>' +
+      '<p class="err" role="alert"></p><button class="btn btn-sm" type="submit">Send to Justin</button> <span class="status inline"></span></form></details></div>';
+  }
+  function progress(list) { var n = list.filter(function (x) { return x.done; }).length; return { n: n, t: list.length, pct: list.length ? Math.round((n / list.length) * 100) : 0 }; }
+  function barHtml(p, label) { return '<div class="prog"><span>' + (label ? label + ": " : "") + p.n + " of " + p.t + ' done</span><div class="bar"><i style="width:' + p.pct + '%"></i></div></div>'; }
+  // Mark done, Send your work: wired up after a list is drawn. redraw(data) repaints the page.
+  function bindWork(root, redraw) {
+    if (!root || VIEW_AS) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-done]"), function (cb) {
+      cb.addEventListener("change", function () {
+        api("/api/portal/data", { action: "itemDone", id: cb.getAttribute("data-done"), done: cb.checked }).then(function (r) { if (r.ok) redraw(r.data); else cb.checked = !cb.checked; });
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-send]"), function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errEl = f.querySelector(".err"), b = { action: "itemSend", id: f.getAttribute("data-send"), text: f.elements.text.value, link: f.elements.link.value }, file = f.elements.file.files[0];
+        errEl.textContent = "";
+        var go = function () { busy(f, true); api("/api/portal/data", b).then(function (r) { busy(f, false); if (!r.ok) { errEl.textContent = r.message || "Couldn't send it. Try again."; return; } redraw(r.data); }); };
+        if (!file) return go();
+        if (file.size > 4 * 1024 * 1024) { errEl.textContent = "That file is over 4 MB. Share it as a Google Drive link instead."; return; }
+        var rd = new FileReader(); rd.onload = function () { b.file = { name: file.name, type: file.type, data: String(rd.result).split(",")[1] || "" }; go(); }; rd.readAsDataURL(file);
+      });
+    });
+  }
   function roomItemHtml(x, admin) {
     var player = x.type === "video" && safeLink(x.link) ? videoEmbed(x.link) : "";
     var inPortal = isPortalLink(x.link);
@@ -60,11 +105,12 @@
       '<label class="checkline"><input type="checkbox" data-pin-room="' + esc(x.id) + '"' + (x.pin ? " checked" : "") + "> Pinned</label>" +
       '<button class="linkbtn" data-up-room="' + esc(x.id) + '">Move up</button><button class="linkbtn" data-down-room="' + esc(x.id) + '">Move down</button>' +
       '<button class="linkbtn" data-del-room="' + esc(x.id) + '">Delete</button></div>' : "";
-    return '<article class="card item' + (x.pin ? " pinned" : "") + '"><p class="eyebrow">' + (x.pin ? "Start here &middot; " : "") + esc(LABEL[x.type] || "Note") + " &middot; " + esc(day(x.at)) + "</p><h3>" + (href && !player ? '<a href="' + href + '"' + (inPortal ? "" : ' target="_blank" rel="noopener"') + ">" + esc(x.title) + "</a>" : esc(x.title)) + "</h3>" +
+    return '<article class="card item' + (x.pin ? " pinned" : "") + (x.done ? " itemdone" : "") + '"><p class="eyebrow">' + (x.pin ? "Start here &middot; " : "") + esc(LABEL[x.type] || "Note") + " &middot; " + esc(day(x.at)) + "</p><h3>" + (href && !player ? '<a href="' + href + '"' + (inPortal ? "" : ' target="_blank" rel="noopener"') + ">" + esc(x.title) + "</a>" : esc(x.title)) + "</h3>" +
       player +
       (x.body ? '<div class="body">' + para(x.body) + "</div>" : "") +
       (href && !player ? '<p><a class="btn btn-sm" href="' + href + '"' + (inPortal ? "" : ' target="_blank" rel="noopener"') + ">" + openTxt + "</a></p>" : "") +
       (x.file && x.file.id ? '<p><a class="filelink" href="/api/portal/file?id=' + encodeURIComponent(x.file.id) + '" target="_blank" rel="noopener">' + esc(x.file.name) + '</a> <span class="muted small">' + Math.max(1, Math.round((x.file.size || 0) / 1024)) + " KB</span></p>" : "") +
+      workHtml(x, admin) +
       (admin ? '<p class="muted small">Shows in: ' + esc(SECTION_LABEL[sectionOf(x)]) + "</p>" + controls : "") + "</article>";
   }
   function callHtml(c, admin) {
@@ -123,9 +169,11 @@
       var latest = function (sec, empty) {
         var l = itemsIn(d, sec);
         if (!l.length) return '<p class="big">Nothing yet</p><p class="muted">' + empty + "</p>";
-        var newest = l.slice().sort(function (a, b) { return b.at - a.at; })[0];
-        return '<p class="big">' + l.length + (l.length === 1 ? " item" : " items") + '</p><p class="muted">Newest: ' + esc(newest.title) + "</p>";
+        var p = progress(l);
+        return '<p class="big">' + p.n + " of " + p.t + ' done</p><div class="bar"><i style="width:' + p.pct + '%"></i></div>';
       };
+      var all = progress(d.room), ov = $("#cc-overall");
+      if (ov) ov.innerHTML = d.room.length ? barHtml(all, "Your progress") : "";
       $("#cc-t-offer").innerHTML = latest("offer", "Your offer work shows up here.");
       $("#cc-t-room").innerHTML = latest("coaching", "Recaps and coaching docs show up here.");
       $("#cc-t-demos").innerHTML = latest("demos", "Demo videos show up here as I record them.");
@@ -141,9 +189,11 @@
   }
 
   if (type === "section") {
-    client(function (d) {
+    client(function drawSec(d) {
       var box = $("#cc-sec-items"), sec = box.getAttribute("data-section"), l = itemsIn(d, sec);
+      var pg = $("#cc-sec-prog"); if (pg) pg.innerHTML = l.length ? barHtml(progress(l)) : "";
       box.innerHTML = l.length ? l.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">' + (sec === "demos" ? "Demo videos show up here as I record them." : "Nothing here yet. I'll add it as we go.") + "</p>";
+      bindWork(box, drawSec);
     });
   }
 
@@ -197,7 +247,7 @@
   if (type === "calls") {
     var drawCalls = function (d) {
       var rb = $("#cc-sec-items"), rl = itemsIn(d, "calls");
-      if (rb) rb.innerHTML = rl.length ? rl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">My reviews of your calls show up here.</p>';
+      if (rb) { rb.innerHTML = rl.length ? rl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">My reviews of your calls show up here.</p>'; bindWork(rb, drawCalls); }
       $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here. My notes go under each one.</p>';
     };
     client(drawCalls);
@@ -218,6 +268,7 @@
       bindToggles($("#cc-room-actions"), drawRoom);
       var cl = itemsIn(d, "coaching");
       $("#cc-room-items").innerHTML = cl.length ? cl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap and any videos or docs here.</p>';
+      bindWork($("#cc-room-items"), drawRoom);
     });
   }
 
@@ -284,6 +335,7 @@
     var draw = function (d, done, lastSeen, tracks) {
       $("#cc-ac-actions").innerHTML = actionsHtml(d.actions, true);
       $("#cc-ac-roomlist").innerHTML = d.room.map(function (x) { return roomItemHtml(x, true); }).join("") || '<p class="muted">Nothing posted yet.</p>';
+      var ap = $("#cc-ac-prog"); if (ap) ap.innerHTML = d.room.length ? barHtml(progress(d.room), "Overall") + ["offer", "coaching", "calls", "demos"].map(function (k) { var l = itemsIn(d, k); return l.length ? barHtml(progress(l), SECTION_LABEL[k]) : ""; }).join("") : '<p class="muted">Nothing posted yet.</p>';
       $("#cc-ac-calls").innerHTML = d.calls.map(function (c) { return callHtml(c, true); }).join("") || '<p class="muted">No calls sent yet.</p>';
       $("#cc-ac-checkins").innerHTML = d.checkins.map(checkinHtml).join("") || '<p class="muted">No check-ins yet.</p>';
       var ws = Object.keys(d.numbers).sort().reverse();
@@ -309,6 +361,7 @@
     };
     var bindAdmin = function () {
       Array.prototype.forEach.call(document.querySelectorAll("[data-del-room]"), function (b) { b.onclick = function () { if (confirm("Delete this from their room?")) post({ action: "roomDelete", id: b.getAttribute("data-del-room") }); }; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-reply]"), function (f) { f.onsubmit = function (e) { e.preventDefault(); post({ action: "itemReply", id: f.getAttribute("data-reply"), text: f.elements.text.value, link: f.elements.link.value }, f.querySelector(".status")); }; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-sec-room]"), function (el) { el.onchange = function () { post({ action: "roomEdit", id: el.getAttribute("data-sec-room"), section: el.value }); }; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-pin-room]"), function (el) { el.onchange = function () { post({ action: "roomEdit", id: el.getAttribute("data-pin-room"), pin: el.checked }); }; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-up-room]"), function (b) { b.onclick = function () { post({ action: "roomEdit", id: b.getAttribute("data-up-room"), up: true }); }; });

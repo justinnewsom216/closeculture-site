@@ -1,6 +1,6 @@
 // The signed-in client's own portal data: check-ins, numbers, call reviews, coaching room, action items.
 import { getSession, json } from "../lib/session.mjs";
-import { loadData, saveData, clean, cleanLink, num, weekOf, rid, LIMITS, touchClient } from "../lib/portal.mjs";
+import { loadData, saveData, clean, cleanLink, num, weekOf, rid, LIMITS, touchClient, saveUpload, notifyCoach } from "../lib/portal.mjs";
 import { getJSON, setJSON } from "../lib/store.mjs";
 import { adminEmails } from "../lib/products.mjs";
 
@@ -30,6 +30,7 @@ export default async (req) => {
   let b = {};
   try { b = await req.json(); } catch { return json({ ok: false, message: "Something went wrong. Try again." }, 400); }
   const bad = (message) => json({ ok: false, message }, 400);
+  let note = null;
 
   switch (b.action) {
     case "checkin": {
@@ -71,12 +72,35 @@ export default async (req) => {
       a.doneAt = a.done ? Date.now() : null;
       break;
     }
+    case "itemDone": {
+      const x = d.room.find((r) => r.id === b.id);
+      if (!x) return bad("That item is gone. Refresh the page.");
+      x.done = b.done ? { at: Date.now() } : null;
+      if (b.done) note = ["marked something done", x.title];
+      break;
+    }
+    case "itemSend": {
+      const x = d.room.find((r) => r.id === b.id);
+      if (!x) return bad("That item is gone. Refresh the page.");
+      const link = cleanLink(b.link);
+      if (link === null) return bad("Links need to start with https://");
+      const text = clean(b.text, LIMITS.long);
+      const up = await saveUpload(s.e, b.file);
+      if (up.error) return bad(up.error);
+      if (!text && !link && !up.file) return bad("Write a note, paste a link or attach a file.");
+      x.replies = (x.replies || []).concat([{ id: rid(), at: Date.now(), from: "client", text, link, file: up.file }]).slice(-50);
+      note = ["sent you work on " + x.title, [text, link, up.file ? "File: " + up.file.name : ""].filter(Boolean).join("\n")];
+      break;
+    }
     default:
       return bad("Unknown action.");
   }
+  if (b.action === "call") note = ["sent a call for review", clean(b.link, LIMITS.link)];
+  if (b.action === "checkin") note = ["sent their weekly check-in", ""];
   await saveData(s.e, d);
   const rec = await touchClient(s.e);
   await setJSON("portal:user:" + s.e, rec);
+  if (note) await notifyCoach(rec.name || s.e, note[0], note[1] === note[0] ? "" : note[1], new URL("/portal/admin/client/?e=" + encodeURIComponent(s.e), req.url).toString());
   return json({ ok: true, week: weekOf(), data: d });
 };
 

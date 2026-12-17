@@ -138,7 +138,7 @@ const head = (title, active = "") => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
-<link rel="stylesheet" href="/assets/portal.css?v=4">
+<link rel="stylesheet" href="/assets/portal.css?v=5">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -160,8 +160,8 @@ const COURSE_DATA = built.map(({ course, lessons }) => ({
 const foot = (pageData) => `</main>
 <footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
 <script>window.CC=${JSON.stringify({ courses: COURSE_DATA, page: pageData || {} })};</script>
-<script src="/assets/portal.js?v=4"></script>
-<script src="/assets/portal-tools.js?v=3"></script>
+<script src="/assets/portal.js?v=5"></script>
+<script src="/assets/portal-tools.js?v=4"></script>
 </body>
 </html>`;
 
@@ -261,6 +261,7 @@ write("", `${head("Dashboard", "/portal/")}
 <div><p class="eyebrow">Coaching portal</p><h1 id="cc-hello">Welcome back</h1><p class="sub" id="cc-next-line">Everything for your coaching is here. Start with what's pinned, then work through each section.</p><p><a class="btn" id="cc-pinned" href="/portal/room/" hidden>Start here ${arrow}</a></p></div>
 </div></div>
 <div class="wrap pagepad">
+<div id="cc-overall"></div>
 <h2 class="sect">Your sections</h2>
 <div class="lgrid sixgrid">
 <div class="card tile"><p class="eyebrow">Next call</p><div id="cc-t-next"><p class="muted">Not set yet.</p></div></div>
@@ -278,11 +279,11 @@ ${foot({ type: "dashboard" })}`);
 // ---------- offer and demo videos ----------
 write("offer", `${head("Offer", "/portal/offer/")}
 <div class="band"><div class="wrap"><p class="eyebrow">Offer</p><h1>Your offer</h1><p class="sub">Everything for building and pitching your offer. Open each piece, do the work inside it, and press Submit when you're done.</p></div></div>
-<div class="wrap pagepad"><div id="cc-sec-items" data-section="offer"><p class="muted">Loading...</p></div></div>
+<div class="wrap pagepad"><div id="cc-sec-prog"></div><div id="cc-sec-items" data-section="offer"><p class="muted">Loading...</p></div></div>
 ${foot({ type: "section", section: "offer" })}`);
 write("demos", `${head("Demo videos", "/portal/demos/")}
 <div class="band"><div class="wrap"><p class="eyebrow">Demo videos</p><h1>Demo videos</h1><p class="sub">Short videos on what we're working on together. New ones show up here as I record them.</p></div></div>
-<div class="wrap pagepad"><div id="cc-sec-items" data-section="demos"><p class="muted">Loading...</p></div></div>
+<div class="wrap pagepad"><div id="cc-sec-prog"></div><div id="cc-sec-items" data-section="demos"><p class="muted">Loading...</p></div></div>
 ${foot({ type: "section", section: "demos" })}`);
 
 // ---------- admin ----------
@@ -369,6 +370,7 @@ write("admin/client", `${head("Client", "")}
 <form class="nameform" id="cc-ac-nameform"><input name="name" maxlength="80" placeholder="Client's name" aria-label="Client's name"><button class="btn btn-sm btn-ghost-dark" type="submit">Save name</button> <span class="status inline"></span></form></div></div>
 <div class="wrap pagepad">
 <p class="err" id="cc-ac-err" role="alert"></p>
+<section class="card"><p class="eyebrow">Their progress</p><div id="cc-ac-prog"><p class="muted">Loading...</p></div></section>
 <div class="twocol">
 <section class="card"><p class="eyebrow">Next call</p>
 <form class="form" id="cc-ac-next"><label>Date and time<input type="datetime-local" name="at"></label><label>Meeting or booking link<input name="link" placeholder="https://"></label><label>Note (optional)<input name="note" maxlength="200"></label><button class="btn" type="submit">Save next call</button> <span class="status inline"></span></form></section>

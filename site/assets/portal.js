@@ -145,7 +145,7 @@
       }
       paint();
       var hello = $("#cc-hello");
-      if (hello) hello.textContent = s.name ? "Welcome back, " + s.name.split(" ")[0] : "Welcome back";
+      if (hello && !/[?&]as=/.test(location.search)) hello.textContent = s.name ? "Welcome back, " + s.name.split(" ")[0] : "Welcome back";
       var lic = $("#cc-licensed");
       if (lic && s.email) lic.textContent = "Private coaching portal. Signed in as " + s.email + ". Please don't share your login.";
     });

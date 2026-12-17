@@ -130,6 +130,16 @@ export default async (req) => {
       }
       break;
     }
+    case "itemReply": {
+      const x = d.room.find((r) => r.id === b.id);
+      if (!x) return bad("That post is gone. Refresh the page.");
+      const link = cleanLink(b.link);
+      if (link === null) return bad("Links need to start with https://");
+      const text = clean(b.text, LIMITS.long);
+      if (!text && !link) return bad("Write a reply or paste a link.");
+      x.replies = (x.replies || []).concat([{ id: rid(), at: Date.now(), from: "coach", text, link }]).slice(-50);
+      break;
+    }
     case "roomDelete": {
       const gone = d.room.find((x) => x.id === b.id);
       if (gone && gone.file) await setJSON("portal:file:" + gone.file.id, { deleted: true });
