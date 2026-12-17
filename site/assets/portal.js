@@ -34,6 +34,7 @@
   }
 
   function paintDashboard() {
+    return; // Courses are off the dashboard. The dashboard is drawn by portal-tools.js.
     var vis = visible();
     var all = vis.reduce(function (a, c) { return a.concat(c.lessons); }, []);
     var n = count(all), pct = all.length ? Math.round((n / all.length) * 100) : 0;

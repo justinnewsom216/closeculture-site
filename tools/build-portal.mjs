@@ -124,7 +124,7 @@ const notes = built.flatMap((b) => b.notes);
 const flags = built.flatMap((b) => b.flags);
 
 // ---------- shared layout ----------
-const TABS = [["/portal/", "Dashboard"], ["/portal/courses/", "Courses"], ["/portal/checkin/", "Check-in"], ["/portal/numbers/", "Numbers"], ["/portal/calls/", "Call reviews"], ["/portal/room/", "Coaching room"]];
+const TABS = [["/portal/", "Dashboard"], ["/portal/offer/", "Offer"], ["/portal/room/", "Coaching room"], ["/portal/calls/", "Call reviews"], ["/portal/demos/", "Demo videos"], ["/portal/checkin/", "Check-in"], ["/portal/numbers/", "Numbers"]];
 const head = (title, active = "") => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,7 +138,7 @@ const head = (title, active = "") => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
-<link rel="stylesheet" href="/assets/portal.css?v=3">
+<link rel="stylesheet" href="/assets/portal.css?v=4">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -147,6 +147,7 @@ const head = (title, active = "") => `<!DOCTYPE html>
 <a class="btn btn-ghost" href="/api/logout">Sign out</a>
 </nav></div></header>
 <nav class="tabs" aria-label="Portal sections"><div class="wrap">${TABS.map(([href, label]) => `<a href="${href}"${href === active ? ' class="on" aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav>
+<div class="viewas" id="cc-viewas" hidden></div>
 <main>`;
 
 const COURSE_DATA = built.map(({ course, lessons }) => ({
@@ -159,8 +160,8 @@ const COURSE_DATA = built.map(({ course, lessons }) => ({
 const foot = (pageData) => `</main>
 <footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
 <script>window.CC=${JSON.stringify({ courses: COURSE_DATA, page: pageData || {} })};</script>
-<script src="/assets/portal.js?v=3"></script>
-<script src="/assets/portal-tools.js?v=2"></script>
+<script src="/assets/portal.js?v=4"></script>
+<script src="/assets/portal-tools.js?v=3"></script>
 </body>
 </html>`;
 
@@ -254,41 +255,46 @@ write("courses", `${head("Courses", "/portal/courses/")}
 ${foot({ type: "courses" })}`);
 
 // ---------- dashboard ----------
-const live = `
-<div class="lgrid">
-<div class="card tile"><p class="eyebrow">Next call</p><div id="cc-t-next"><p class="muted">Not set yet.</p></div></div>
-<a class="card tile" href="/portal/checkin/"><p class="eyebrow">Weekly check-in</p><div id="cc-t-checkin"><p class="muted">Loading...</p></div></a>
-<a class="card tile" href="/portal/numbers/"><p class="eyebrow">Your numbers</p><div id="cc-t-numbers"><p class="muted">Loading...</p></div></a>
-<a class="card tile" href="/portal/calls/"><p class="eyebrow">Call reviews</p><div id="cc-t-calls"><p class="muted">Loading...</p></div></a>
-</div>
-<div class="twocol">
-<section class="card"><p class="eyebrow">Your action items</p><div id="cc-t-actions"><p class="muted">Loading...</p></div><p class="more0"><a class="textlink" href="/portal/room/">Open your coaching room</a></p></section>
-<section class="card"><p class="eyebrow">Latest in your coaching room</p><div id="cc-t-room"><p class="muted">Loading...</p></div></section>
-</div>`;
-
+const tile = (href, label, id) => `<a class="card tile" href="${href}"><p class="eyebrow">${label}</p><div id="${id}"><p class="muted">Loading...</p></div></a>`;
 write("", `${head("Dashboard", "/portal/")}
 <div class="band"><div class="wrap dash-hero">
-<div><p class="eyebrow">Coaching portal</p><h1 id="cc-hello">Welcome back</h1><p class="sub" id="cc-next-line">Pick up where you left off.</p><p><a class="btn" id="cc-continue" href="/portal/courses/" hidden>Start the course ${arrow}</a></p></div>
-<div class="ring" id="cc-ring-wrap" aria-label="Course progress" hidden><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle cx="60" cy="60" r="52" class="rfg" id="cc-ring"/></svg><div class="rtxt"><b id="cc-pct">0%</b><span>your courses</span></div></div>
+<div><p class="eyebrow">Coaching portal</p><h1 id="cc-hello">Welcome back</h1><p class="sub" id="cc-next-line">Everything for your coaching is here. Start with what's pinned, then work through each section.</p><p><a class="btn" id="cc-pinned" href="/portal/room/" hidden>Start here ${arrow}</a></p></div>
 </div></div>
 <div class="wrap pagepad">
-<h2 class="sect">This week</h2>
-${live}
-<div id="cc-dash-courses"></div>
+<h2 class="sect">Your sections</h2>
+<div class="lgrid sixgrid">
+<div class="card tile"><p class="eyebrow">Next call</p><div id="cc-t-next"><p class="muted">Not set yet.</p></div></div>
+${tile("/portal/offer/", "Offer", "cc-t-offer")}
+${tile("/portal/room/", "Coaching room", "cc-t-room")}
+${tile("/portal/calls/", "Call reviews", "cc-t-calls")}
+${tile("/portal/demos/", "Demo videos", "cc-t-demos")}
+${tile("/portal/checkin/", "Weekly check-in", "cc-t-checkin")}
+${tile("/portal/numbers/", "Your numbers", "cc-t-numbers")}
+</div>
+<section class="card"><p class="eyebrow">Your action items</p><div id="cc-t-actions"><p class="muted">Loading...</p></div><p class="more0"><a class="textlink" href="/portal/room/">Open your coaching room</a></p></section>
 </div>
 ${foot({ type: "dashboard" })}`);
+
+// ---------- offer and demo videos ----------
+write("offer", `${head("Offer", "/portal/offer/")}
+<div class="band"><div class="wrap"><p class="eyebrow">Offer</p><h1>Your offer</h1><p class="sub">Everything for building and pitching your offer. Open each piece, do the work inside it, and press Submit when you're done.</p></div></div>
+<div class="wrap pagepad"><div id="cc-sec-items" data-section="offer"><p class="muted">Loading...</p></div></div>
+${foot({ type: "section", section: "offer" })}`);
+write("demos", `${head("Demo videos", "/portal/demos/")}
+<div class="band"><div class="wrap"><p class="eyebrow">Demo videos</p><h1>Demo videos</h1><p class="sub">Short videos on what we're working on together. New ones show up here as I record them.</p></div></div>
+<div class="wrap pagepad"><div id="cc-sec-items" data-section="demos"><p class="muted">Loading...</p></div></div>
+${foot({ type: "section", section: "demos" })}`);
 
 // ---------- admin ----------
 write("admin", `${head("Admin", "")}
 <div class="band"><div class="wrap"><p class="eyebrow">Admin</p><h1>Client progress</h1><p class="sub">Only you can see this page. Click a client to post recaps, videos, action items and call reviews.</p></div></div>
 <div class="wrap pagepad">
-<section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Courses</th><th>Check-in this week</th><th>Latest numbers</th><th>Calls to review</th><th>Open actions</th><th>Next call</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
+<section class="card"><div class="tablewrap"><table class="atable"><thead><tr><th>Client</th><th>Track</th><th>Check-in this week</th><th>Latest numbers</th><th>Calls to review</th><th>Open actions</th><th>Next call</th><th>Last seen</th></tr></thead><tbody id="cc-admin-rows"><tr><td colspan="8">Loading...</td></tr></tbody></table></div></section>
 <section class="card"><p class="eyebrow">Add a client</p>
 <form class="form inlineform addclient" id="cc-add-client"><input name="email" type="email" placeholder="Client's email" required><input name="name" placeholder="Their name"><button class="btn" type="submit">Add client</button></form>
 <p class="err" id="cc-add-err" role="alert"></p>
 <p class="small">This puts them on your list so you can set up their room now. To let them sign in, their GoHighLevel contact needs the tag <b>portal-client</b>, plus <b>portal-rep</b> or <b>portal-founder</b> for the courses they should see (no track tag means rep). Then send them <b>closeculture.io/login/?p=cp</b>.</p>
 <p class="small">To end someone's access, remove <b>portal-client</b>. They're signed out the next time they open the portal.</p></section>
-<section class="card"><p class="eyebrow">Course videos</p><p>Paste a video link for each lesson as you film them. It shows up for clients right away.</p><p><a class="btn btn-sm" href="/portal/admin/videos/">Add course videos</a></p></section>
 <section class="card" id="cc-script-check"><p class="eyebrow">Script check from the last build</p><p class="muted">Loading...</p></section>
 </div>
 ${foot({ type: "admin" })}`);
@@ -329,8 +335,12 @@ write("numbers", `${head("Your numbers", "/portal/numbers/")}
 ${foot({ type: "numbers" })}`);
 
 write("calls", `${head("Call reviews", "/portal/calls/")}
-<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Send a call for review</h1><p class="sub">Paste the link to a sales call recording from Fathom, Zoom, Loom or Google Drive. My notes will show up under the call.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Your call reviews</h1><p class="sub">My reviews of your calls are first. Open each one, work through the fixes, and press Submit. To get another call reviewed, send it with the form below.</p></div></div>
 <div class="wrap pagepad narrowish">
+<h2 class="sect">Reviews from me</h2>
+<div id="cc-sec-items" data-section="calls"><p class="muted">Loading...</p></div>
+<h2 class="sect">Send a call for review</h2>
+<p class="muted">Paste the link to a sales call recording from Fathom, Zoom, Loom or Google Drive. My notes will show up under the call.</p>
 <form class="card form" id="cc-call-form">
 <label>Call name<input name="title" maxlength="120" placeholder="The prospect's first name and the date"></label>
 <label>Recording link<input name="link" maxlength="500" placeholder="https://"></label>
@@ -339,7 +349,7 @@ write("calls", `${head("Call reviews", "/portal/calls/")}
 <button class="btn" type="submit">Send for review</button> <span class="status inline" id="cc-call-status"></span>
 </form>
 <p class="small muted">Make sure I can open it. Set the link so anyone who has it can view it, or share it with justin@closeculture.io.</p>
-<h2 class="sect">Your calls</h2>
+<h2 class="sect">Calls you sent</h2>
 <div id="cc-call-list"><p class="muted">Loading...</p></div>
 </div>
 ${foot({ type: "calls" })}`);
@@ -351,13 +361,14 @@ write("room", `${head("Coaching room", "/portal/room/")}
 <section class="card"><p class="eyebrow">Next call</p><div id="cc-room-next"><p class="muted">Loading...</p></div></section>
 <section class="card"><p class="eyebrow">Action items</p><div id="cc-room-actions"><p class="muted">Loading...</p></div></section>
 </div>
-<h2 class="sect">Videos, recaps and docs</h2>
+<h2 class="sect">Your coaching docs, recaps and plans</h2>
 <div id="cc-room-items"><p class="muted">Loading...</p></div>
 </div>
 ${foot({ type: "room" })}`);
 
 write("admin/client", `${head("Client", "")}
 <div class="band"><div class="wrap"><p class="eyebrow"><a href="/portal/admin/" class="bandlink">All clients</a></p><h1 id="cc-ac-name">Client</h1><p class="sub"><span id="cc-ac-email"></span> <span id="cc-ac-sub">Loading...</span></p>
+<p><a class="btn btn-sm" id="cc-ac-viewas" href="/portal/">See their portal</a></p>
 <form class="nameform" id="cc-ac-nameform"><input name="name" maxlength="80" placeholder="Client's name" aria-label="Client's name"><button class="btn btn-sm btn-ghost-dark" type="submit">Save name</button> <span class="status inline"></span></form></div></div>
 <div class="wrap pagepad">
 <p class="err" id="cc-ac-err" role="alert"></p>
@@ -368,13 +379,14 @@ write("admin/client", `${head("Client", "")}
 <form class="form inlineform" id="cc-ac-action"><input name="text" maxlength="300" placeholder="New action item"><button class="btn" type="submit">Add</button></form>
 <div id="cc-ac-actions"></div></section>
 </div>
-<section class="card"><p class="eyebrow">Post to their coaching room</p>
+<section class="card"><p class="eyebrow">Post to their portal</p>
 <form class="form" id="cc-ac-room">
+<div class="row2"><label>Section<select name="section"><option value="coaching">Coaching room</option><option value="offer">Offer</option><option value="calls">Call reviews</option><option value="demos">Demo videos</option></select></label><label class="checkline"><input type="checkbox" name="pin" value="1"> Pin to the top of their dashboard as "Start here"</label></div>
 <div class="row2"><label>Type<select name="type"><option value="recap">Call recap</option><option value="video">Video</option><option value="recording">Recording</option><option value="doc">Coaching doc</option><option value="note">Note</option></select></label><label>Title<input name="title" maxlength="120" placeholder="For example: Call 3 recap"></label></div>
 <label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom or Google Doc for the rest)"></label>
 <label>File (optional)<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"><span class="hint">PDF, Word, Excel, PowerPoint, images or text. Up to 4 MB.</span></label>
 <label>Text (optional)<textarea name="body" rows="5" maxlength="4000" placeholder="Summary, what we covered, what to do next"></textarea></label>
-<button class="btn" type="submit">Post to room</button> <span class="status inline"></span>
+<button class="btn" type="submit">Post it</button> <span class="status inline"></span>
 </form>
 <div id="cc-ac-roomlist"></div></section>
 <section class="card"><p class="eyebrow">Calls sent for review</p><div id="cc-ac-calls"></div></section>
@@ -382,7 +394,7 @@ write("admin/client", `${head("Client", "")}
 <section class="card"><p class="eyebrow">Check-ins</p><div id="cc-ac-checkins"></div></section>
 <section class="card"><p class="eyebrow">Numbers</p><div class="tablewrap"><table class="atable"><thead><tr><th>Week</th><th>Conv.</th><th>Booked</th><th>Shows</th><th>Closes</th><th>Cash</th></tr></thead><tbody id="cc-ac-numbers"></tbody></table></div></section>
 </div>
-<section class="card"><p class="eyebrow">Courses</p><p class="muted small" id="cc-ac-tracks"></p><div id="cc-ac-course"></div></section>
+<p class="muted small" id="cc-ac-tracks"></p>
 </div>
 ${foot({ type: "adminClient" })}`);
 

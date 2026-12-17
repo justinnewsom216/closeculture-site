@@ -2,12 +2,23 @@
 import { getSession, json } from "../lib/session.mjs";
 import { loadData, saveData, clean, cleanLink, num, weekOf, rid, LIMITS, touchClient } from "../lib/portal.mjs";
 import { getJSON, setJSON } from "../lib/store.mjs";
+import { adminEmails } from "../lib/products.mjs";
 
 const NUM_FIELDS = ["conversations", "booked", "shows", "closes", "cash"];
 
 export default async (req) => {
   const s = await getSession(req);
   if (!s || !s.p.includes("cp")) return json({ ok: false }, 401);
+  // Admins can look at a client's portal exactly as the client sees it, read only.
+  const as = new URL(req.url).searchParams.get("as");
+  if (as && req.method === "GET") {
+    if (!adminEmails((k) => process.env[k]).includes(s.e)) return json({ ok: false }, 403);
+    const em = String(as).trim().toLowerCase();
+    const idx = (await getJSON("portal:clients")) || [];
+    if (!idx.includes(em)) return json({ ok: false, message: "That client isn't on your list." }, 404);
+    const rec = (await getJSON("portal:user:" + em)) || {};
+    return json({ ok: true, email: em, name: rec.name || "", week: weekOf(), data: await loadData(em), viewAs: true });
+  }
   const d = await loadData(s.e);
 
   if (req.method === "GET") {

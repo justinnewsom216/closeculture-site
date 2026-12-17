@@ -8,6 +8,8 @@ import { COURSES } from "../lib/portal-courses.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
 
 const ROOM_TYPES = ["recap", "video", "recording", "doc", "note"];
+// Which portal section a post shows in. Older posts with no section show in the coaching room.
+const SECTIONS = ["coaching", "offer", "calls", "demos"];
 const MAX_FILE = 4 * 1024 * 1024;
 const FILE_TYPES = /^(application\/pdf|image\/(png|jpe?g|gif|webp)|text\/plain|text\/csv|application\/(msword|vnd\.openxmlformats-officedocument\.[a-z.]+|vnd\.ms-excel|vnd\.ms-powerpoint))$/;
 const FILE_EXT = /\.(pdf|png|jpe?g|gif|webp|txt|csv|docx?|xlsx?|pptx?)$/i;
@@ -112,8 +114,20 @@ export default async (req) => {
         file = { id: fid, name, type: ftype, size };
       }
       if (!body && !link && !file) return bad("Add some text, a link or a file.");
-      d.room.unshift({ id: rid(), at: Date.now(), type, title, body, link, file });
+      const section = SECTIONS.includes(b.section) ? b.section : "coaching";
+      d.room.unshift({ id: rid(), at: Date.now(), type, title, body, link, file, section, pin: !!b.pin });
       d.room = d.room.slice(0, LIMITS.list);
+      break;
+    }
+    case "roomEdit": {
+      const x = d.room.find((r) => r.id === b.id);
+      if (!x) return bad("That post is gone. Refresh the page.");
+      if (b.section !== undefined) x.section = SECTIONS.includes(b.section) ? b.section : "coaching";
+      if (b.pin !== undefined) x.pin = !!b.pin;
+      if (b.up || b.down) {
+        const i = d.room.indexOf(x), j = b.up ? i - 1 : i + 1;
+        if (j >= 0 && j < d.room.length) { d.room[i] = d.room[j]; d.room[j] = x; }
+      }
       break;
     }
     case "roomDelete": {

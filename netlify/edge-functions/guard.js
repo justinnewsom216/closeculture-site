@@ -4,6 +4,7 @@ import { PRODUCTS, productForPath, adminEmails } from "../lib/products.mjs";
 import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.mjs";
 import { COURSES } from "../lib/portal-courses.mjs";
 import { canOpenDoc } from "../lib/portal-doc-owners.mjs";
+import { injectDocNav } from "../lib/portal-docnav.mjs";
 
 export default async (request, context) => {
   const url = new URL(request.url);
@@ -35,6 +36,17 @@ export default async (request, context) => {
       }
     }
     const res = await context.next();
+    // Client pages: add the portal section bar at the top as the page is served.
+    if (clean.startsWith("/portal/docs/") && request.method === "GET" && res.status === 200 && (res.headers.get("content-type") || "").includes("text/html")) {
+      const html = injectDocNav(await res.text());
+      const headers = new Headers(res.headers);
+      headers.delete("content-length");
+      headers.delete("etag");
+      headers.delete("content-encoding");
+      headers.set("Cache-Control", "private, no-store");
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(html, { status: 200, headers });
+    }
     const out = new Response(res.body, res);
     out.headers.set("Cache-Control", "private, no-store");
     out.headers.set("X-Robots-Tag", "noindex, nofollow");
