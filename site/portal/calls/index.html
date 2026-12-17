@@ -22,16 +22,13 @@
 <nav class="tabs" aria-label="Portal sections"><div class="wrap"><a href="/portal/">Dashboard</a><a href="/portal/offer/">Offer</a><a href="/portal/room/">Coaching room</a><a href="/portal/calls/" class="on" aria-current="page">Call reviews</a><a href="/portal/demos/">Demo videos</a><a href="/portal/checkin/">Check-in</a><a href="/portal/numbers/">Numbers</a></div></nav>
 <div class="viewas" id="cc-viewas" hidden></div>
 <main>
-<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Your call reviews</h1><p class="sub">My reviews of your calls are first. Open each one, work through the fixes, and press Submit. To get another call reviewed, send it with the form below.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">Call reviews</p><h1>Your call reviews</h1><p class="sub">My reviews of your calls are first. Open each one, work through the fixes, and press Submit. To get another call reviewed, drop the recording link below.</p></div></div>
 <div class="wrap pagepad narrowish">
 <h2 class="sect">Reviews from me</h2>
 <div id="cc-sec-items" data-section="calls"><p class="muted">Loading...</p></div>
 <h2 class="sect">Send a call for review</h2>
-<p class="muted">Paste the link to a sales call recording from Fathom, Zoom, Loom or Google Drive. My notes will show up under the call.</p>
 <form class="card form" id="cc-call-form">
-<label>Call name<input name="title" maxlength="120" placeholder="The prospect's first name and the date"></label>
-<label>Recording link<input name="link" maxlength="500" placeholder="https://"></label>
-<label>Anything you want me to look at? (optional)<textarea name="notes" rows="3" maxlength="1500"></textarea></label>
+<label>Paste the recording link<input name="link" maxlength="500" placeholder="https:// (Fathom, Zoom, Loom or Google Drive)"></label>
 <p class="err" id="cc-call-err" role="alert"></p>
 <button class="btn" type="submit">Send for review</button> <span class="status inline" id="cc-call-status"></span>
 </form>

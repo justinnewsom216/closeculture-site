@@ -58,8 +58,7 @@ export default async (req) => {
     case "call": {
       const link = cleanLink(b.link);
       if (link === null) return bad("Paste a link that starts with https://");
-      const title = clean(b.title, LIMITS.title);
-      if (!title) return bad("Give the call a short name, like the prospect's first name and date.");
+      const title = clean(b.title, LIMITS.title) || "Call sent " + new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
       if (!link) return bad("Paste the recording link.");
       d.calls.unshift({ id: rid(), at: Date.now(), title, link, notes: clean(b.notes, LIMITS.text), review: null });
       d.calls = d.calls.slice(0, LIMITS.list);
