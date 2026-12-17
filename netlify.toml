@@ -6,3 +6,9 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Webinar takeaway page: public but unlisted
+[[headers]]
+  for = "/webinar/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

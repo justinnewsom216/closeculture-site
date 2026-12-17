@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your webinar takeaway | Close Culture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FAFAF8;--panel:#F3F1EC;--sand:#EFECE6;--line:#E2DED6;--line2:#D6D1C7;--ink:#0B0B0B;--ink2:#3A3A3A;--muted:#5A5A5A;--orange:#C76B2B;--deep:#A84A10}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink2);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:10px}
+  header img{width:34px;height:auto}
+  .wm{font-weight:800;letter-spacing:.16em;font-size:16px;color:var(--ink)}
+  .wm span{color:var(--deep)}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  .eyebrow{color:var(--deep);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+  h1{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+  h1 em{font-style:normal;color:var(--orange)}
+  .lead{font-size:17px;margin:0 0 28px}
+  section.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 18px}
+  h2{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 8px}
+  p{margin:0 0 14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#050505;font-weight:800;border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#D9803F}
+  .btn.big{font-size:19px;padding:18px 26px;border-radius:14px;width:100%}
+  .btn.dark{background:var(--ink);color:#fff}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:10px;padding:16px;font-family:inherit;font-size:15px;color:var(--ink);margin:0 0 14px}
+  ol{padding-left:22px;margin:0}
+  ol li{margin:0 0 6px}
+  .note{font-size:15px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .copied{font-size:14px;color:var(--deep);font-weight:700;margin-left:10px}
+  footer{max-width:760px;margin:0 auto;padding:0 18px 30px;color:#6B6B6B;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="cc-mark.png" alt="">
+  <div class="wm">CLOSE <span>CULTURE</span></div>
+</header>
+<main>
+  <p class="eyebrow">Your webinar takeaway</p>
+  <h1>Make content in <em>your own voice</em></h1>
+  <p class="lead">Thanks for being on the training. Here's everything from my part in one place: the slides, the prompt, and a place to keep going.</p>
+
+  <section class="card">
+    <h2>1. The slides</h2>
+    <p>The deck from today, as a PDF, so you can look back over the two ideas and the demo steps.</p>
+    <a class="btn" href="Princess_Webinar_Dec_17_v2.pdf" download>Download the slides (PDF)</a>
+  </section>
+
+  <section class="card">
+    <h2>2. The prompt</h2>
+    <p>Paste this into your AI chat. It gets to know you, asks you one question at a time, and turns your answers into posts in your own words.</p>
+    <pre id="prompt">I want to make content from my own stories, in my own voice.
+
+Here's how I want you to work with me:
+
+1. Get to know me first. Treat this like we're getting to know each other.
+2. Ask me one question at a time about my work or my story, like a friend would. Wait for my answer before the next question.
+3. Pay attention to how I talk and how I write, and match it.
+4. Keep my exact words. Don't stretch them or swap in your own phrasing.
+5. Never invent stories, details, results or numbers I didn't give you.
+6. If I get stuck, give me a few examples or scenarios to jog my memory. Use them only to help me remember my own story. Don't answer for me.
+7. Don't write any posts until I say "turn it into a post."
+
+When I say "turn it into a post":
+- Pull out the main points from my answer, in my own words.
+- Write one LinkedIn post in my voice, with short lines, using only what I said.
+- Then give me three more post ideas from the same answer, and say which format fits each one: a short video, a carousel, or a post.
+- Leave out company names and client names.
+
+Start now by asking me your first question.</pre>
+    <button class="btn dark" id="copyBtn" type="button">Copy the prompt</button><span class="copied" id="copied" aria-live="polite"></span>
+    <h2 style="margin-top:22px">How to use it</h2>
+    <ol>
+      <li>Paste the prompt and answer its question out loud or type it messy. Messy is fine.</li>
+      <li>Stuck? Ask for a few examples to jog your memory, then answer in your own words.</li>
+      <li>After a few answers, say "turn it into a post."</li>
+      <li>Read the post out loud and change any line you wouldn't say.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>3. Keep going with us</h2>
+    <p>Come hang out in my free community and keep working on your content.</p>
+    <a class="btn big" href="https://www.skool.com/justsales-4141" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;justify-content:center"><img src="skool-logo.png" alt="Skool" width="28" height="28" style="border-radius:6px;background:#fff;padding:2px;flex-shrink:0">Join the free Close Culture community on Skool</a>
+    <p class="note">It's free. You request to join and answer three short questions, and I'll let you in.</p>
+  </section>
+</main>
+<footer>Close Culture</footer>
+<script>
+  document.getElementById('copyBtn').addEventListener('click', async function () {
+    var t = document.getElementById('prompt').textContent;
+    var ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      document.body.removeChild(ta);
+    }
+    document.getElementById('copied').textContent = ok ? 'Copied' : 'Press and hold the prompt to copy it';
+  });
+</script>
+</body>
+</html>
