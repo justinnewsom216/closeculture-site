@@ -3,6 +3,7 @@
 import { PRODUCTS, productForPath, adminEmails } from "../lib/products.mjs";
 import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.mjs";
 import { COURSES } from "../lib/portal-courses.mjs";
+import { canOpenDoc } from "../lib/portal-doc-owners.mjs";
 
 export default async (request, context) => {
   const url = new URL(request.url);
@@ -16,6 +17,12 @@ export default async (request, context) => {
   const session = await verify(readCookie(request.headers.get("cookie"), SESSION_COOKIE), secret);
   if (session && Array.isArray(session.p) && session.p.includes(key)) {
     if (clean.startsWith("/portal/admin") && !adminEmails((k) => Netlify.env.get(k)).includes(session.e)) {
+      return Response.redirect(new URL("/portal/", url).toString(), 302);
+    }
+    // Client pages under /portal/docs/<client>/ open only for that client and admins.
+    if (!canOpenDoc(clean, session.e, adminEmails((k) => Netlify.env.get(k)).includes(session.e))) {
+      const isPage = clean.endsWith("/") || !clean.split("/").pop().includes(".");
+      if (!isPage) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
       return Response.redirect(new URL("/portal/", url).toString(), 302);
     }
     const seg = clean.split("/")[2] || "";
