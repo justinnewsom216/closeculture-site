@@ -24,12 +24,21 @@
   var ago = function (t) { if (!t) return "Never"; var d = (Date.now() - t) / 86400000; return d < 1 ? "Today" : d < 2 ? "Yesterday" : Math.floor(d) + " days ago"; };
   var safeLink = function (u) { return /^https:\/\//.test(u || "") ? esc(u) : ""; };
   var LABEL = { recap: "Call recap", video: "Video", recording: "Recording", doc: "Doc", note: "Note" };
-  var SECTION_LABEL = { coaching: "Coaching room", offer: "Offer", calls: "Call reviews", demos: "Demo videos" };
+  var SECTION_LABEL = { coaching: "My Plan", offer: "Offer", docs: "My Documents", calls: "Call Reviews", demos: "Demo videos" };
   var sectionOf = function (x) { return SECTION_LABEL[x.section] ? x.section : "coaching"; };
   var itemsIn = function (d, sec) { var l = d.room.filter(function (x) { return sectionOf(x) === sec; }); return l.filter(function (x) { return x.pin; }).concat(l.filter(function (x) { return !x.pin; })); };
   var isPortalLink = function (u) { return /^https:\/\/(www\.)?closeculture\.io\/portal\//.test(u || ""); };
   // Admin "See their portal": ?as=email shows that client's portal, read only.
-  var VIEW_AS = (CC.page && /^(dashboard|section|calls|room|checkin|numbers)$/.test(type)) ? (new URLSearchParams(location.search).get("as") || "") : "";
+  var VIEW_AS = (CC.page && /^(dashboard|plan|offer|documents|view|section|calls|room|checkin|numbers)$/.test(type)) ? (new URLSearchParams(location.search).get("as") || "") : "";
+  // In "See their portal", every portal link keeps ?as= so the admin stays in the client's view. Files open as they are.
+  function asLink(u) {
+    if (!VIEW_AS || !u) return u;
+    var m = String(u).match(/^(?:https:\/\/(?:www\.)?closeculture\.io)?(\/portal\/(?!admin)[^?#]*)(\?[^#]*)?(#.*)?$/);
+    if (!m || /\.(pdf|docx?)$/i.test(m[1])) return u;
+    var q = (m[2] || "").replace(/^\?/, "");
+    if (/(^|&)as=/.test(q)) return u;
+    return m[1] + "?" + (q ? q + "&" : "") + "as=" + encodeURIComponent(VIEW_AS) + (m[3] || "");
+  }
 
   function api(url, body) {
     if (VIEW_AS) {
@@ -99,7 +108,7 @@
     var player = x.type === "video" && safeLink(x.link) ? videoEmbed(x.link) : "";
     var inPortal = isPortalLink(x.link);
     var href = safeLink(x.link);
-    if (inPortal && VIEW_AS) href = "";
+    if (inPortal && VIEW_AS) href = esc(asLink(x.link));
     var openTxt = x.type === "video" ? "Watch the video" : inPortal ? "Open it" : "Open link";
     var controls = admin ? '<div class="itemtools"><label>Section <select data-sec-room="' + esc(x.id) + '">' + Object.keys(SECTION_LABEL).map(function (k) { return '<option value="' + k + '"' + (sectionOf(x) === k ? " selected" : "") + ">" + SECTION_LABEL[k] + "</option>"; }).join("") + "</select></label>" +
       '<label class="checkline"><input type="checkbox" data-pin-room="' + esc(x.id) + '"' + (x.pin ? " checked" : "") + "> Pinned</label>" +
@@ -158,64 +167,249 @@
   }
 
   // ---------- client pages ----------
-  function client(render) { api("/api/portal/data").then(function (r) { if (r.ok) render(r.data, r.week, r); }); }
+  // Start Here is the one to-do list. Its ticks live in data.docs["start-here"].checks, saved to the account.
+  // Every document lives in one tab: plan, offer, docs (My Documents) or calls. PDFs open inside the portal on /portal/view/.
+  var ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var SEC_TAB = { coaching: "plan", offer: "offer", docs: "docs", calls: "calls", demos: "docs" };
+  var TAB_LABEL = { plan: "My Plan", offer: "Offer", docs: "My Documents", calls: "Call Reviews" };
+  function client(render) { api("/api/portal/data").then(function (r) { if (r.ok && VIEW_AS) viewAsBar(r.name); if (r.ok) render(r.data, r.week, r); else { var m = $("main"); if (m && r.message) m.insertAdjacentHTML("afterbegin", '<div class="wrap pagepad"><p class="err">' + esc(r.message) + "</p></div>"); } }); }
+  function todayET() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
+  function shChecks(d) { return ((d.docs || {})["start-here"] || {}).checks || {}; }
+  function isDone(it, d) { var c = shChecks(d); return it.id in c ? !!c[it.id] : !!it.fixed; }
+  function shProgress(cl, d) { var n = cl.checklist.filter(function (it) { return isDone(it, d); }).length; return { n: n, t: cl.checklist.length, pct: cl.checklist.length ? Math.round((n / cl.checklist.length) * 100) : 0 }; }
+  function upNext(cl, d, k) {
+    return cl.checklist.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) { return !isDone(x.it, d); })
+      .sort(function (a, b) { return ((a.it.due || "9999") + String(a.i).padStart(3, "0")) < ((b.it.due || "9999") + String(b.i).padStart(3, "0")) ? -1 : 1; })
+      .slice(0, k || 3);
+  }
+  function startHref(cl) { return "/portal/docs/" + cl.folder + "/start-here/"; }
+  function viewerHref(pdf, title, tab) { return "/portal/view/?f=" + encodeURIComponent(pdf) + "&t=" + encodeURIComponent(title || "") + (tab ? "&tab=" + tab : ""); }
+  function docFor(cl, url) { return cl ? cl.docs.filter(function (x) { return x.pdf === url; })[0] : null; }
+  // One way to link anything, so Open works the same for the client and for an admin viewing as the client.
+  function linkTo(href, cl, title) {
+    if (/\.pdf$/i.test(href) && /^\/portal\/docs\//.test(href)) { var dd = docFor(cl, href); return asLink(viewerHref(href, dd ? dd.title : title, dd ? dd.tab : "docs")); }
+    return asLink(href);
+  }
+  function openLink(label, href, primary, cl) {
+    if (/\.docx?$/i.test(href)) return '<a class="btn btn-sm btn-ghost-dark" href="' + esc(href) + '" download>' + esc(label) + "</a>";
+    var ext = /^https:\/\//.test(href) && !isPortalLink(href);
+    return '<a class="btn btn-sm' + (primary ? "" : " btn-ghost-dark") + '" href="' + esc(linkTo(href, cl, label)) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(label) + "</a>";
+  }
+  function dueChip(it) {
+    if (!it.due) return '<span class="chip">' + esc(it.dueText) + "</span>";
+    var over = it.due < todayET();
+    return '<span class="chip ' + (over ? "late" : "due") + '">' + (over ? "Overdue, was due " : "Due ") + esc(it.dueText) + "</span>";
+  }
+  // One action item row: tick box, title, due, open button. Ticking saves to the Start Here list.
+  function dueRow(it, n, cl, d, opts) {
+    var done = isDone(it, d);
+    var opens = (it.open || []).filter(function (o) { return !/start-here\/$/.test(o[1]); }).slice(0, opts && opts.all ? 4 : 1);
+    return '<div class="duerow' + (done ? " isdone" : "") + '" data-item="' + esc(it.id) + '"><label class="tick"><input type="checkbox" data-sh="' + esc(it.id) + '"' + (done ? " checked" : "") + (VIEW_AS ? " disabled" : "") + '><span class="sr">Mark done</span></label>' +
+      '<div class="duetext"><p class="duetitle"><span class="n">' + n + '</span>' + esc(it.title) + "</p>" + (opts && opts.what && !done ? '<p class="duewhat">' + esc(it.what) + "</p>" : "") + '<p class="duemeta">' + (done ? '<span class="chip ok">Done</span>' : dueChip(it)) + "</p></div>" +
+      (done ? "" : '<div class="dueopen">' + opens.map(function (o, i) { return openLink(i === 0 && !(opts && opts.all) ? "Open" : o[0], o[1], false, cl); }).join("") + "</div>") + "</div>";
+  }
+  // Action items Justin adds from the admin page sit beside the Start Here items.
+  function actionRow(a) {
+    return '<div class="duerow' + (a.done ? " isdone" : "") + '"><label class="tick"><input type="checkbox" data-act="' + esc(a.id) + '"' + (a.done ? " checked" : "") + (VIEW_AS ? " disabled" : "") + '><span class="sr">Mark done</span></label><div class="duetext"><p class="duetitle">' + esc(a.text) + '</p><p class="duemeta"><span class="chip">' + (a.done ? "Done" : "From Justin") + "</span></p></div></div>";
+  }
+  function bindTicks(root, cl, d, redraw) {
+    if (!root || VIEW_AS) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-sh]"), function (cb) {
+      cb.addEventListener("change", function () {
+        var st = (d.docs || {})["start-here"] || {};
+        var checks = {}; cl.checklist.forEach(function (it) { checks[it.id] = isDone(it, d); });
+        checks[cb.getAttribute("data-sh")] = cb.checked;
+        cb.disabled = true;
+        api("/api/portal/data", { action: "docSave", page: "start-here", checks: checks, answers: st.answers || {} }).then(function (r) {
+          if (!r.ok) { cb.checked = !cb.checked; cb.disabled = false; return; }
+          d.docs = d.docs || {}; d.docs["start-here"] = { checks: checks, answers: st.answers || {}, savedAt: r.savedAt, submittedAt: st.submittedAt, sent: st.sent };
+          setTimeout(function () { redraw(d); }, 350);
+        });
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-act]"), function (cb) {
+      cb.addEventListener("change", function () {
+        api("/api/portal/data", { action: "toggleAction", id: cb.getAttribute("data-act"), done: cb.checked }).then(function (r) { if (r.ok) setTimeout(function () { redraw(r.data); }, 350); else cb.checked = !cb.checked; });
+      });
+    });
+  }
+  function whenET(iso) { return new Date(iso).toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }); }
+  function nextCallHtml2(n) {
+    var lines = (n.at ? '<p class="big">' + esc(whenET(n.at)) + " ET</p>" : "") + (n.note ? '<p class="muted">' + esc(n.note) + "</p>" : "");
+    return lines + (safeLink(n.link) ? '<p class="mt"><a class="btn btn-sm" href="' + safeLink(n.link) + '" target="_blank" rel="noopener">Join the call</a></p>' : "");
+  }
+  // Documents from the client's list, plus anything Justin posted later that isn't already on it.
+  function allDocs(cl, d) {
+    var known = {}; (cl ? cl.docs : []).forEach(function (x) { [x.href, x.pdf, x.word].forEach(function (u) { if (u) known[u.replace(/^https:\/\/(www\.)?closeculture\.io/, "")] = 1; }); known["t:" + x.title.toLowerCase()] = 1; });
+    var extra = d.room.filter(function (x) {
+      var path = (x.link || "").replace(/^https:\/\/(www\.)?closeculture\.io/, "").replace(/[?#].*$/, "");
+      if (path && known[path]) return false;
+      var t = String(x.title || "").toLowerCase();
+      if (known["t:" + t] || known["t:your " + t] || /^start here$/.test(t)) return false;
+      if (x.type === "doc" && /proposal template|training script|offer build|pitch deck|section guide|coaching doc|training plan/.test(t)) return false;
+      return sectionOf(x) !== "demos" || x.type === "video";
+    }).map(function (x) {
+      return { id: "room-" + x.id, tab: SEC_TAB[sectionOf(x)] || "docs", group: "From Justin", kind: "room", title: x.title, text: x.body ? x.body.split("\n")[0].slice(0, 160) : "", href: safeLink(x.link) ? x.link : "", file: x.file, at: x.at, type: x.type };
+    });
+    return (cl ? cl.docs : []).concat(extra);
+  }
+  function docCard(x, cl, d) {
+    var it = cl && x.check ? cl.checklist.filter(function (c) { return c.id === x.check; })[0] : null;
+    var done = it && isDone(it, d);
+    var btns = "";
+    if (x.kind === "page") btns = openLink("Open", x.href, true, cl);
+    else if (x.kind === "file") btns = openLink("Open", x.pdf, true, cl) + (x.word ? openLink("Word file", x.word, false, cl) : "");
+    else {
+      if (x.type === "video" && safeLink(x.href)) btns = videoEmbed(x.href);
+      else if (x.href) btns = openLink(isPortalLink(x.href) ? "Open" : "Open link", x.href, true, cl);
+      if (x.file && x.file.id) btns += '<a class="btn btn-sm btn-ghost-dark" href="/api/portal/file?id=' + encodeURIComponent(x.file.id) + '" target="_blank" rel="noopener">' + esc(x.file.name) + "</a>";
+    }
+    return '<article class="doccard' + (done ? " isdone" : "") + '"><div class="dc-main"><p class="dc-kind">' + (x.kind === "file" ? "PDF" + (x.word ? " and Word" : "") : x.kind === "page" ? "Portal page" : esc(LABEL[x.type] || "From Justin")) + (x.score ? " &middot; Score " + esc(x.score) : "") + "</p><h3>" + esc(x.title) + "</h3>" + (x.text ? "<p>" + esc(x.text) + "</p>" : "") + "</div>" +
+      '<div class="dc-side">' + (done ? '<span class="chip ok">Done</span>' : "") + '<div class="dc-btns">' + btns + "</div></div></article>";
+  }
+  function grid(list, cl, d, one) { return '<div class="docgrid' + (one ? " one" : "") + '">' + list.map(function (x) { return docCard(x, cl, d); }).join("") + "</div>"; }
 
   if (type === "dashboard") {
     client(function draw(d, week, r) {
-      if (VIEW_AS && r && r.name) { var h = $("#cc-hello"); if (h) h.textContent = "Welcome back, " + r.name.split(" ")[0]; }
-      $("#cc-t-next").innerHTML = nextCallHtml(d.nextCall);
-      var pin = d.room.filter(function (x) { return x.pin; })[0], pb = $("#cc-pinned");
-      if (pin && pb) { pb.hidden = false; pb.href = isPortalLink(pin.link) ? pin.link : "/portal/" + (sectionOf(pin) === "coaching" ? "room" : sectionOf(pin)) + "/"; pb.firstChild.textContent = (/^start here$/i.test(pin.title) ? "Open Start Here" : "Start here: " + pin.title) + " "; if (VIEW_AS && !isPortalLink(pin.link)) pb.href += "?as=" + encodeURIComponent(VIEW_AS); }
-      var latest = function (sec, empty) {
-        var l = itemsIn(d, sec);
-        if (!l.length) return '<p class="big">Nothing yet</p><p class="muted">' + empty + "</p>";
-        var p = progress(l);
-        return '<p class="big">' + p.n + " of " + p.t + ' done</p><div class="bar"><i style="width:' + p.pct + '%"></i></div>';
-      };
-      var all = progress(d.room), ov = $("#cc-overall");
-      if (ov) ov.innerHTML = d.room.length ? barHtml(all, "Your progress") : "";
-      $("#cc-t-offer").innerHTML = latest("offer", "Your offer work shows up here.");
-      $("#cc-t-room").innerHTML = latest("coaching", "Recaps and coaching docs show up here.");
-      $("#cc-t-demos").innerHTML = latest("demos", "Demo videos show up here as I record them.");
-      var rv = itemsIn(d, "calls").length + d.calls.filter(function (c) { return c.review; }).length, waiting = d.calls.filter(function (c) { return !c.review; }).length;
-      $("#cc-t-calls").innerHTML = rv || waiting ? '<p class="big">' + rv + (rv === 1 ? " review" : " reviews") + '</p><p class="muted">' + (waiting ? waiting + " waiting for review" : "Open them and work through the fixes.") + "</p>" : '<p class="big">None yet</p><p class="muted">Send a call for review.</p>';
-      var ci = d.checkins.filter(function (c) { return c.week === week; })[0];
-      $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Got it. I\'ll go over it before our call.</p>' : '<p class="big">Not sent yet</p><p class="muted">It\'s quick. Send it the day before our call.</p>';
-      var ws = Object.keys(d.numbers).sort(), last = ws.length ? d.numbers[ws[ws.length - 1]] : null;
-      $("#cc-t-numbers").innerHTML = last ? '<p class="big">' + (last.cash != null ? money(last.cash) : val(last.closes) + " closes") + '</p><p class="muted">Week of ' + wk(ws[ws.length - 1]) + (last.closes != null && last.cash != null ? ", " + val(last.closes) + " closes" : "") + "</p>" : '<p class="big">No weeks logged</p><p class="muted">Log your first week.</p>';
-      $("#cc-t-actions").innerHTML = actionsHtml(d.actions.filter(function (a) { return !a.done; }).slice(0, 5), !!VIEW_AS);
-      bindToggles($("#cc-t-actions"), function (nd) { draw(nd, week); });
+      var cl = r && r.client || draw.cl; draw.cl = cl;
+      var name = r && r.name || draw.name || (cl ? cl.name : ""); draw.name = name;
+      var h = $("#cc-hello"); if (h && name) h.textContent = "Welcome back, " + name.split(" ")[0];
+      var nc = d.nextCall && (d.nextCall.at || d.nextCall.link) ? d.nextCall : (cl && cl.nextCall);
+      if (nc && (nc.at || nc.link)) { $("#cc-h-next").hidden = false; $("#cc-h-nextbody").innerHTML = nextCallHtml2(nc); }
+      var acts = d.actions.filter(function (a) { return !a.done; });
+      if (cl) {
+        var p = shProgress(cl, d);
+        $("#cc-h-progtext").textContent = p.n + " of " + p.t + " done";
+        $("#cc-h-bar").style.width = p.pct + "%";
+        $("#cc-h-open").setAttribute("href", asLink(startHref(cl)));
+        var nx = upNext(cl, d, 3);
+        $("#cc-h-due").innerHTML = (nx.length ? nx.map(function (x) { return dueRow(x.it, x.i + 1, cl, d); }).join("") : '<p class="alldone">Everything on Start Here is done. Bring your questions to our next call.</p>') + acts.slice(0, 2).map(actionRow).join("");
+      } else {
+        $("#cc-h-progtext").textContent = acts.length ? acts.length + " open" : "Nothing open right now";
+        $("#cc-h-open").hidden = true;
+        $("#cc-h-due").innerHTML = acts.slice(0, 3).map(actionRow).join("");
+      }
+      $("#cc-h-all").setAttribute("href", asLink("/portal/plan/"));
+      bindTicks($("#cc-h-due"), cl, d, function (nd) { draw(nd, week, { client: cl, name: name }); });
+      // Latest from Justin: his updates, things he posted later, his replies and call review returns. The newest two.
+      var news = [];
+      (cl && cl.updates || []).forEach(function (u) { news.push({ at: Date.parse(u.at), title: u.title, text: u.text, href: u.href }); });
+      allDocs(cl, d).filter(function (x) { return x.kind === "room"; }).forEach(function (x) { news.push({ at: x.at, title: x.title, text: x.text, href: x.href || ("/portal/" + ({ plan: "plan", offer: "offer", docs: "documents", calls: "calls" }[x.tab] || "documents") + "/") }); });
+      d.room.forEach(function (x) { (x.replies || []).filter(function (rr) { return rr.from === "coach"; }).forEach(function (rr) { news.push({ at: rr.at, title: "Justin replied on " + x.title, text: rr.text, href: rr.link || (isPortalLink(x.link) ? x.link : "/portal/documents/") }); }); });
+      d.calls.filter(function (c) { return c.review; }).forEach(function (c) { news.push({ at: c.review.at, title: "Your review is back: " + c.title, text: c.review.text.split("\n")[0], href: "/portal/calls/" }); });
+      news.sort(function (a, b) { return b.at - a.at; });
+      news = news.slice(0, 2);
+      $("#cc-h-new").hidden = !news.length;
+      $("#cc-h-newbody").innerHTML = news.map(function (n) {
+        return '<a class="newrow" href="' + esc(linkTo(n.href || "/portal/", cl, n.title)) + '"><span class="nt"><span class="nd">' + esc(day(n.at)) + "</span><b>" + esc(n.title) + "</b>" + (n.text ? "<span>" + esc(n.text.length > 150 ? n.text.slice(0, 147) + "..." : n.text) + "</span>" : "") + "</span>" + ARROW + "</a>";
+      }).join("");
     });
+  }
+
+  if (type === "plan") {
+    client(function draw(d, week, r) {
+      var cl = r && r.client || draw.cl; draw.cl = cl;
+      var box = $("#cc-plan");
+      var acts = d.actions;
+      if (!cl) { box.innerHTML = (acts.length ? '<section class="card"><p class="eyebrow">Action items</p>' + acts.map(actionRow).join("") + "</section>" : "") + grid(allDocs(null, d).filter(function (x) { return x.tab === "plan"; }), null, d); bindTicks(box, null, d, function (nd) { draw(nd, week, {}); }); return; }
+      var p = shProgress(cl, d);
+      var planDocs = allDocs(cl, d).filter(function (x) { return x.tab === "plan"; });
+      // weekly roadmap: Start Here items by the week they're due
+      var weeks = {}, order = [];
+      cl.checklist.forEach(function (it, i) {
+        var k = "later", label = "No set date";
+        if (it.due) { var dt = new Date(it.due + "T12:00:00Z"), dow = (dt.getUTCDay() + 6) % 7; var mon = new Date(dt.getTime() - dow * 86400000); k = mon.toISOString().slice(0, 10); label = "Week of " + mon.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+        if (!weeks[k]) { weeks[k] = { label: label, items: [] }; order.push(k); }
+        weeks[k].items.push({ it: it, i: i });
+      });
+      order.sort();
+      var thisMon = (function () { var t = new Date(todayET() + "T12:00:00Z"), dow = (t.getUTCDay() + 6) % 7; return new Date(t.getTime() - dow * 86400000).toISOString().slice(0, 10); })();
+      var roadmap = order.map(function (k) {
+        var w = weeks[k], n = w.items.filter(function (x) { return isDone(x.it, d); }).length, t = w.items.length, pct = Math.round((n / t) * 100);
+        var tag = k === thisMon ? '<span class="chip due">This week</span>' : k < thisMon && k !== "later" ? '<span class="chip">Past</span>' : "";
+        return '<section class="week' + (n === t ? " wdone" : "") + '"><div class="whead"><h3>' + esc(w.label) + " " + tag + '</h3><span class="wcount">' + n + " of " + t + ' done</span></div><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+          w.items.map(function (x) { return dueRow(x.it, x.i + 1, cl, d, { what: true, all: true }); }).join("") + "</section>";
+      }).join("");
+      box.innerHTML = '<section class="card hero-card"><div class="hero-top"><div><p class="eyebrow">Start Here</p><p class="big">' + p.n + " of " + p.t + ' done</p></div><a class="btn" href="' + esc(asLink(startHref(cl))) + '">Open Start Here ' + ARROW + '</a></div><div class="bar bar-lg"><i style="width:' + p.pct + '%"></i></div></section>' +
+        '<h2 class="sect">Your plan pages</h2>' + grid(planDocs, cl, d) +
+        '<h2 class="sect">Your action items, week by week</h2><div class="card roadmap">' + roadmap + "</div>" +
+        (acts.length ? '<h2 class="sect">Also from Justin</h2><div class="card">' + acts.map(actionRow).join("") + "</div>" : "");
+      bindTicks(box, cl, d, function (nd) { draw(nd, week, { client: cl }); });
+    });
+  }
+
+  if (type === "offer") {
+    client(function (d, week, r) {
+      var cl = r && r.client, list = allDocs(cl, d).filter(function (x) { return x.tab === "offer"; });
+      $("#cc-offer").innerHTML = list.length ? grid(list, cl, d) : '<p class="muted">Your offer documents show up here as I add them.</p>';
+    });
+  }
+
+  if (type === "documents") {
+    client(function (d, week, r) {
+      var cl = r && r.client, all = allDocs(cl, d), list = all.filter(function (x) { return x.tab === "docs"; }), box = $("#cc-docs");
+      var groups = [];
+      list.forEach(function (x) { var g = x.group || "Files"; if (groups.indexOf(g) < 0) groups.push(g); });
+      var html = groups.map(function (g) {
+        var items = list.filter(function (x) { return (x.group || "Files") === g; });
+        return '<section class="docgroup"><h2 class="sect">' + esc(g) + ' <span class="count">' + items.length + "</span></h2>" + grid(items, cl, d) + "</section>";
+      }).join("");
+      // Quick index of every document in the portal, so anything opens from here without hunting through tabs.
+      var idx = ["plan", "offer", "calls"].map(function (t) {
+        var items = all.filter(function (x) { return x.tab === t; });
+        if (!items.length) return "";
+        return '<div class="idxcol"><p class="eyebrow">' + esc(TAB_LABEL[t]) + "</p><ul>" + items.map(function (x) {
+          var href = x.kind === "file" ? x.pdf : x.href;
+          return href ? '<li><a class="textlink" href="' + esc(linkTo(href, cl, x.title)) + '">' + esc(x.title) + "</a></li>" : "";
+        }).join("") + "</ul></div>";
+      }).join("");
+      box.innerHTML = (html || '<p class="muted">Your documents show up here as I add them.</p>') + (idx ? '<section class="card idx"><p class="eyebrow">Everything else in your portal</p><div class="idxgrid">' + idx + "</div></section>" : "");
+    });
+  }
+
+  if (type === "view") {
+    (function () {
+      var q = new URLSearchParams(location.search), f = q.get("f") || "", t = q.get("t") || "Document", tab = q.get("tab") || "docs";
+      var ok = /^\/portal\/docs\/[a-z0-9-]+\/files\/[\w.-]+\.pdf$/.test(f);
+      document.title = t + " | Close Culture Coaching";
+      $("#cc-v-title").textContent = t;
+      var on = document.querySelector('.ccs-tab[data-tab="' + tab + '"]');
+      if (on) { on.classList.add("on"); on.setAttribute("aria-current", "page"); }
+      var backTo = { plan: "/portal/plan/", offer: "/portal/offer/", docs: "/portal/documents/", calls: "/portal/calls/" }[tab] || "/portal/documents/";
+      var back = $("#cc-v-back");
+      back.setAttribute("href", asLink(backTo));
+      back.addEventListener("click", function (e) { if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) { e.preventDefault(); history.back(); } });
+      if (!ok) { $("#cc-v-err").textContent = "That document link doesn't look right. Go back and open it again."; $("#cc-v-frame").hidden = true; return; }
+      $("#cc-v-frame").src = f + "#view=FitH";
+      if (VIEW_AS) client(function () {});
+      $("#cc-v-full").href = f; $("#cc-v-dl").href = f;
+    })();
   }
 
   if (type === "section") {
     client(function drawSec(d) {
       var box = $("#cc-sec-items"), sec = box.getAttribute("data-section"), l = itemsIn(d, sec);
-      var pg = $("#cc-sec-prog"); if (pg) pg.innerHTML = l.length ? barHtml(progress(l)) : "";
-      box.innerHTML = l.length ? l.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">' + (sec === "demos" ? "Demo videos show up here as I record them." : "Nothing here yet. I'll add it as we go.") + "</p>";
-      bindWork(box, drawSec);
+      box.innerHTML = l.length ? l.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">Nothing here yet.</p>';
     });
   }
 
-  if (type === "checkin") {
+  if ($("#cc-ci-form")) {
     var drawCi = function (d, week) {
       var done = d.checkins.some(function (c) { return c.week === week; });
       $("#cc-ci-status").textContent = done ? "You've sent a check-in this week. You can send another if something changed." : "";
-      $("#cc-ci-list").innerHTML = d.checkins.length ? d.checkins.map(checkinHtml).join("") : '<p class="muted">Your check-ins will show up here.</p>';
+      $("#cc-ci-list").innerHTML = d.checkins.length ? '<h3 class="subhead">Past check-ins</h3>' + d.checkins.slice(0, 6).map(checkinHtml).join("") : "";
     };
-    client(drawCi);
     $("#cc-ci-form").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target, b = formData(f); b.action = "checkin"; busy(f, true); $("#cc-ci-err").textContent = "";
       api("/api/portal/data", b).then(function (r) {
         busy(f, false);
         if (!r.ok) { $("#cc-ci-err").textContent = r.message || "Couldn't send it. Try again."; return; }
-        f.reset(); drawCi(r.data, r.week); window.scrollTo({ top: 0, behavior: "smooth" });
+        f.reset(); drawCi(r.data, r.week);
         $("#cc-ci-status").textContent = "Got it. I'll go over it before our call.";
       });
     });
   }
-
-  if (type === "numbers") {
+  if ($("#cc-num-form")) {
     var sel = $("#cc-num-week"), f2 = $("#cc-num-form"), D = null;
     var fillForm = function () {
       var row = (D && D.numbers[sel.value]) || {};
@@ -230,10 +424,10 @@
       }
       fillForm();
       var ws = Object.keys(d.numbers).sort().reverse();
-      $("#cc-num-rows").innerHTML = ws.length ? ws.map(function (w) { var n = d.numbers[w]; return "<tr><td>" + wk(w) + "</td><td>" + val(n.conversations) + "</td><td>" + val(n.booked) + "</td><td>" + val(n.shows) + "</td><td>" + rate(n.shows, n.booked) + "</td><td>" + val(n.closes) + "</td><td>" + rate(n.closes, n.shows) + "</td><td>" + money(n.cash) + "</td></tr>"; }).join("") : '<tr><td colspan="8">No weeks logged yet.</td></tr>';
+      $("#cc-num-history").hidden = !ws.length;
+      $("#cc-num-rows").innerHTML = ws.map(function (w) { var n = d.numbers[w]; return "<tr><td>" + wk(w) + "</td><td>" + val(n.conversations) + "</td><td>" + val(n.booked) + "</td><td>" + val(n.shows) + "</td><td>" + rate(n.shows, n.booked) + "</td><td>" + val(n.closes) + "</td><td>" + rate(n.closes, n.shows) + "</td><td>" + money(n.cash) + "</td></tr>"; }).join("");
       chart($("#cc-num-chart"), d.numbers);
     };
-    client(drawNum);
     f2.addEventListener("submit", function (e) {
       e.preventDefault(); var b = formData(f2); b.action = "numbers"; busy(f2, true); $("#cc-num-err").textContent = "";
       api("/api/portal/data", b).then(function (r) {
@@ -243,12 +437,16 @@
       });
     });
   }
+  if (type === "checkin") client(function (d, week) { if (typeof drawCi === "function") drawCi(d, week); if (typeof drawNum === "function") drawNum(d, week); });
 
   if (type === "calls") {
-    var drawCalls = function (d) {
-      var rb = $("#cc-sec-items"), rl = itemsIn(d, "calls");
-      if (rb) { rb.innerHTML = rl.length ? rl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">My reviews of your calls show up here.</p>'; bindWork(rb, drawCalls); }
-      $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here. My notes go under each one.</p>';
+    var drawCalls = function (d, week, r) {
+      var cl = r && r.client || drawCalls.cl; drawCalls.cl = cl;
+      var list = allDocs(cl, d).filter(function (x) { return x.tab === "calls"; });
+      var reviewed = d.calls.filter(function (c) { return c.review; });
+      $("#cc-reviews").innerHTML = (list.length || reviewed.length) ? '<h2 class="sect">Reviews from Justin</h2><div class="docgrid one">' + list.map(function (x) { return docCard(x, cl, d); }).join("") + reviewed.map(function (c) { return callHtml(c, false); }).join("") + "</div>" : "";
+      var waiting = d.calls.filter(function (c) { return !c.review; });
+      $("#cc-call-sent").innerHTML = waiting.length ? '<h2 class="sect">Waiting for review</h2>' + waiting.map(function (c) { return callHtml(c, false); }).join("") : "";
     };
     client(drawCalls);
     $("#cc-call-form").addEventListener("submit", function (e) {
@@ -258,17 +456,6 @@
         if (!r.ok) { $("#cc-call-err").textContent = r.message || "Couldn't send it. Try again."; return; }
         f.reset(); drawCalls(r.data); flash($("#cc-call-status"), "Sent for review");
       });
-    });
-  }
-
-  if (type === "room") {
-    client(function drawRoom(d) {
-      $("#cc-room-next").innerHTML = nextCallHtml(d.nextCall);
-      $("#cc-room-actions").innerHTML = actionsHtml(d.actions, !!VIEW_AS);
-      bindToggles($("#cc-room-actions"), drawRoom);
-      var cl = itemsIn(d, "coaching");
-      $("#cc-room-items").innerHTML = cl.length ? cl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap and any videos or docs here.</p>';
-      bindWork($("#cc-room-items"), drawRoom);
     });
   }
 
@@ -334,8 +521,15 @@
     var err = $("#cc-ac-err");
     var draw = function (d, done, lastSeen, tracks) {
       $("#cc-ac-actions").innerHTML = actionsHtml(d.actions, true);
-      $("#cc-ac-roomlist").innerHTML = d.room.map(function (x) { return roomItemHtml(x, true); }).join("") || '<p class="muted">Nothing posted yet.</p>';
-      var ap = $("#cc-ac-prog"); if (ap) ap.innerHTML = d.room.length ? barHtml(progress(d.room), "Overall") + ["offer", "coaching", "calls", "demos"].map(function (k) { var l = itemsIn(d, k); return l.length ? barHtml(progress(l), SECTION_LABEL[k]) : ""; }).join("") : '<p class="muted">Nothing posted yet.</p>';
+      drawAdminItems(d);
+      var ap = $("#cc-ac-prog"), cl = draw.cl;
+      if (ap) {
+        var docs = d.docs || {}, sub = Object.keys(docs).filter(function (k) { return docs[k].submittedAt; }).sort(function (a, b) { return docs[b].submittedAt - docs[a].submittedAt; });
+        var pageName = function (k) { var pg = cl && cl.pages.filter(function (x) { return x.slug === k; })[0]; return pg ? pg.title : k; };
+        ap.innerHTML = (cl ? barHtml(shProgress(cl, d), "Start Here") +
+          '<ul class="todo shlist">' + cl.checklist.map(function (it, i) { var ok = isDone(it, d); return '<li class="' + (ok ? "isdone" : "") + '"><span>' + (ok ? "Done: " : "") + (i + 1) + ". " + esc(it.title) + ' <span class="muted small">(' + esc(it.dueText) + ")</span></span></li>"; }).join("") + "</ul>" : (d.room.length ? barHtml(progress(d.room), "Overall") : '<p class="muted">Nothing posted yet.</p>')) +
+          (sub.length ? '<p class="eyebrow mt">Pages they sent you</p><ul>' + sub.map(function (k) { var x = docs[k]; return "<li>" + esc(pageName(k)) + ", " + esc(day(x.submittedAt)) + (x.submits > 1 ? " (" + x.submits + " times)" : "") + ((x.sent || []).length ? ": " + x.sent.slice(-3).map(function (z) { return z.file ? fileLink(z.file) : safeLink(z.link) ? '<a class="textlink" href="' + safeLink(z.link) + '" target="_blank" rel="noopener">link</a>' : ""; }).join(", ") : "") + "</li>"; }).join("") + "</ul>" : "");
+      }
       $("#cc-ac-calls").innerHTML = d.calls.map(function (c) { return callHtml(c, true); }).join("") || '<p class="muted">No calls sent yet.</p>';
       $("#cc-ac-checkins").innerHTML = d.checkins.map(checkinHtml).join("") || '<p class="muted">No check-ins yet.</p>';
       var ws = Object.keys(d.numbers).sort().reverse();
@@ -351,6 +545,30 @@
         if ($("#cc-ac-email").textContent) $("#cc-ac-sub").textContent = " \u00b7 " + (lastSeen ? "Last seen: " + ago(lastSeen) : "Not signed in yet");
       }
       bindAdmin();
+    };
+    // Their portal items as a compact list, grouped by tab. Open a row only to reply or change its tab.
+    var adminFilter = "all", adminOpen = {};
+    var drawAdminItems = function (d) {
+      var tabs = [["coaching", "My Plan"], ["offer", "Offer"], ["docs", "My Documents"], ["calls", "Call Reviews"], ["demos", "Demo videos"]];
+      var counts = {}; d.room.forEach(function (x) { var k = sectionOf(x); counts[k] = (counts[k] || 0) + 1; });
+      var fl = $("#cc-ac-filter");
+      if (fl) {
+        fl.innerHTML = [["all", "All", d.room.length]].concat(tabs.filter(function (t) { return counts[t[0]]; }).map(function (t) { return [t[0], t[1], counts[t[0]]]; })).map(function (t) {
+          return '<button type="button" class="fbtn' + (adminFilter === t[0] ? " on" : "") + '" data-filter="' + t[0] + '">' + esc(t[1]) + " <span>" + t[2] + "</span></button>";
+        }).join("");
+        Array.prototype.forEach.call(fl.querySelectorAll("[data-filter]"), function (b) { b.onclick = function () { adminFilter = b.getAttribute("data-filter"); drawAdminItems(d); bindAdmin(); }; });
+      }
+      var html = tabs.filter(function (t) { return (adminFilter === "all" || adminFilter === t[0]) && counts[t[0]]; }).map(function (t) {
+        var items = itemsIn(d, t[0]);
+        return '<div class="agroup"><p class="agtitle">' + esc(t[1]) + "</p>" + items.map(function (x) {
+          var reps = (x.replies || []).length, theirs = (x.replies || []).filter(function (r) { return r.from !== "coach"; }).length;
+          return '<details class="arow" data-row="' + esc(x.id) + '"' + (adminOpen[x.id] ? " open" : "") + '><summary><span class="at">' + esc(x.title) + '</span><span class="am">' + esc(LABEL[x.type] || "Note") + " &middot; " + esc(day(x.at)) + "</span>" +
+            (x.pin ? '<span class="pill">Pinned</span>' : "") + (x.done ? '<span class="pill ok">Done</span>' : "") + (theirs ? '<span class="pill warn">' + theirs + " from them</span>" : reps ? '<span class="pill">' + reps + " repl" + (reps > 1 ? "ies" : "y") + "</span>" : "") +
+            '<span class="aedit">Reply or edit</span></summary><div class="abody">' + roomItemHtml(x, true) + "</div></details>";
+        }).join("") + "</div>";
+      }).join("");
+      $("#cc-ac-roomlist").innerHTML = html || '<p class="muted">Nothing posted yet.</p>';
+      Array.prototype.forEach.call(document.querySelectorAll("details.arow"), function (el) { el.addEventListener("toggle", function () { adminOpen[el.getAttribute("data-row")] = el.open; }); });
     };
     var post = function (body, statusEl) {
       err.textContent = "";
@@ -376,7 +594,7 @@
       $("#cc-ac-email").textContent = name ? email : "";
       $("#cc-ac-nameform").elements.name.value = name || "";
     };
-    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } showName(r.name); draw(r.data, r.done, r.lastSeen, r.tracks); });
+    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } draw.cl = r.client; showName(r.name); draw(r.data, r.done, r.lastSeen, r.tracks); });
     $("#cc-ac-nameform").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target;
       api(url, { action: "setName", name: f.elements.name.value }).then(function (r) { if (r.ok) { showName(r.name); flash(f.querySelector(".status"), "Saved"); } });
@@ -396,13 +614,17 @@
       rd.readAsDataURL(file);
     });
   }
+  // The slim bar an admin sees while browsing a client's portal.
+  function viewAsBar(name) {
+    var bar = $("#cc-viewas"); if (!bar || !VIEW_AS) return;
+    bar.hidden = false;
+    bar.innerHTML = '<div class="ccs-in"><span class="ccs-va-dot"></span><span>Viewing <b>' + esc(name || VIEW_AS) + "</b>'s portal</span><span class=\"ccs-va-note\">Read only. Nothing saves from here.</span><a class=\"ccs-va-btn\" href=\"/portal/admin/client/?e=" + encodeURIComponent(VIEW_AS) + '">Switch to Admin</a></div>';
+  }
   if (VIEW_AS) {
-    var bar = $("#cc-viewas");
-    if (bar) { bar.hidden = false; bar.innerHTML = '<div class="wrap">You\'re seeing <b>' + esc(VIEW_AS) + "</b>'s portal, read only. Buttons and forms don't save from here. <a href=\"/portal/admin/client/?e=" + encodeURIComponent(VIEW_AS) + '">Back to admin</a></div>'; }
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs a, a.tile, .more0 a, #cc-pinned"), function (a) {
-      var h = a.getAttribute("href") || "";
-      if (/^\/portal\/(?!admin)/.test(h) && h.indexOf("as=") < 0) a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "as=" + encodeURIComponent(VIEW_AS));
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("form button[type=submit]"), function (b) { b.disabled = true; });
+    viewAsBar("");
+    var fixLinks = function () { Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) { var h = a.getAttribute("href"); var n = asLink(h); if (n !== h) a.setAttribute("href", n); }); };
+    fixLinks();
+    new MutationObserver(fixLinks).observe(document.body, { childList: true, subtree: true });
+    Array.prototype.forEach.call(document.querySelectorAll("form button[type=submit], form input, form textarea, form select"), function (b) { b.disabled = true; });
   }
 })();

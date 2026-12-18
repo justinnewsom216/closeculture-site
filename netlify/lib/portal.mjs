@@ -55,7 +55,7 @@ export function rid() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
-const EMPTY = () => ({ checkins: [], numbers: {}, calls: [], room: [], actions: [], nextCall: null });
+const EMPTY = () => ({ checkins: [], numbers: {}, calls: [], room: [], actions: [], nextCall: null, docs: {} });
 
 export async function loadData(email) {
   const d = (await getJSON("portal:data:" + email)) || {};

@@ -1,32 +1,38 @@
-// Client pages under /portal/docs/ are standalone files. As they're served, this adds the portal's
-// section bar to the top so the client can get back to any part of the portal. The files stay unchanged.
-export const PORTAL_SECTIONS = [
-  ["/portal/", "Dashboard"],
-  ["/portal/offer/", "Offer"],
-  ["/portal/room/", "Coaching room"],
-  ["/portal/calls/", "Call reviews"],
-  ["/portal/demos/", "Demo videos"],
-  ["/portal/checkin/", "Check-in"],
-  ["/portal/numbers/", "Numbers"],
-];
+// Client pages under /portal/docs/<client>/<page>/ are standalone files with only their own content.
+// As each one is served, this adds the portal's shared header and tab bar (the same one every portal page has),
+// the Back to Start Here and Next buttons, and the script that saves ticks and answers to the client's account.
+import { shellHeader, pageNav } from "./portal-shell.mjs";
+import { CLIENT_DOCS } from "./client-docs.mjs";
 
-const BAR = `<style>
-.ccp-bar{position:sticky;top:0;z-index:999;background:#0B0B0B;font-family:Inter,Arial,sans-serif;border-bottom:3px solid #C76B2B}
-.ccp-bar .ccp-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
-.ccp-bar .ccp-home{color:#FAFAF8;font-weight:900;letter-spacing:.12em;font-size:12px;text-decoration:none;margin-right:8px;white-space:nowrap}
-.ccp-bar .ccp-home b{color:#C76B2B}
-.ccp-bar .ccp-links{display:flex;gap:4px 16px;flex-wrap:wrap}
-.ccp-bar .ccp-links a{color:#E2DED6;font-size:14px;font-weight:600;text-decoration:none;padding:4px 0;white-space:nowrap}
-.ccp-bar .ccp-links a:hover{color:#D9803F}
-@media (max-width:700px){.ccp-bar{position:static}}
-@media print{.ccp-bar{display:none}}
-</style>
-<nav class="ccp-bar" aria-label="Portal sections"><div class="ccp-in"><a class="ccp-home" href="/portal/">CLOSE <b>CULTURE</b> PORTAL</a><div class="ccp-links">${PORTAL_SECTIONS.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div></div></nav>`;
+const V = "5";
 
-export function injectDocNav(html) {
-  if (html.includes('class="ccp-bar"')) return html;
-  const m = html.match(/<body[^>]*>/i);
+export function docContext(path) {
+  const parts = String(path || "").toLowerCase().split("/").filter(Boolean); // portal, docs, folder, slug
+  const folder = parts[2] || "";
+  const slug = parts[3] || "";
+  const c = CLIENT_DOCS[folder];
+  if (!c) return { folder, slug, tab: "docs", back: ["Home", "/portal/"], next: null };
+  const pages = c.pages;
+  const i = pages.findIndex((p) => p.slug === slug);
+  const start = `/portal/docs/${folder}/start-here/`;
+  const tab = i >= 0 ? pages[i].tab : "docs";
+  const back = slug === "start-here" ? ["Home", "/portal/"] : ["Back to Start Here", start];
+  let next = null;
+  if (i >= 0 && i < pages.length - 1) next = [`Next: ${pages[i + 1].title}`, `/portal/docs/${folder}/${pages[i + 1].slug}/`];
+  else if (i === pages.length - 1) next = ["Next: My Documents", "/portal/documents/"];
+  return { folder, slug, tab, back, next };
+}
+
+export function injectDocNav(html, path) {
+  if (html.includes("data-ccs-shell")) return html;
+  const ctx = docContext(path);
+  let out = html.replace(/<nav class="ccp-bar"[\s\S]*?<\/nav>/, "");
+  out = out.replace(/<\/head>/i, `<link rel="stylesheet" href="/assets/portal-shell.css?v=${V}">\n</head>`);
+  const m = out.match(/<body[^>]*>/i);
   if (!m) return html;
   const at = m.index + m[0].length;
-  return html.slice(0, at) + "\n" + BAR + "\n" + html.slice(at);
+  out = out.slice(0, at) + "\n" + shellHeader(ctx.tab) + "\n" + out.slice(at);
+  const tail = `${pageNav(ctx.back, ctx.next)}\n<script>window.CC_DOC=${JSON.stringify({ folder: ctx.folder, slug: ctx.slug })};</script>\n<script src="/assets/portal-doc.js?v=${V}"></script>\n`;
+  const end = out.lastIndexOf("</body>");
+  return end < 0 ? out + tail : out.slice(0, end) + tail + out.slice(end);
 }

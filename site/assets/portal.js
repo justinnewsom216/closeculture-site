@@ -136,11 +136,14 @@
       tracks = s.tracks || ["rep"];
       window.CC_STATE = s;
       if (s.admin) {
-        var tabs = $(".tabs .wrap");
-        if (tabs && !tabs.querySelector(".admintab")) {
+        var tabs = $(".ccs-tabs .ccs-in");
+        if (tabs && !tabs.querySelector(".ccs-admin")) {
           var a = document.createElement("a");
-          a.href = "/portal/admin/"; a.className = "admintab" + (location.pathname.indexOf("/portal/admin") === 0 ? " on" : ""); a.textContent = "Admin";
+          var on = location.pathname.indexOf("/portal/admin") === 0;
+          a.href = "/portal/admin/"; a.className = "ccs-tab ccs-admin" + (on ? " on" : "");
+          a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span class="ccs-full">Admin</span><span class="ccs-short">Admin</span>';
           tabs.appendChild(a);
+          tabs.style.setProperty("--ccs-n", tabs.children.length);
         }
       }
       paint();

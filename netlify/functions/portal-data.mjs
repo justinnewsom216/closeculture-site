@@ -3,6 +3,21 @@ import { getSession, json } from "../lib/session.mjs";
 import { loadData, saveData, clean, cleanLink, num, weekOf, rid, LIMITS, touchClient, saveUpload, notifyCoach } from "../lib/portal.mjs";
 import { getJSON, setJSON } from "../lib/store.mjs";
 import { adminEmails } from "../lib/products.mjs";
+import { CLIENT_DOCS, clientFolderFor, pageSlugs } from "../lib/client-docs.mjs";
+
+// The client's plan and documents (Start Here checklist, document groups), or null if they have none.
+const clientFor = (email) => { const f = clientFolderFor(email); return f && CLIENT_DOCS[f] ? { folder: f, ...CLIENT_DOCS[f] } : null; };
+
+// Ticks and answers from a client page. Only known pages, plain values, capped sizes.
+function docState(b, folder) {
+  const slug = String(b.page || "");
+  if (!folder || !pageSlugs(folder).includes(slug)) return null;
+  const checks = {}, answers = {};
+  const id = (k) => /^[a-z0-9][a-z0-9-]{0,60}$/.test(k);
+  for (const [k, v] of Object.entries(b.checks || {}).slice(0, 200)) if (id(k)) checks[k] = !!v;
+  for (const [k, v] of Object.entries(b.answers || {}).slice(0, 120)) if (id(k)) { const t = clean(v, LIMITS.long); if (t) answers[k] = t; }
+  return { slug, checks, answers };
+}
 
 const NUM_FIELDS = ["conversations", "booked", "shows", "closes", "cash"];
 
@@ -17,13 +32,13 @@ export default async (req) => {
     const idx = (await getJSON("portal:clients")) || [];
     if (!idx.includes(em)) return json({ ok: false, message: "That client isn't on your list." }, 404);
     const rec = (await getJSON("portal:user:" + em)) || {};
-    return json({ ok: true, email: em, name: rec.name || "", week: weekOf(), data: await loadData(em), viewAs: true });
+    return json({ ok: true, email: em, name: rec.name || "", week: weekOf(), data: await loadData(em), client: clientFor(em), viewAs: true });
   }
   const d = await loadData(s.e);
 
   if (req.method === "GET") {
     const rec = (await getJSON("portal:user:" + s.e)) || {};
-    return json({ ok: true, email: s.e, name: rec.name || "", week: weekOf(), data: d });
+    return json({ ok: true, email: s.e, name: rec.name || "", week: weekOf(), data: d, client: clientFor(s.e) });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
 
@@ -32,7 +47,32 @@ export default async (req) => {
   const bad = (message) => json({ ok: false, message }, 400);
   let note = null;
 
+  // Autosave from a client page. Small reply, no email.
+  if (b.action === "docSave") {
+    const st = docState(b, clientFolderFor(s.e));
+    if (!st) return bad("This page can't save answers.");
+    const prev = d.docs[st.slug] || {};
+    d.docs[st.slug] = { ...prev, checks: st.checks, answers: st.answers, savedAt: Date.now() };
+    await saveData(s.e, d);
+    return json({ ok: true, savedAt: d.docs[st.slug].savedAt });
+  }
+
   switch (b.action) {
+    case "docSubmit": {
+      const st = docState(b, clientFolderFor(s.e));
+      if (!st) return bad("This page can't send answers.");
+      const prev = d.docs[st.slug] || {};
+      const at = Date.now();
+      d.docs[st.slug] = { ...prev, checks: st.checks, answers: st.answers, savedAt: at, submittedAt: at, submits: (prev.submits || 0) + 1 };
+      const link = cleanLink(b.link);
+      if (link === null) return bad("Links need to start with https://");
+      const up = await saveUpload(s.e, b.file);
+      if (up.error) return bad(up.error);
+      if (link || up.file) d.docs[st.slug].sent = (prev.sent || []).concat([{ at, link, file: up.file }]).slice(-50);
+      const title = clean(b.title, LIMITS.title) || st.slug;
+      note = ["sent their work on " + title, [link ? "Link: " + link : "", up.file ? "File: " + up.file.name + " (open it from their admin page)" : "", clean(b.summary, 8000)].filter(Boolean).join("\n\n")];
+      break;
+    }
     case "checkin": {
       const c = { id: rid(), at: Date.now(), week: weekOf(), wins: clean(b.wins, LIMITS.text), stuck: clean(b.stuck, LIMITS.text), cover: clean(b.cover, LIMITS.text) };
       const score = num(b.score, 10);
