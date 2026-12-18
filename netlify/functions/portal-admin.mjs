@@ -11,7 +11,7 @@ const clientFor = (email) => { const f = clientFolderFor(email); return f && CLI
 
 const ROOM_TYPES = ["recap", "video", "recording", "doc", "note"];
 // Which portal section a post shows in. Older posts with no section show in the coaching room.
-const SECTIONS = ["coaching", "offer", "calls", "demos"];
+const SECTIONS = ["coaching", "offer", "docs", "calls", "demos"];
 const MAX_FILE = 4 * 1024 * 1024;
 const FILE_TYPES = /^(application\/pdf|image\/(png|jpe?g|gif|webp)|text\/plain|text\/csv|application\/(msword|vnd\.openxmlformats-officedocument\.[a-z.]+|vnd\.ms-excel|vnd\.ms-powerpoint))$/;
 const FILE_EXT = /\.(pdf|png|jpe?g|gif|webp|txt|csv|docx?|xlsx?|pptx?)$/i;

@@ -304,3 +304,61 @@ a.tile:hover{border-color:var(--orange);color:var(--ink)}
 .duerow .btn-ghost-dark:hover{border-color:#C76B2B;background:#fff}
 @media(max-width:900px){.homegrid .next-card{order:-1}.next-card .big{font-size:18px}}
 @media(max-width:640px){.band-home .sub{display:none}.next-card{padding:14px 16px}.next-card .mt{margin-top:8px}.next-card p.muted{font-size:14px}}
+
+/* ---------- six tabs: Home summary, roadmap, viewer, admin list ---------- */
+.homeside{display:flex;flex-direction:column;gap:20px}
+.homeside .card{margin:0}
+.hero-card .bar{margin:12px 0 2px}
+.duerow.isdone .duetitle{color:#8C8C8C}
+.newrow .nt .nd{display:block;width:auto;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:0;margin-bottom:2px}
+.roadmap{padding-top:8px;padding-bottom:8px}
+.week{padding:16px 0;border-top:1px solid #E2DED6}
+.week:first-child{border-top:0}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.whead h3{margin:0;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.wcount{font-size:14px;font-weight:700;color:#6B6B6B}
+.week .bar{margin:8px 0 4px}
+.week.wdone .whead h3{color:#6B6B6B}
+.idx{margin-top:10px}
+.idxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.idxcol ul{list-style:none;padding:0;margin:0}
+.idxcol li{padding:5px 0;border-top:1px solid #EFECE6;font-size:15px}
+.idxcol li:first-child{border-top:0}
+.textlink{color:#0B0B0B;font-weight:700;text-decoration:underline;text-decoration-color:#C76B2B;text-underline-offset:3px}
+/* PDF inside the portal */
+.viewbar{background:#0B0B0B;border-bottom:1px solid #2C2C2C}
+.viewbar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.viewbar h1{margin:0;flex:1;min-width:160px;color:#fff;font-size:20px;font-weight:800;line-height:1.25}
+.viewbar .vbtns{display:flex;gap:8px}
+.viewbar .btn .arrow{width:16px;height:16px}
+.viewwrap{max-width:1120px;margin:0 auto;padding:16px 24px 24px}
+.viewwrap iframe{display:block;width:100%;height:calc(100vh - 210px);min-height:520px;border:1px solid #E2DED6;border-radius:12px;background:#fff}
+/* admin: their portal items, compact */
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ahead .eyebrow{margin:0}
+.afilter{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #D6D1C7;background:#fff;color:#0B0B0B;cursor:pointer}
+.fbtn span{color:#8C8C8C;margin-left:2px}
+.fbtn.on{background:#0B0B0B;border-color:#0B0B0B;color:#fff}
+.fbtn.on span{color:#C76B2B}
+.agroup{margin-top:14px}
+.agtitle{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8C8C8C}
+details.arow{border:1px solid #E2DED6;border-radius:12px;margin-bottom:8px;background:#fff}
+details.arow>summary{list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;cursor:pointer;margin:0}
+details.arow>summary::-webkit-details-marker{display:none}
+details.arow .at{font-weight:700;font-size:16px;color:#0B0B0B}
+details.arow .am{font-size:13px;color:#8C8C8C;font-weight:600}
+details.arow .pill{margin:0}
+details.arow .aedit{margin-left:auto;font-size:13px;font-weight:800;color:#A84A10}
+details.arow[open] .aedit::after{content:" (close)"}
+details.arow[open]>summary{border-bottom:1px solid #E2DED6}
+.abody{padding:12px 14px}
+.abody .card.item{border:0;padding:0;margin:0}
+@media(max-width:900px){.idxgrid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .viewbar h1{font-size:17px;order:-1;flex-basis:100%}
+  .viewbar .vbtns{margin-left:auto}
+  .viewwrap{padding:10px 10px 16px}
+  .viewwrap iframe{height:calc(100vh - 250px);min-height:420px}
+  details.arow .aedit{margin-left:0}
+}

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CLIENT_DOCS } from "../netlify/lib/client-docs.mjs";
+import { viewerHref } from "../netlify/lib/portal-shell.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_CSS = fs.readFileSync(path.join(ROOT, "tools", "client-doc-base.css"), "utf8");
@@ -75,8 +76,12 @@ function startHere(folder, c) {
   const first = c.name.split(" ")[0];
   const cards = c.checklist.map((it, i) => {
     const opens = (it.open || []).filter(([, href]) => !/start-here\/$/.test(href)).map(([label, href]) => {
-      const file = /\.(pdf|docx?)$/i.test(href);
-      return `<a href="${esc(href)}"${file ? ' target="_blank" rel="noopener"' : ""}>${esc(label)} ${ARROW}</a>`;
+      if (/\.pdf$/i.test(href)) {
+        const d = c.docs.find((x) => x.pdf === href);
+        return `<a href="${esc(viewerHref(href, d ? d.title : label, d ? d.tab : "docs"))}">${esc(label)} ${ARROW}</a>`;
+      }
+      if (/\.docx?$/i.test(href)) return `<a href="${esc(href)}" download>${esc(label)} ${ARROW}</a>`;
+      return `<a href="${esc(href)}">${esc(label)} ${ARROW}</a>`;
     }).join("");
     const badge = it.due ? `<span class="sh-badge due" data-due data-date="${esc(it.due)}" data-text="${esc(it.dueText)}">Due ${esc(it.dueText)}</span>` : `<span class="sh-badge open" data-due>${esc(it.dueText)}</span>`;
     return `<article class="sh-card" data-card id="item-${esc(it.id)}">
@@ -118,7 +123,7 @@ ${BASE_CSS}${CSS}</style>
 <details class="sh-how"><summary>How this page works</summary>
 <ul>
 <li>This list is your plan. Tick an item when it's done. Your ticks save to your account, so they show on your phone and your computer.</li>
-<li>Open each item from its card. Your documents open as PDFs inside the portal, so you don't need Drive access.</li>
+<li>Open each item from its card. Documents open right here in the portal, so you don't need Drive access.</li>
 <li>Write in the answer boxes on each page. They save to your account as you type.</li>
 <li>Press Submit to Justin at the bottom of a page when you want me to look at your work. Send things as you finish them. You don't need to wait until everything is done.</li>
 </ul>

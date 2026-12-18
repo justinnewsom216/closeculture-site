@@ -139,8 +139,8 @@ const head = (title, active = "") => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
-<link rel="stylesheet" href="/assets/portal.css?v=6">
-<link rel="stylesheet" href="/assets/portal-shell.css?v=3">
+<link rel="stylesheet" href="/assets/portal.css?v=7">
+<link rel="stylesheet" href="/assets/portal-shell.css?v=5">
 </head>
 <body class="pbody">
 ${shellHeader(active)}
@@ -156,8 +156,8 @@ const COURSE_DATA = built.map(({ course, lessons }) => ({
 const foot = (pageData) => `</main>
 <footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
 <script>window.CC=${JSON.stringify({ courses: COURSE_DATA, page: pageData || {} })};</script>
-<script src="/assets/portal.js?v=6"></script>
-<script src="/assets/portal-tools.js?v=5"></script>
+<script src="/assets/portal.js?v=7"></script>
+<script src="/assets/portal-tools.js?v=7"></script>
 </body>
 </html>`;
 
@@ -260,36 +260,55 @@ write("", `${head("Home", "home")}
 <div class="wrap pagepad home">
 <div class="homegrid">
 <section class="card hero-card" id="cc-h-plan">
-<div class="hero-top"><div><p class="eyebrow">Your plan</p><p class="big" id="cc-h-progtext">Loading your plan...</p></div><a class="btn" id="cc-h-open" href="/portal/plan/">Open Start Here ${arrow}</a></div>
-<div class="bar bar-lg"><i id="cc-h-bar"></i></div>
-<h2 class="minihead">Due this week</h2>
+<div class="hero-top"><div><p class="eyebrow">Your action items</p><p class="big" id="cc-h-progtext">Loading...</p></div><a class="btn btn-sm" id="cc-h-open" href="/portal/plan/">Open Start Here ${arrow}</a></div>
+<div class="bar"><i id="cc-h-bar"></i></div>
 <div id="cc-h-due"></div>
+<p class="more0"><a class="textlink" id="cc-h-all" href="/portal/plan/">See your whole plan</a></p>
 </section>
+<div class="homeside">
 <section class="card next-card" id="cc-h-next" hidden><p class="eyebrow">Next call</p><div id="cc-h-nextbody"></div></section>
+<section class="card" id="cc-h-new" hidden><p class="eyebrow">Latest from Justin</p><div id="cc-h-newbody"></div></section>
 </div>
-<section class="card" id="cc-h-new" hidden><p class="eyebrow">New from Justin</p><div id="cc-h-newbody"></div></section>
+</div>
 </div>
 ${foot({ type: "dashboard" })}`);
 
 // ---------- My Plan ----------
 write("plan", `${head("My Plan", "plan")}
-<div class="band"><div class="wrap"><p class="eyebrow">My Plan</p><h1>Your plan</h1><p class="sub">Start Here is your one to-do list. Work down it in order, and tick each item when it's done.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">My Plan</p><h1>Your plan</h1><p class="sub">Your plan pages, your progress week by week, and every action item. Start Here is your one to-do list.</p></div></div>
 <div class="wrap pagepad">
 <div id="cc-plan"><p class="muted">Loading...</p></div>
 </div>
 ${foot({ type: "plan" })}`);
 
+// ---------- Offer ----------
+write("offer", `${head("Offer", "offer")}
+<div class="band"><div class="wrap"><p class="eyebrow">Offer</p><h1>Your offer</h1><p class="sub">Your Offer Build, deck, pitch guide, script and proposal template. Everything you sell from, in one place.</p></div></div>
+<div class="wrap pagepad">
+<div id="cc-offer"><p class="muted">Loading...</p></div>
+</div>
+${foot({ type: "offer" })}`);
+
 // ---------- My Documents ----------
 write("documents", `${head("My Documents", "docs")}
-<div class="band"><div class="wrap"><p class="eyebrow">My Documents</p><h1>Your documents</h1><p class="sub">Every page and file from your coaching, in one place. Files open as PDFs here, so you don't need Drive access.</p></div></div>
+<div class="band"><div class="wrap"><p class="eyebrow">My Documents</p><h1>Your documents</h1><p class="sub">Your worksheets, proof and outreach files. Everything opens right here in the portal, so you don't need Drive access.</p></div></div>
 <div class="wrap pagepad">
 <div id="cc-docs"><p class="muted">Loading...</p></div>
 </div>
 ${foot({ type: "documents" })}`);
 
+// ---------- a PDF, opened inside the portal ----------
+write("view", `${head("Document", "")}
+<div class="viewbar"><div class="wrap">
+<a class="btn btn-sm btn-ghost-dark" id="cc-v-back" href="/portal/documents/">${back} Back</a>
+<h1 id="cc-v-title">Document</h1>
+<span class="vbtns"><a class="btn btn-sm btn-ghost-dark" id="cc-v-full" href="#" target="_blank" rel="noopener">Full screen</a><a class="btn btn-sm" id="cc-v-dl" href="#" download>Download</a></span>
+</div></div>
+<div class="viewwrap"><iframe id="cc-v-frame" title="Document" src="about:blank"></iframe><p class="err" id="cc-v-err" role="alert"></p></div>
+${foot({ type: "view" })}`);
+
 // Old addresses go to their new homes, so saved links keep working.
 write("room", redirect("/portal/plan/"));
-write("offer", redirect("/portal/documents/"));
 write("numbers", redirect("/portal/checkin/#numbers"));
 // Demo videos stay off the tabs until there's a real video. The page still works if linked.
 write("demos", `${head("Demo videos", "docs")}
@@ -381,14 +400,15 @@ write("admin/client", `${head("Client", "")}
 </div>
 <section class="card"><p class="eyebrow">Post to their portal</p>
 <form class="form" id="cc-ac-room">
-<div class="row2"><label>Section<select name="section"><option value="coaching">My Plan</option><option value="offer">My Documents</option><option value="calls">Call Reviews</option><option value="demos">Demo videos (hidden tab)</option></select></label><label class="checkline"><input type="checkbox" name="pin" value="1"> Pin it</label></div>
+<div class="row2"><label>Section<select name="section"><option value="coaching">My Plan</option><option value="offer">Offer</option><option value="docs">My Documents</option><option value="calls">Call Reviews</option><option value="demos">Demo videos (hidden tab)</option></select></label><label class="checkline"><input type="checkbox" name="pin" value="1"> Pin it</label></div>
 <div class="row2"><label>Type<select name="type"><option value="recap">Call recap</option><option value="video">Video</option><option value="recording">Recording</option><option value="doc">Coaching doc</option><option value="note">Note</option></select></label><label>Title<input name="title" maxlength="120" placeholder="For example: Call 3 recap"></label></div>
 <label>Link (optional)<input name="link" placeholder="https:// (Loom, Vimeo or YouTube for a video. Fathom or Google Doc for the rest)"></label>
 <label>File (optional)<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"><span class="hint">PDF, Word, Excel, PowerPoint, images or text. Up to 4 MB.</span></label>
 <label>Text (optional)<textarea name="body" rows="5" maxlength="4000" placeholder="Summary, what we covered, what to do next"></textarea></label>
 <button class="btn" type="submit">Post it</button> <span class="status inline"></span>
 </form>
-<div id="cc-ac-roomlist"></div></section>
+</section>
+<section class="card" id="cc-ac-items"><div class="ahead"><p class="eyebrow">What's in their portal</p><div class="afilter" id="cc-ac-filter" role="group" aria-label="Filter by tab"></div></div><div id="cc-ac-roomlist"><p class="muted">Loading...</p></div></section>
 <section class="card"><p class="eyebrow">Calls sent for review</p><div id="cc-ac-calls"></div></section>
 <div class="twocol">
 <section class="card"><p class="eyebrow">Check-ins</p><div id="cc-ac-checkins"></div></section>

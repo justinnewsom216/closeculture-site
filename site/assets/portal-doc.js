@@ -15,6 +15,11 @@
   var loaded = false, timer = null, saving = null;
   var oldPrefix = "cc-doc:" + (document.body.getAttribute("data-page") || "") + ":";
 
+  function viewAsBar(name) {
+    var bar = $("#cc-viewas"); if (!bar) return;
+    bar.hidden = false;
+    bar.innerHTML = '<div class="ccs-in"><span class="ccs-va-dot"></span><span>Viewing <b>' + esc(name || AS) + "</b>'s portal</span><span class=\"ccs-va-note\">Read only. Nothing saves from here.</span><a class=\"ccs-va-btn\" href=\"/portal/admin/client/?e=" + encodeURIComponent(AS) + '">Switch to Admin</a></div>';
+  }
   // ---------- admin "See their portal": keep them inside the client's view ----------
   function withAs(href) {
     if (!AS || !href) return href;
@@ -25,8 +30,15 @@
   }
   if (AS) {
     $$("a[href]").forEach(function (a) { a.setAttribute("href", withAs(a.getAttribute("href"))); });
-    var bar = $("#cc-viewas");
-    if (bar) { bar.hidden = false; bar.innerHTML = '<div class="ccs-in">You\'re seeing <b>' + esc(AS) + '</b>\'s portal, read only. Nothing saves from here. <a href="/portal/admin/client/?e=' + encodeURIComponent(AS) + '">Back to admin</a></div>'; }
+    viewAsBar("");
+    // Admins get their Admin tab on client pages too.
+    var tabs = $(".ccs-tabs .ccs-in");
+    if (tabs && !tabs.querySelector(".ccs-admin")) {
+      var at = document.createElement("a");
+      at.href = "/portal/admin/"; at.className = "ccs-tab ccs-admin";
+      at.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span class="ccs-full">Admin</span><span class="ccs-short">Admin</span>';
+      tabs.appendChild(at); tabs.style.setProperty("--ccs-n", tabs.children.length);
+    }
     checks.concat(boxes).concat($$("[data-attach-link],[data-attach-file]")).forEach(function (el) { el.disabled = true; });
     $$("[data-submit]").forEach(function (b) { b.disabled = true; });
   }
@@ -133,6 +145,7 @@
     .then(function (r) { return r.json().catch(function () { return null; }); })
     .then(function (r) {
       if (!r || !r.ok) { status(AS ? "Couldn't load their answers." : "Couldn't load your saved answers. Refresh to try again.", true); return; }
+      if (AS && r.name) viewAsBar(r.name);
       var st = r.data && r.data.docs && r.data.docs[slug];
       if (st) { apply(st); if (st.submittedAt) { var m = $("#submit-msg"); if (m && !AS) { m.className = "submit-msg ok"; m.textContent = "Last sent to Justin " + new Date(st.submittedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + "."; } } }
       loaded = true;

@@ -1,19 +1,13 @@
+import { DOC_OWNERS } from "./portal-doc-owners.mjs";
+
 // One place for each private client's plan and documents. Read by:
 // - tools/build-client-docs.mjs, which writes the client's Start Here page from `checklist`
-// - netlify/functions/portal-data.mjs, which sends it to Home, My Plan, My Documents and Call Reviews
+// - netlify/functions/portal-data.mjs, which sends it to Home, My Plan, Offer, My Documents and Call Reviews
 // - netlify/edge-functions/guard.js, which adds the portal header and the Back/Next buttons to the client's pages
 // Start Here's checklist is the client's one to-do list. Its ticks save to the client's account.
 //
 // Folder names match DOC_OWNERS in portal-doc-owners.mjs. File paths are under /portal/docs/<folder>/files/,
 // which only that client and admins can open.
-
-export const GROUPS = [
-  ["plan", "Start and plan"],
-  ["pitch", "Pitch and offer"],
-  ["proof", "Proof"],
-  ["proposals", "Proposals and outreach"],
-  ["calls", "Call reviews"],
-];
 
 const B = "/portal/docs/brittany-marroquin";
 const F = B + "/files";
@@ -27,23 +21,24 @@ export const CLIENT_DOCS = {
     updates: [
       { at: "2026-12-17T23:00:00.000Z", title: "Your portal has a new layout", text: "Your plan, your documents and your call reviews each have their own tab now. Start Here is your one to-do list, and your ticks and answers save to your account.", href: B + "/start-here/" },
     ],
-    // Every page and file, in the groups My Documents shows. `check` ties a document to a Start Here item.
+    // Every page and file. tab: which portal tab it lives in (plan, offer, docs, calls). group: its heading inside My Documents.
+    // check ties a document to a Start Here item, so it shows Done when that item is ticked.
     docs: [
-      { id: "start-here", group: "plan", kind: "page", title: "Start Here", text: "Your checklist, in order. Your one list of what to do next.", href: B + "/start-here/", check: "start-here" },
-      { id: "coaching-doc", group: "plan", kind: "page", title: "Your Coaching Doc", text: "What we worked on, your focus, and the plan for our next session.", href: B + "/coaching-doc/", check: "coaching-doc" },
-      { id: "training-plan", group: "plan", kind: "page", title: "Your Training Plan", text: "Your practice items, pitch homework and offer assignment, with a box for each.", href: B + "/training-plan/", check: "training-plan-1-4" },
-      { id: "pitch-section-guide", group: "pitch", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
-      { id: "training-script", group: "pitch", kind: "file", title: "Training Script", text: "Your full script, with both pitch versions. Keep it as your reference on calls.", pdf: F + "/training-script.pdf", check: "pitch-guide" },
-      { id: "written-pitch", group: "pitch", kind: "file", title: "Written Pitch Exercise", text: "Write your three practice pitches, then send them to Justin.", pdf: F + "/written-pitch-exercise.pdf", word: F + "/written-pitch-exercise.docx", check: "written-pitch" },
-      { id: "offer-build", group: "pitch", kind: "file", title: "Offer Build", text: "Your three offers: who they're for, what's in them, and how pricing works.", pdf: F + "/offer-build.pdf", word: F + "/offer-build.docx", check: "offer-build-deck" },
-      { id: "pitch-deck", group: "pitch", kind: "file", title: "Pitch Deck", text: "The deck in your brand. It follows discovery, and the script sets the order.", pdf: F + "/pitch-deck.pdf", check: "offer-build-deck" },
-      { id: "testimonial-kit", group: "proof", kind: "file", title: "Testimonial Request Kit", text: "The asks to send the CSMs you trained.", pdf: F + "/testimonial-request-kit.pdf", check: "testimonial-asks" },
-      { id: "csm-results", group: "proof", kind: "file", title: "CSM Results Template", text: "One results page for each CSM you trained.", pdf: F + "/csm-results-template.pdf", word: F + "/csm-results-template.docx", check: "proof" },
-      { id: "proof-portfolio", group: "proof", kind: "file", title: "Proof Portfolio Prompt", text: "Turns your screenshots and results into a proof portfolio.", pdf: F + "/proof-portfolio-prompt.pdf", check: "proof" },
-      { id: "proposal", group: "proposals", kind: "file", title: "Founder Proposal Template", text: "Make a copy after each discovery call and fill in the brackets.", pdf: F + "/founder-proposal-template.pdf", word: F + "/founder-proposal-template.docx", check: "proposal" },
-      { id: "outreach", group: "proposals", kind: "file", title: "Outreach Plan Outline", text: "Read it and fill in what you can. The full plan comes from Justin around Dec 29 or 30.", pdf: F + "/outreach-plan-outline.pdf", word: F + "/outreach-plan-outline.docx", check: "outreach" },
-      { id: "review-dec7", group: "calls", kind: "page", title: "Call review: Creator Pathway, Dec 7", text: "Score 64% on the parts graded. Top fix: ask for the decision right after the price.", href: B + "/call-review-2026-12-07-creator-pathway/", check: "review-dec7", score: "64%" },
-      { id: "review-dec14", group: "calls", kind: "page", title: "Call review: Giulia, Dec 14", text: "Score 54% on the parts graded. Top fix: size the outcome and find why it matters.", href: B + "/call-review-2026-12-14-giulia/", check: "review-dec14", score: "54%" },
+      { id: "start-here", tab: "plan", kind: "page", title: "Start Here", text: "Your checklist, in order. Your one list of what to do next.", href: B + "/start-here/", check: "start-here" },
+      { id: "coaching-doc", tab: "plan", kind: "page", title: "Your Coaching Doc", text: "What we worked on, your focus, and the plan for our next session.", href: B + "/coaching-doc/", check: "coaching-doc" },
+      { id: "training-plan", tab: "plan", kind: "page", title: "Your Training Plan", text: "Your practice items, pitch homework and offer assignment, with a box for each.", href: B + "/training-plan/", check: "training-plan-1-4" },
+      { id: "offer-build", tab: "offer", kind: "file", title: "Offer Build", text: "Your three offers: who they're for, what's in them, and how pricing works.", pdf: F + "/offer-build.pdf", word: F + "/offer-build.docx", check: "offer-build-deck" },
+      { id: "pitch-deck", tab: "offer", kind: "file", title: "Pitch Deck", text: "The deck in your brand. It follows discovery, and the script sets the order.", pdf: F + "/pitch-deck.pdf", check: "offer-build-deck" },
+      { id: "pitch-section-guide", tab: "offer", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
+      { id: "training-script", tab: "offer", kind: "file", title: "Training Script", text: "Your full script, with both pitch versions. Keep it as your reference on calls.", pdf: F + "/training-script.pdf", check: "pitch-guide" },
+      { id: "proposal", tab: "offer", kind: "file", title: "Founder Proposal Template", text: "Make a copy after each discovery call and fill in the brackets.", pdf: F + "/founder-proposal-template.pdf", word: F + "/founder-proposal-template.docx", check: "proposal" },
+      { id: "written-pitch", tab: "docs", group: "Pitch practice", kind: "file", title: "Written Pitch Exercise", text: "Write your three practice pitches, then send them to Justin.", pdf: F + "/written-pitch-exercise.pdf", word: F + "/written-pitch-exercise.docx", check: "written-pitch" },
+      { id: "testimonial-kit", tab: "docs", group: "Proof", kind: "file", title: "Testimonial Request Kit", text: "The asks to send the CSMs you trained.", pdf: F + "/testimonial-request-kit.pdf", check: "testimonial-asks" },
+      { id: "csm-results", tab: "docs", group: "Proof", kind: "file", title: "CSM Results Template", text: "One results page for each CSM you trained.", pdf: F + "/csm-results-template.pdf", word: F + "/csm-results-template.docx", check: "proof" },
+      { id: "proof-portfolio", tab: "docs", group: "Proof", kind: "file", title: "Proof Portfolio Prompt", text: "Turns your screenshots and results into a proof portfolio.", pdf: F + "/proof-portfolio-prompt.pdf", check: "proof" },
+      { id: "outreach", tab: "docs", group: "Outreach", kind: "file", title: "Outreach Plan Outline", text: "Read it and fill in what you can. The full plan comes from Justin around Dec 29 or 30.", pdf: F + "/outreach-plan-outline.pdf", word: F + "/outreach-plan-outline.docx", check: "outreach" },
+      { id: "review-dec7", tab: "calls", kind: "page", title: "Call review: Creator Pathway, Dec 7", text: "Score 64% on the parts graded. Top fix: ask for the decision right after the price.", href: B + "/call-review-2026-12-07-creator-pathway/", check: "review-dec7", score: "64%" },
+      { id: "review-dec14", tab: "calls", kind: "page", title: "Call review: Giulia, Dec 14", text: "Score 54% on the parts graded. Top fix: size the outcome and find why it matters.", href: B + "/call-review-2026-12-14-giulia/", check: "review-dec14", score: "54%" },
     ],
     // Pages in the order the Back/Next buttons follow. tab: which portal tab is lit on that page.
     pages: [
@@ -52,7 +47,7 @@ export const CLIENT_DOCS = {
       { slug: "call-review-2026-12-07-creator-pathway", title: "Call review: Creator Pathway", tab: "calls" },
       { slug: "call-review-2026-12-14-giulia", title: "Call review: Giulia", tab: "calls" },
       { slug: "training-plan", title: "Your Training Plan", tab: "plan" },
-      { slug: "pitch-section-guide", title: "Pitch Section Guide", tab: "docs" },
+      { slug: "pitch-section-guide", title: "Pitch Section Guide", tab: "offer" },
     ],
     // Start Here. due: the date it's due (ET) for sorting and "Due this week". dueText: what she reads.
     checklist: [
@@ -76,7 +71,6 @@ export const CLIENT_DOCS = {
 };
 
 // The client folder for an email, or null.
-import { DOC_OWNERS } from "./portal-doc-owners.mjs";
 export function clientFolderFor(email) {
   const e = String(email || "").toLowerCase();
   for (const [folder, owners] of Object.entries(DOC_OWNERS)) if (owners.map((x) => x.toLowerCase()).includes(e)) return folder;
