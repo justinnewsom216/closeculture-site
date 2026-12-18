@@ -7,8 +7,15 @@
 [functions]
   node_bundler = "esbuild"
 
+# Webinar takeaway page: public but unlisted
+[[headers]]
+  for = "/webinar/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Branded join link. Pretty URLs treat /skool and /skool/ as the same path.
 # 302 so the destination can change later. force so nothing at this path can shadow it.
+# Keep this above any catch-all redirect added later, since Netlify uses the first rule that matches.
 [[redirects]]
   from = "/skool"
   to = "https://www.skool.com/justsales-4141"

@@ -34,6 +34,7 @@
   }
 
   function paintDashboard() {
+    return; // Courses are off the dashboard. The dashboard is drawn by portal-tools.js.
     var vis = visible();
     var all = vis.reduce(function (a, c) { return a.concat(c.lessons); }, []);
     var n = count(all), pct = all.length ? Math.round((n / all.length) * 100) : 0;
@@ -144,7 +145,7 @@
       }
       paint();
       var hello = $("#cc-hello");
-      if (hello) hello.textContent = s.name ? "Welcome back, " + s.name.split(" ")[0] : "Welcome back";
+      if (hello && !/[?&]as=/.test(location.search)) hello.textContent = s.name ? "Welcome back, " + s.name.split(" ")[0] : "Welcome back";
       var lic = $("#cc-licensed");
       if (lic && s.email) lic.textContent = "Private coaching portal. Signed in as " + s.email + ". Please don't share your login.";
     });

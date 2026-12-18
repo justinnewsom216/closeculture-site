@@ -23,9 +23,19 @@
   var when = function (iso) { if (!iso) return ""; var d = new Date(iso); return d.toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }); };
   var ago = function (t) { if (!t) return "Never"; var d = (Date.now() - t) / 86400000; return d < 1 ? "Today" : d < 2 ? "Yesterday" : Math.floor(d) + " days ago"; };
   var safeLink = function (u) { return /^https:\/\//.test(u || "") ? esc(u) : ""; };
-  var LABEL = { recap: "Call recap", video: "Video", recording: "Recording", doc: "Coaching doc", note: "Note" };
+  var LABEL = { recap: "Call recap", video: "Video", recording: "Recording", doc: "Doc", note: "Note" };
+  var SECTION_LABEL = { coaching: "Coaching room", offer: "Offer", calls: "Call reviews", demos: "Demo videos" };
+  var sectionOf = function (x) { return SECTION_LABEL[x.section] ? x.section : "coaching"; };
+  var itemsIn = function (d, sec) { var l = d.room.filter(function (x) { return sectionOf(x) === sec; }); return l.filter(function (x) { return x.pin; }).concat(l.filter(function (x) { return !x.pin; })); };
+  var isPortalLink = function (u) { return /^https:\/\/(www\.)?closeculture\.io\/portal\//.test(u || ""); };
+  // Admin "See their portal": ?as=email shows that client's portal, read only.
+  var VIEW_AS = (CC.page && /^(dashboard|section|calls|room|checkin|numbers)$/.test(type)) ? (new URLSearchParams(location.search).get("as") || "") : "";
 
   function api(url, body) {
+    if (VIEW_AS) {
+      if (body) return Promise.resolve({ ok: false, message: "You're looking at their portal. Nothing is saved from here." });
+      url += (url.indexOf("?") < 0 ? "?" : "&") + "as=" + encodeURIComponent(VIEW_AS);
+    }
     var o = { credentials: "same-origin", headers: { "Content-Type": "application/json" } };
     if (body) { o.method = "POST"; o.body = JSON.stringify(body); }
     return fetch(url, o).then(function (r) { return r.json().catch(function () { return { ok: false }; }); }).catch(function () { return { ok: false, message: "Couldn't connect. Check your internet and try again." }; });
@@ -40,14 +50,68 @@
     return (n.at ? '<p class="big">' + esc(when(n.at)) + "</p>" : "") + (n.note ? "<p>" + esc(n.note) + "</p>" : "") +
       (safeLink(n.link) ? '<p><a class="btn btn-sm" href="' + safeLink(n.link) + '" target="_blank" rel="noopener">Open call link</a></p>' : "");
   }
+  function fileLink(f) { return f && f.id ? '<a class="filelink" href="/api/portal/file?id=' + encodeURIComponent(f.id) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a> <span class="muted small">' + Math.max(1, Math.round((f.size || 0) / 1024)) + " KB</span>" : ""; }
+  function repliesHtml(x, admin) {
+    var rs = x.replies || [];
+    if (!rs.length) return "";
+    return '<div class="thread">' + rs.map(function (r) {
+      var who = r.from === "coach" ? (admin ? "You" : "Justin") : (admin ? "Them" : "You");
+      return '<div class="msg ' + (r.from === "coach" ? "coach" : "client") + '"><p class="eyebrow">' + who + " &middot; " + esc(day(r.at)) + "</p>" + (r.text ? "<p>" + para(r.text) + "</p>" : "") +
+        (safeLink(r.link) ? '<p><a class="textlink" href="' + safeLink(r.link) + '" target="_blank" rel="noopener">Open link</a></p>' : "") + (r.file ? "<p>" + fileLink(r.file) + "</p>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function workHtml(x, admin) {
+    if (admin) {
+      return '<p class="donestate">' + (x.done ? '<span class="pill ok">Done ' + esc(day(x.done.at)) + "</span>" : '<span class="pill">Not done yet</span>') + "</p>" + repliesHtml(x, true) +
+        '<form class="form replyform" data-reply="' + esc(x.id) + '"><label>Reply to them<textarea name="text" rows="2" maxlength="4000"></textarea></label><input name="link" placeholder="Link (optional) https://"><button class="btn btn-sm" type="submit">Send reply</button> <span class="status inline"></span></form>';
+    }
+    return '<div class="work"><label class="donebox' + (x.done ? " isdone" : "") + '"><input type="checkbox" data-done="' + esc(x.id) + '"' + (x.done ? " checked" : "") + (VIEW_AS ? " disabled" : "") + "> " + (x.done ? "Done " + esc(day(x.done.at)) : "Mark done") + "</label>" +
+      repliesHtml(x, false) +
+      '<details class="sendwork"' + (VIEW_AS ? "" : "") + '><summary>Send your work or a question</summary><form class="form" data-send="' + esc(x.id) + '">' +
+      '<label>Note or question<textarea name="text" rows="3" maxlength="4000"></textarea></label>' +
+      '<label>Link (optional)<input name="link" placeholder="https:// (Google Doc, Drive or Loom)"></label>' +
+      '<label>File (optional)<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"><span class="hint">PDF, Word, Excel, PowerPoint, images or text. Up to 4 MB.</span></label>' +
+      '<p class="err" role="alert"></p><button class="btn btn-sm" type="submit">Send to Justin</button> <span class="status inline"></span></form></details></div>';
+  }
+  function progress(list) { var n = list.filter(function (x) { return x.done; }).length; return { n: n, t: list.length, pct: list.length ? Math.round((n / list.length) * 100) : 0 }; }
+  function barHtml(p, label) { return '<div class="prog"><span>' + (label ? label + ": " : "") + p.n + " of " + p.t + ' done</span><div class="bar"><i style="width:' + p.pct + '%"></i></div></div>'; }
+  // Mark done, Send your work: wired up after a list is drawn. redraw(data) repaints the page.
+  function bindWork(root, redraw) {
+    if (!root || VIEW_AS) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-done]"), function (cb) {
+      cb.addEventListener("change", function () {
+        api("/api/portal/data", { action: "itemDone", id: cb.getAttribute("data-done"), done: cb.checked }).then(function (r) { if (r.ok) redraw(r.data); else cb.checked = !cb.checked; });
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-send]"), function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errEl = f.querySelector(".err"), b = { action: "itemSend", id: f.getAttribute("data-send"), text: f.elements.text.value, link: f.elements.link.value }, file = f.elements.file.files[0];
+        errEl.textContent = "";
+        var go = function () { busy(f, true); api("/api/portal/data", b).then(function (r) { busy(f, false); if (!r.ok) { errEl.textContent = r.message || "Couldn't send it. Try again."; return; } redraw(r.data); }); };
+        if (!file) return go();
+        if (file.size > 4 * 1024 * 1024) { errEl.textContent = "That file is over 4 MB. Share it as a Google Drive link instead."; return; }
+        var rd = new FileReader(); rd.onload = function () { b.file = { name: file.name, type: file.type, data: String(rd.result).split(",")[1] || "" }; go(); }; rd.readAsDataURL(file);
+      });
+    });
+  }
   function roomItemHtml(x, admin) {
     var player = x.type === "video" && safeLink(x.link) ? videoEmbed(x.link) : "";
-    return '<article class="card item"><p class="eyebrow">' + esc(LABEL[x.type] || "Note") + " &middot; " + esc(day(x.at)) + "</p><h3>" + esc(x.title) + "</h3>" +
+    var inPortal = isPortalLink(x.link);
+    var href = safeLink(x.link);
+    if (inPortal && VIEW_AS) href = "";
+    var openTxt = x.type === "video" ? "Watch the video" : inPortal ? "Open it" : "Open link";
+    var controls = admin ? '<div class="itemtools"><label>Section <select data-sec-room="' + esc(x.id) + '">' + Object.keys(SECTION_LABEL).map(function (k) { return '<option value="' + k + '"' + (sectionOf(x) === k ? " selected" : "") + ">" + SECTION_LABEL[k] + "</option>"; }).join("") + "</select></label>" +
+      '<label class="checkline"><input type="checkbox" data-pin-room="' + esc(x.id) + '"' + (x.pin ? " checked" : "") + "> Pinned</label>" +
+      '<button class="linkbtn" data-up-room="' + esc(x.id) + '">Move up</button><button class="linkbtn" data-down-room="' + esc(x.id) + '">Move down</button>' +
+      '<button class="linkbtn" data-del-room="' + esc(x.id) + '">Delete</button></div>' : "";
+    return '<article class="card item' + (x.pin ? " pinned" : "") + (x.done ? " itemdone" : "") + '"><p class="eyebrow">' + (x.pin ? "Start here &middot; " : "") + esc(LABEL[x.type] || "Note") + " &middot; " + esc(day(x.at)) + "</p><h3>" + (href && !player ? '<a href="' + href + '"' + (inPortal ? "" : ' target="_blank" rel="noopener"') + ">" + esc(x.title) + "</a>" : esc(x.title)) + "</h3>" +
       player +
       (x.body ? '<div class="body">' + para(x.body) + "</div>" : "") +
-      (safeLink(x.link) && !player ? '<p><a class="textlink" href="' + safeLink(x.link) + '" target="_blank" rel="noopener">' + (x.type === "video" ? "Watch the video" : "Open link") + "</a></p>" : "") +
+      (href && !player ? '<p><a class="btn btn-sm" href="' + href + '"' + (inPortal ? "" : ' target="_blank" rel="noopener"') + ">" + openTxt + "</a></p>" : "") +
       (x.file && x.file.id ? '<p><a class="filelink" href="/api/portal/file?id=' + encodeURIComponent(x.file.id) + '" target="_blank" rel="noopener">' + esc(x.file.name) + '</a> <span class="muted small">' + Math.max(1, Math.round((x.file.size || 0) / 1024)) + " KB</span></p>" : "") +
-      (admin ? '<button class="linkbtn" data-del-room="' + esc(x.id) + '">Delete</button>' : "") + "</article>";
+      workHtml(x, admin) +
+      (admin ? '<p class="muted small">Shows in: ' + esc(SECTION_LABEL[sectionOf(x)]) + "</p>" + controls : "") + "</article>";
   }
   function callHtml(c, admin) {
     var rv = c.review ? '<div class="review"><p class="eyebrow">My notes &middot; ' + esc(day(c.review.at)) + "</p>" + para(c.review.text) + "</div>" : '<p class="pill">Waiting for review</p>';
@@ -94,20 +158,42 @@
   }
 
   // ---------- client pages ----------
-  function client(render) { api("/api/portal/data").then(function (r) { if (r.ok) render(r.data, r.week); }); }
+  function client(render) { api("/api/portal/data").then(function (r) { if (r.ok) render(r.data, r.week, r); }); }
 
   if (type === "dashboard") {
-    client(function draw(d, week) {
+    client(function draw(d, week, r) {
+      if (VIEW_AS && r && r.name) { var h = $("#cc-hello"); if (h) h.textContent = "Welcome back, " + r.name.split(" ")[0]; }
       $("#cc-t-next").innerHTML = nextCallHtml(d.nextCall);
+      var pin = d.room.filter(function (x) { return x.pin; })[0], pb = $("#cc-pinned");
+      if (pin && pb) { pb.hidden = false; pb.href = isPortalLink(pin.link) ? pin.link : "/portal/" + (sectionOf(pin) === "coaching" ? "room" : sectionOf(pin)) + "/"; pb.firstChild.textContent = (/^start here$/i.test(pin.title) ? "Open Start Here" : "Start here: " + pin.title) + " "; if (VIEW_AS && !isPortalLink(pin.link)) pb.href += "?as=" + encodeURIComponent(VIEW_AS); }
+      var latest = function (sec, empty) {
+        var l = itemsIn(d, sec);
+        if (!l.length) return '<p class="big">Nothing yet</p><p class="muted">' + empty + "</p>";
+        var p = progress(l);
+        return '<p class="big">' + p.n + " of " + p.t + ' done</p><div class="bar"><i style="width:' + p.pct + '%"></i></div>';
+      };
+      var all = progress(d.room), ov = $("#cc-overall");
+      if (ov) ov.innerHTML = d.room.length ? barHtml(all, "Your progress") : "";
+      $("#cc-t-offer").innerHTML = latest("offer", "Your offer work shows up here.");
+      $("#cc-t-room").innerHTML = latest("coaching", "Recaps and coaching docs show up here.");
+      $("#cc-t-demos").innerHTML = latest("demos", "Demo videos show up here as I record them.");
+      var rv = itemsIn(d, "calls").length + d.calls.filter(function (c) { return c.review; }).length, waiting = d.calls.filter(function (c) { return !c.review; }).length;
+      $("#cc-t-calls").innerHTML = rv || waiting ? '<p class="big">' + rv + (rv === 1 ? " review" : " reviews") + '</p><p class="muted">' + (waiting ? waiting + " waiting for review" : "Open them and work through the fixes.") + "</p>" : '<p class="big">None yet</p><p class="muted">Send a call for review.</p>';
       var ci = d.checkins.filter(function (c) { return c.week === week; })[0];
       $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Got it. I\'ll go over it before our call.</p>' : '<p class="big">Not sent yet</p><p class="muted">It\'s quick. Send it the day before our call.</p>';
       var ws = Object.keys(d.numbers).sort(), last = ws.length ? d.numbers[ws[ws.length - 1]] : null;
       $("#cc-t-numbers").innerHTML = last ? '<p class="big">' + (last.cash != null ? money(last.cash) : val(last.closes) + " closes") + '</p><p class="muted">Week of ' + wk(ws[ws.length - 1]) + (last.closes != null && last.cash != null ? ", " + val(last.closes) + " closes" : "") + "</p>" : '<p class="big">No weeks logged</p><p class="muted">Log your first week.</p>';
-      var waiting = d.calls.filter(function (c) { return !c.review; }).length, reviewed = d.calls.length - waiting;
-      $("#cc-t-calls").innerHTML = d.calls.length ? '<p class="big">' + reviewed + " reviewed</p><p class=\"muted\">" + waiting + " waiting for review</p>" : '<p class="big">None sent yet</p><p class="muted">Send a call for review.</p>';
-      $("#cc-t-actions").innerHTML = actionsHtml(d.actions.filter(function (a) { return !a.done; }).slice(0, 5), false);
+      $("#cc-t-actions").innerHTML = actionsHtml(d.actions.filter(function (a) { return !a.done; }).slice(0, 5), !!VIEW_AS);
       bindToggles($("#cc-t-actions"), function (nd) { draw(nd, week); });
-      $("#cc-t-room").innerHTML = d.room.length ? '<p class="eyebrow small0">' + esc(LABEL[d.room[0].type]) + " &middot; " + esc(day(d.room[0].at)) + "</p><p class=\"big\">" + esc(d.room[0].title) + '</p><p><a class="textlink" href="/portal/room/">Open it</a></p>' : '<p class="muted">After each session, I\'ll post the recap and recording here.</p>';
+    });
+  }
+
+  if (type === "section") {
+    client(function drawSec(d) {
+      var box = $("#cc-sec-items"), sec = box.getAttribute("data-section"), l = itemsIn(d, sec);
+      var pg = $("#cc-sec-prog"); if (pg) pg.innerHTML = l.length ? barHtml(progress(l)) : "";
+      box.innerHTML = l.length ? l.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">' + (sec === "demos" ? "Demo videos show up here as I record them." : "Nothing here yet. I'll add it as we go.") + "</p>";
+      bindWork(box, drawSec);
     });
   }
 
@@ -159,7 +245,11 @@
   }
 
   if (type === "calls") {
-    var drawCalls = function (d) { $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here. My notes go under each one.</p>'; };
+    var drawCalls = function (d) {
+      var rb = $("#cc-sec-items"), rl = itemsIn(d, "calls");
+      if (rb) { rb.innerHTML = rl.length ? rl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">My reviews of your calls show up here.</p>'; bindWork(rb, drawCalls); }
+      $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here. My notes go under each one.</p>';
+    };
     client(drawCalls);
     $("#cc-call-form").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target, b = formData(f); b.action = "call"; busy(f, true); $("#cc-call-err").textContent = "";
@@ -174,9 +264,11 @@
   if (type === "room") {
     client(function drawRoom(d) {
       $("#cc-room-next").innerHTML = nextCallHtml(d.nextCall);
-      $("#cc-room-actions").innerHTML = actionsHtml(d.actions, false);
+      $("#cc-room-actions").innerHTML = actionsHtml(d.actions, !!VIEW_AS);
       bindToggles($("#cc-room-actions"), drawRoom);
-      $("#cc-room-items").innerHTML = d.room.length ? d.room.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap and any videos or docs here.</p>';
+      var cl = itemsIn(d, "coaching");
+      $("#cc-room-items").innerHTML = cl.length ? cl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap and any videos or docs here.</p>';
+      bindWork($("#cc-room-items"), drawRoom);
     });
   }
 
@@ -195,11 +287,9 @@
       if (!d || !d.ok) { tb.innerHTML = '<tr><td colspan="8">Couldn\'t load clients. Sign in with your admin email.</td></tr>'; return; }
       if (!d.clients.length) { tb.innerHTML = '<tr><td colspan="8">No clients have signed in yet.</td></tr>'; return; }
       tb.innerHTML = d.clients.map(function (c) {
-        var cs = coursesFor(c.tracks), all = cs.reduce(function (a, x) { return a.concat(x.lessons); }, []), total = all.length;
-        var n = all.filter(function (l) { return (c.done || {})[l.id]; }).length, pct = total ? Math.round((n / total) * 100) : 0;
         var ln = c.lastNumbers ? (c.lastNumbers.cash != null ? money(c.lastNumbers.cash) : val(c.lastNumbers.closes) + " closes") + ' <span class="muted">(' + wk(c.lastNumbers.week) + ")</span>" : '<span class="muted">None</span>';
         return '<tr><td><a class="textlink" href="/portal/admin/client/?e=' + encodeURIComponent(c.email) + '">' + esc(c.name || c.email) + "</a>" + (c.name ? '<br><span class="muted small">' + esc(c.email) + "</span>" : "") + "</td>" +
-          "<td>" + (total ? '<span class="bar mini"><i style="width:' + pct + '%"></i></span>' + n + "/" + total : '<span class="muted">None yet</span>') + '<br><span class="muted small">' + esc((c.tracks || ["rep"]).map(function (t) { return TRACK_LABEL[t]; }).join(", ")) + (c.removed ? ", access removed" : "") + "</span></td>" +
+          "<td>" + esc((c.tracks || ["rep"]).map(function (t) { return TRACK_LABEL[t]; }).join(", ")) + (c.removed ? '<br><span class="muted small">access removed</span>' : "") + "</td>" +
           "<td>" + (c.checkinThisWeek ? '<span class="pill ok">Sent</span>' : '<span class="pill">Not yet</span>') + "</td>" +
           "<td>" + ln + "</td><td>" + (c.callsWaiting ? '<span class="pill warn">' + c.callsWaiting + "</span>" : "0") + "</td><td>" + c.openActions + "</td>" +
           "<td>" + (c.nextCall && c.nextCall.at ? esc(new Date(c.nextCall.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })) : '<span class="muted">Not set</span>') + "</td><td>" + (c.lastSeen ? ago(c.lastSeen) : '<span class="muted">Not signed in yet</span>') + "</td></tr>";
@@ -245,6 +335,7 @@
     var draw = function (d, done, lastSeen, tracks) {
       $("#cc-ac-actions").innerHTML = actionsHtml(d.actions, true);
       $("#cc-ac-roomlist").innerHTML = d.room.map(function (x) { return roomItemHtml(x, true); }).join("") || '<p class="muted">Nothing posted yet.</p>';
+      var ap = $("#cc-ac-prog"); if (ap) ap.innerHTML = d.room.length ? barHtml(progress(d.room), "Overall") + ["offer", "coaching", "calls", "demos"].map(function (k) { var l = itemsIn(d, k); return l.length ? barHtml(progress(l), SECTION_LABEL[k]) : ""; }).join("") : '<p class="muted">Nothing posted yet.</p>';
       $("#cc-ac-calls").innerHTML = d.calls.map(function (c) { return callHtml(c, true); }).join("") || '<p class="muted">No calls sent yet.</p>';
       $("#cc-ac-checkins").innerHTML = d.checkins.map(checkinHtml).join("") || '<p class="muted">No check-ins yet.</p>';
       var ws = Object.keys(d.numbers).sort().reverse();
@@ -255,12 +346,7 @@
         nf.elements.link.value = d.nextCall.link || ""; nf.elements.note.value = d.nextCall.note || "";
       }
       if (done) {
-        var cs = coursesFor(tracks);
         $("#cc-ac-tracks").textContent = "Track: " + (tracks && tracks.length ? tracks : ["rep"]).map(function (t) { return TRACK_LABEL[t]; }).join(", ") + ". Change it with the portal-rep or portal-founder tag in GoHighLevel.";
-        $("#cc-ac-course").innerHTML = cs.length ? cs.map(function (c) {
-          var n = c.lessons.filter(function (l) { return done[l.id]; }).length;
-          return "<p><b>" + esc(c.title) + "</b>: " + n + " of " + c.lessons.length + ' lessons done.</p><ul class="lessonsdone">' + c.lessons.map(function (l) { return '<li class="' + (done[l.id] ? "isdone" : "") + '">' + esc(l.title) + "</li>"; }).join("") + "</ul>";
-        }).join("") : '<p class="muted">No courses for this track yet.</p>';
         $("#cc-ac-sub").textContent = lastSeen ? "Last seen: " + ago(lastSeen) : "Not signed in yet";
         if ($("#cc-ac-email").textContent) $("#cc-ac-sub").textContent = " \u00b7 " + (lastSeen ? "Last seen: " + ago(lastSeen) : "Not signed in yet");
       }
@@ -275,10 +361,16 @@
     };
     var bindAdmin = function () {
       Array.prototype.forEach.call(document.querySelectorAll("[data-del-room]"), function (b) { b.onclick = function () { if (confirm("Delete this from their room?")) post({ action: "roomDelete", id: b.getAttribute("data-del-room") }); }; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-reply]"), function (f) { f.onsubmit = function (e) { e.preventDefault(); post({ action: "itemReply", id: f.getAttribute("data-reply"), text: f.elements.text.value, link: f.elements.link.value }, f.querySelector(".status")); }; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sec-room]"), function (el) { el.onchange = function () { post({ action: "roomEdit", id: el.getAttribute("data-sec-room"), section: el.value }); }; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-pin-room]"), function (el) { el.onchange = function () { post({ action: "roomEdit", id: el.getAttribute("data-pin-room"), pin: el.checked }); }; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-up-room]"), function (b) { b.onclick = function () { post({ action: "roomEdit", id: b.getAttribute("data-up-room"), up: true }); }; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-down-room]"), function (b) { b.onclick = function () { post({ action: "roomEdit", id: b.getAttribute("data-down-room"), down: true }); }; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-del-act]"), function (b) { b.onclick = function () { post({ action: "actionDelete", id: b.getAttribute("data-del-act") }); }; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-review]"), function (f) { f.onsubmit = function (e) { e.preventDefault(); post({ action: "review", id: f.getAttribute("data-review"), text: f.elements.text.value }, f.querySelector(".status")); }; });
     };
     $("#cc-ac-name").textContent = email || "Client";
+    var va = $("#cc-ac-viewas"); if (va) va.href = "/portal/?as=" + encodeURIComponent(email);
     var showName = function (name) {
       $("#cc-ac-name").textContent = name || email;
       $("#cc-ac-email").textContent = name ? email : "";
@@ -294,7 +386,7 @@
     $("#cc-ac-room").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target, b = formData(f), input = f.elements.file, file = input && input.files && input.files[0];
-      delete b.file; b.action = "roomAdd";
+      delete b.file; b.action = "roomAdd"; b.pin = !!(f.elements.pin && f.elements.pin.checked);
       var go = function () { busy(f, true); post(b, f.querySelector(".status")).then(function (r) { busy(f, false); if (r) f.reset(); }); };
       if (!file) return go();
       if (file.size > 4 * 1024 * 1024) { err.textContent = "That file is over 4 MB. Share it as a Google Drive link instead."; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
@@ -303,5 +395,14 @@
       rd.onerror = function () { err.textContent = "Couldn't read that file. Try again."; };
       rd.readAsDataURL(file);
     });
+  }
+  if (VIEW_AS) {
+    var bar = $("#cc-viewas");
+    if (bar) { bar.hidden = false; bar.innerHTML = '<div class="wrap">You\'re seeing <b>' + esc(VIEW_AS) + "</b>'s portal, read only. Buttons and forms don't save from here. <a href=\"/portal/admin/client/?e=" + encodeURIComponent(VIEW_AS) + '">Back to admin</a></div>'; }
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs a, a.tile, .more0 a, #cc-pinned"), function (a) {
+      var h = a.getAttribute("href") || "";
+      if (/^\/portal\/(?!admin)/.test(h) && h.indexOf("as=") < 0) a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "as=" + encodeURIComponent(VIEW_AS));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("form button[type=submit]"), function (b) { b.disabled = true; });
   }
 })();

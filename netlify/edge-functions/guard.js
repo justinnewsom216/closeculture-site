@@ -3,6 +3,8 @@
 import { PRODUCTS, productForPath, adminEmails } from "../lib/products.mjs";
 import { verify, readCookie, SESSION_COOKIE, signingSecret } from "../lib/token.mjs";
 import { COURSES } from "../lib/portal-courses.mjs";
+import { canOpenDoc } from "../lib/portal-doc-owners.mjs";
+import { injectDocNav } from "../lib/portal-docnav.mjs";
 
 export default async (request, context) => {
   const url = new URL(request.url);
@@ -18,6 +20,12 @@ export default async (request, context) => {
     if (clean.startsWith("/portal/admin") && !adminEmails((k) => Netlify.env.get(k)).includes(session.e)) {
       return Response.redirect(new URL("/portal/", url).toString(), 302);
     }
+    // Client pages under /portal/docs/<client>/ open only for that client and admins.
+    if (!canOpenDoc(clean, session.e, adminEmails((k) => Netlify.env.get(k)).includes(session.e))) {
+      const isPage = clean.endsWith("/") || !clean.split("/").pop().includes(".");
+      if (!isPage) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+      return Response.redirect(new URL("/portal/", url).toString(), 302);
+    }
     const seg = clean.split("/")[2] || "";
     const course = clean.startsWith("/portal/") ? COURSES.find((c) => c.slug === seg) : null;
     if (course) {
@@ -28,6 +36,17 @@ export default async (request, context) => {
       }
     }
     const res = await context.next();
+    // Client pages: add the portal section bar at the top as the page is served.
+    if (clean.startsWith("/portal/docs/") && request.method === "GET" && res.status === 200 && (res.headers.get("content-type") || "").includes("text/html")) {
+      const html = injectDocNav(await res.text());
+      const headers = new Headers(res.headers);
+      headers.delete("content-length");
+      headers.delete("etag");
+      headers.delete("content-encoding");
+      headers.set("Cache-Control", "private, no-store");
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(html, { status: 200, headers });
+    }
     const out = new Response(res.body, res);
     out.headers.set("Cache-Control", "private, no-store");
     out.headers.set("X-Robots-Tag", "noindex, nofollow");
