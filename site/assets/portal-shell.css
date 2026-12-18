@@ -1,0 +1,55 @@
+/* Close Culture coaching portal: the one header, tab bar and page buttons on every portal screen.
+   Loaded by the portal's own pages and by client pages under /portal/docs/. Class names start with ccs-
+   so they never clash with a page's own styles. */
+:root{--ccs-ink:#0B0B0B;--ccs-orange:#C76B2B;--ccs-orange-2:#D9803F;--ccs-paper:#FAFAF8;--ccs-panel:#F3F1EC;--ccs-line:#E2DED6;--ccs-body:#1E1E1E;--ccs-muted:#8C8C8C;--ccs-muted-2:#6B6B6B}
+.ccs-head{position:sticky;top:0;z-index:60;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.ccs-in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center}
+.ccs-top{background:var(--ccs-ink);border-bottom:2px solid var(--ccs-orange)}
+.ccs-top .ccs-in{height:56px;gap:14px}
+.ccs-head a.ccs-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.ccs-brand img{width:28px;height:28px;display:block;border-radius:6px}
+.ccs-brand span{font-size:14px;font-weight:800;letter-spacing:.2em;white-space:nowrap}
+.ccs-brand b{color:var(--ccs-orange);font-weight:800}
+.ccs-label{color:#9A9A9A;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-left:14px;border-left:1px solid #2C2C2C}
+.ccs-head a.ccs-out{margin-left:auto;color:#D8D8D8;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border:1px solid #333;border-radius:999px}
+.ccs-head a.ccs-out:hover{color:#fff;border-color:#555}
+.ccs-tabs{background:#fff;border-bottom:1px solid var(--ccs-line)}
+.ccs-tabs .ccs-in{gap:4px}
+.ccs-head a.ccs-tab{display:flex;align-items:center;gap:8px;padding:14px 14px 12px;color:#4A4A4A;font-size:15px;font-weight:600;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.ccs-tab svg{width:18px;height:18px;flex:none;color:var(--ccs-muted)}
+.ccs-head a.ccs-tab:hover{color:var(--ccs-ink)}
+.ccs-head a.ccs-tab.on{color:var(--ccs-ink);font-weight:700;border-bottom-color:var(--ccs-orange)}
+.ccs-tab.on svg{color:var(--ccs-orange)}
+.ccs-short{display:none}
+.ccs-tab.ccs-admin{margin-left:auto}
+.ccs-viewas{background:#FFF4EA;border-bottom:1px solid #F1C9A6;color:#6b3410;font:600 14px/1.4 Inter,system-ui,sans-serif;padding:10px 0}
+.ccs-viewas .ccs-in{display:block}
+.ccs-viewas a{color:#6b3410;font-weight:800}
+
+/* Back to Start Here and Next, at the bottom of client pages */
+.ccs-pagenav{font-family:Inter,system-ui,sans-serif;padding:8px 0 40px}
+.ccs-pin{max-width:900px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ccs-pagenav a.ccs-btn,.ccs-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;background:var(--ccs-orange);color:#0B0B0B;font-size:16px;font-weight:800;text-decoration:none;border:0}
+.ccs-pagenav a.ccs-btn:hover{background:var(--ccs-orange-2);color:#0B0B0B}
+.ccs-btn svg{width:18px;height:18px;flex:none}
+.ccs-pagenav a.ccs-ghost{background:#fff;color:var(--ccs-ink);border:1.5px solid var(--ccs-line)}
+.ccs-pagenav a.ccs-ghost:hover{background:var(--ccs-panel);color:var(--ccs-ink)}
+
+/* Phone: the five tabs sit in a bar fixed to the bottom of the screen, always in reach */
+@media (max-width:760px){
+  .ccs-in{padding:0 16px}
+  .ccs-top .ccs-in{height:52px}
+  .ccs-label{display:none}
+  .ccs-tabs{position:fixed;left:0;right:0;bottom:0;z-index:70;border-top:1px solid var(--ccs-line);border-bottom:0;box-shadow:0 -6px 20px rgba(11,11,11,.06);padding-bottom:env(safe-area-inset-bottom)}
+  .ccs-tabs .ccs-in{padding:0;gap:0;display:grid;grid-template-columns:repeat(var(--ccs-n,5),1fr)}
+  .ccs-head a.ccs-tab{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px 7px;min-height:60px;font-size:11px;font-weight:600;border-bottom:0;border-top:3px solid transparent;text-align:center}
+  .ccs-head a.ccs-tab.on{border-top-color:var(--ccs-orange);border-bottom:0}
+  .ccs-tab svg{width:22px;height:22px}
+  .ccs-full{display:none}
+  .ccs-short{display:block}
+  .ccs-tab.ccs-admin{margin-left:0}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .ccs-pin{padding:0 16px}
+  .ccs-pagenav a.ccs-btn{flex:1;justify-content:center}
+}
+@media print{.ccs-head,.ccs-pagenav,.ccs-viewas{display:none !important}body{padding-bottom:0}}

@@ -36,9 +36,9 @@ export default async (request, context) => {
       }
     }
     const res = await context.next();
-    // Client pages: add the portal section bar at the top as the page is served.
+    // Client pages: add the portal header, tabs and Back/Next buttons as the page is served.
     if (clean.startsWith("/portal/docs/") && request.method === "GET" && res.status === 200 && (res.headers.get("content-type") || "").includes("text/html")) {
-      const html = injectDocNav(await res.text());
+      const html = injectDocNav(await res.text(), clean);
       const headers = new Headers(res.headers);
       headers.delete("content-length");
       headers.delete("etag");

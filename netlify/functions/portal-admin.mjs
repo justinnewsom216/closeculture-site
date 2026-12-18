@@ -6,6 +6,8 @@ import { adminEmails } from "../lib/products.mjs";
 import { SCRIPT_REPORT } from "../lib/script-report.mjs";
 import { COURSES } from "../lib/portal-courses.mjs";
 import { loadData, saveData, clean, cleanLink, weekOf, rid, LIMITS } from "../lib/portal.mjs";
+import { CLIENT_DOCS, clientFolderFor } from "../lib/client-docs.mjs";
+const clientFor = (email) => { const f = clientFolderFor(email); return f && CLIENT_DOCS[f] ? { folder: f, ...CLIENT_DOCS[f] } : null; };
 
 const ROOM_TYPES = ["recap", "video", "recording", "doc", "note"];
 // Which portal section a post shows in. Older posts with no section show in the coaching room.
@@ -76,7 +78,7 @@ export default async (req) => {
   const d = await loadData(email);
   if (req.method === "GET") {
     const rec = (await getJSON("portal:user:" + email)) || {};
-    return json({ ok: true, email, name: rec.name || "", tracks: rec.tracks || ["rep"], week: weekOf(), done: rec.done || {}, lastSeen: rec.lastSeen || 0, data: d });
+    return json({ ok: true, email, name: rec.name || "", tracks: rec.tracks || ["rep"], week: weekOf(), done: rec.done || {}, lastSeen: rec.lastSeen || 0, data: d, client: clientFor(email) });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
 

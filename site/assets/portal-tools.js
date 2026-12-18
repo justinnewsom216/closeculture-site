@@ -24,12 +24,21 @@
   var ago = function (t) { if (!t) return "Never"; var d = (Date.now() - t) / 86400000; return d < 1 ? "Today" : d < 2 ? "Yesterday" : Math.floor(d) + " days ago"; };
   var safeLink = function (u) { return /^https:\/\//.test(u || "") ? esc(u) : ""; };
   var LABEL = { recap: "Call recap", video: "Video", recording: "Recording", doc: "Doc", note: "Note" };
-  var SECTION_LABEL = { coaching: "Coaching room", offer: "Offer", calls: "Call reviews", demos: "Demo videos" };
+  var SECTION_LABEL = { coaching: "My Plan", offer: "My Documents", calls: "Call Reviews", demos: "Demo videos" };
   var sectionOf = function (x) { return SECTION_LABEL[x.section] ? x.section : "coaching"; };
   var itemsIn = function (d, sec) { var l = d.room.filter(function (x) { return sectionOf(x) === sec; }); return l.filter(function (x) { return x.pin; }).concat(l.filter(function (x) { return !x.pin; })); };
   var isPortalLink = function (u) { return /^https:\/\/(www\.)?closeculture\.io\/portal\//.test(u || ""); };
   // Admin "See their portal": ?as=email shows that client's portal, read only.
-  var VIEW_AS = (CC.page && /^(dashboard|section|calls|room|checkin|numbers)$/.test(type)) ? (new URLSearchParams(location.search).get("as") || "") : "";
+  var VIEW_AS = (CC.page && /^(dashboard|plan|documents|section|calls|room|checkin|numbers)$/.test(type)) ? (new URLSearchParams(location.search).get("as") || "") : "";
+  // In "See their portal", every portal link keeps ?as= so the admin stays in the client's view. Files open as they are.
+  function asLink(u) {
+    if (!VIEW_AS || !u) return u;
+    var m = String(u).match(/^(?:https:\/\/(?:www\.)?closeculture\.io)?(\/portal\/(?!admin)[^?#]*)(\?[^#]*)?(#.*)?$/);
+    if (!m || /\.(pdf|docx?)$/i.test(m[1])) return u;
+    var q = (m[2] || "").replace(/^\?/, "");
+    if (/(^|&)as=/.test(q)) return u;
+    return m[1] + "?" + (q ? q + "&" : "") + "as=" + encodeURIComponent(VIEW_AS) + (m[3] || "");
+  }
 
   function api(url, body) {
     if (VIEW_AS) {
@@ -99,7 +108,7 @@
     var player = x.type === "video" && safeLink(x.link) ? videoEmbed(x.link) : "";
     var inPortal = isPortalLink(x.link);
     var href = safeLink(x.link);
-    if (inPortal && VIEW_AS) href = "";
+    if (inPortal && VIEW_AS) href = esc(asLink(x.link));
     var openTxt = x.type === "video" ? "Watch the video" : inPortal ? "Open it" : "Open link";
     var controls = admin ? '<div class="itemtools"><label>Section <select data-sec-room="' + esc(x.id) + '">' + Object.keys(SECTION_LABEL).map(function (k) { return '<option value="' + k + '"' + (sectionOf(x) === k ? " selected" : "") + ">" + SECTION_LABEL[k] + "</option>"; }).join("") + "</select></label>" +
       '<label class="checkline"><input type="checkbox" data-pin-room="' + esc(x.id) + '"' + (x.pin ? " checked" : "") + "> Pinned</label>" +
@@ -158,64 +167,176 @@
   }
 
   // ---------- client pages ----------
-  function client(render) { api("/api/portal/data").then(function (r) { if (r.ok) render(r.data, r.week, r); }); }
+  // Start Here is the one to-do list. Its ticks live in data.docs["start-here"].checks, saved to the account.
+  var ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var GROUPS = [["plan", "Start and plan"], ["pitch", "Pitch and offer"], ["proof", "Proof"], ["proposals", "Proposals and outreach"], ["calls", "Call reviews"]];
+  var SEC_GROUP = { coaching: "plan", offer: "pitch", calls: "calls", demos: "plan" };
+  function client(render) { api("/api/portal/data").then(function (r) { if (r.ok) render(r.data, r.week, r); else { var m = $("main"); if (m && r.message) m.insertAdjacentHTML("afterbegin", '<div class="wrap pagepad"><p class="err">' + esc(r.message) + "</p></div>"); } }); }
+  function todayET() { return new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); }
+  function shChecks(d) { return ((d.docs || {})["start-here"] || {}).checks || {}; }
+  function isDone(it, d) { var c = shChecks(d); return it.id in c ? !!c[it.id] : !!it.fixed; }
+  function shProgress(cl, d) { var n = cl.checklist.filter(function (it) { return isDone(it, d); }).length; return { n: n, t: cl.checklist.length, pct: cl.checklist.length ? Math.round((n / cl.checklist.length) * 100) : 0 }; }
+  function upNext(cl, d, k) {
+    return cl.checklist.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) { return !isDone(x.it, d); })
+      .sort(function (a, b) { return ((a.it.due || "9999") + String(a.i).padStart(3, "0")) < ((b.it.due || "9999") + String(b.i).padStart(3, "0")) ? -1 : 1; })
+      .slice(0, k || 3);
+  }
+  function startHref(cl) { return "/portal/docs/" + cl.folder + "/start-here/"; }
+  function isFile(u) { return /\.(pdf|docx?)$/i.test(u || ""); }
+  function openLink(label, href, primary) { return '<a class="btn btn-sm' + (primary ? "" : " btn-ghost-dark") + '" href="' + esc(asLink(href)) + '"' + (isFile(href) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(label) + "</a>"; }
+  function dueChip(it) {
+    if (!it.due) return '<span class="chip">' + esc(it.dueText) + "</span>";
+    var over = it.due < todayET();
+    return '<span class="chip ' + (over ? "late" : "due") + '">' + (over ? "Overdue, was due " : "Due ") + esc(it.dueText) + "</span>";
+  }
+  // One Start Here row: tick box, title, due, open buttons. Ticking saves to the same Start Here list.
+  function dueRow(it, n, cl, opts) {
+    var opens = (it.open || []).filter(function (o) { return !/start-here\/$/.test(o[1]); }).slice(0, opts && opts.all ? 4 : 1);
+    return '<div class="duerow" data-item="' + esc(it.id) + '"><label class="tick"><input type="checkbox" data-sh="' + esc(it.id) + '"' + (VIEW_AS ? " disabled" : "") + '><span class="sr">Mark done</span></label>' +
+      '<div class="duetext"><p class="duetitle"><span class="n">' + n + '</span>' + esc(it.title) + "</p>" + (opts && opts.what ? '<p class="duewhat">' + esc(it.what) + "</p>" : "") + '<p class="duemeta">' + dueChip(it) + "</p></div>" +
+      '<div class="dueopen">' + opens.map(function (o, i) { return openLink(i === 0 ? (opts && opts.all ? o[0] : "Open") : o[0], o[1], false); }).join("") + "</div></div>";
+  }
+  function bindTicks(root, cl, d, redraw) {
+    if (!root || VIEW_AS) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-sh]"), function (cb) {
+      cb.addEventListener("change", function () {
+        var st = (d.docs || {})["start-here"] || {};
+        var checks = {}; cl.checklist.forEach(function (it) { checks[it.id] = isDone(it, d); });
+        checks[cb.getAttribute("data-sh")] = cb.checked;
+        cb.disabled = true;
+        api("/api/portal/data", { action: "docSave", page: "start-here", checks: checks, answers: st.answers || {} }).then(function (r) {
+          if (!r.ok) { cb.checked = !cb.checked; cb.disabled = false; return; }
+          d.docs = d.docs || {}; d.docs["start-here"] = { checks: checks, answers: st.answers || {}, savedAt: r.savedAt, submittedAt: st.submittedAt };
+          setTimeout(function () { redraw(d); }, 350);
+        });
+      });
+    });
+  }
+  function nextCallHtml2(n) {
+    var lines = (n.at ? '<p class="big">' + esc(whenET(n.at)) + " ET</p>" : "") + (n.note ? '<p class="muted">' + esc(n.note) + "</p>" : "");
+    return lines + (safeLink(n.link) ? '<p class="mt"><a class="btn btn-sm" href="' + safeLink(n.link) + '" target="_blank" rel="noopener">Join the call</a></p>' : "");
+  }
+  function whenET(iso) { return new Date(iso).toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }); }
+  // Documents from the client's list, plus anything Justin posted later that isn't already on it.
+  function allDocs(cl, d) {
+    var known = {}; (cl ? cl.docs : []).forEach(function (x) { [x.href, x.pdf, x.word].forEach(function (u) { if (u) known[u.replace(/^https:\/\/(www\.)?closeculture\.io/, "")] = 1; }); known["t:" + x.title.toLowerCase()] = 1; });
+    var extra = d.room.filter(function (x) {
+      var path = (x.link || "").replace(/^https:\/\/(www\.)?closeculture\.io/, "").replace(/[?#].*$/, "");
+      if (path && known[path]) return false;
+      var t = String(x.title || "").toLowerCase();
+      if (known["t:" + t] || known["t:your " + t] || /^start here$/.test(t)) return false;
+      if (x.type === "doc" && /proposal template|training script|offer build|pitch deck|section guide|coaching doc|training plan/.test(t)) return false;
+      return sectionOf(x) !== "demos" || x.type === "video";
+    }).map(function (x) {
+      return { id: "room-" + x.id, group: SEC_GROUP[sectionOf(x)] || "plan", kind: "room", title: x.title, text: x.body ? x.body.split("\n")[0].slice(0, 160) : "", href: safeLink(x.link) ? x.link : "", file: x.file, at: x.at, type: x.type };
+    });
+    return (cl ? cl.docs : []).concat(extra);
+  }
+  function docCard(x, cl, d) {
+    var it = cl && x.check ? cl.checklist.filter(function (c) { return c.id === x.check; })[0] : null;
+    var done = it && isDone(it, d);
+    var btns = "";
+    if (x.kind === "page") btns = openLink("Open", x.href, true);
+    else if (x.kind === "file") btns = openLink("Open PDF", x.pdf, true) + (x.word ? openLink("Word file", x.word, false) : "");
+    else {
+      if (x.type === "video" && safeLink(x.href)) btns = videoEmbed(x.href);
+      else if (x.href) btns = openLink(isPortalLink(x.href) ? "Open" : "Open link", x.href, true);
+      if (x.file && x.file.id) btns += '<a class="btn btn-sm btn-ghost-dark" href="/api/portal/file?id=' + encodeURIComponent(x.file.id) + '" target="_blank" rel="noopener">' + esc(x.file.name) + "</a>";
+    }
+    return '<article class="doccard' + (done ? " isdone" : "") + '"><div class="dc-main"><p class="dc-kind">' + (x.kind === "file" ? "PDF" + (x.word ? " and Word" : "") : x.kind === "page" ? "Portal page" : esc(LABEL[x.type] || "From Justin")) + (x.score ? " &middot; Score " + esc(x.score) : "") + "</p><h3>" + esc(x.title) + "</h3>" + (x.text ? "<p>" + esc(x.text) + "</p>" : "") + "</div>" +
+      '<div class="dc-side">' + (done ? '<span class="chip ok">Done</span>' : "") + '<div class="dc-btns">' + btns + "</div></div></article>";
+  }
 
   if (type === "dashboard") {
     client(function draw(d, week, r) {
-      if (VIEW_AS && r && r.name) { var h = $("#cc-hello"); if (h) h.textContent = "Welcome back, " + r.name.split(" ")[0]; }
-      $("#cc-t-next").innerHTML = nextCallHtml(d.nextCall);
-      var pin = d.room.filter(function (x) { return x.pin; })[0], pb = $("#cc-pinned");
-      if (pin && pb) { pb.hidden = false; pb.href = isPortalLink(pin.link) ? pin.link : "/portal/" + (sectionOf(pin) === "coaching" ? "room" : sectionOf(pin)) + "/"; pb.firstChild.textContent = (/^start here$/i.test(pin.title) ? "Open Start Here" : "Start here: " + pin.title) + " "; if (VIEW_AS && !isPortalLink(pin.link)) pb.href += "?as=" + encodeURIComponent(VIEW_AS); }
-      var latest = function (sec, empty) {
-        var l = itemsIn(d, sec);
-        if (!l.length) return '<p class="big">Nothing yet</p><p class="muted">' + empty + "</p>";
-        var p = progress(l);
-        return '<p class="big">' + p.n + " of " + p.t + ' done</p><div class="bar"><i style="width:' + p.pct + '%"></i></div>';
-      };
-      var all = progress(d.room), ov = $("#cc-overall");
-      if (ov) ov.innerHTML = d.room.length ? barHtml(all, "Your progress") : "";
-      $("#cc-t-offer").innerHTML = latest("offer", "Your offer work shows up here.");
-      $("#cc-t-room").innerHTML = latest("coaching", "Recaps and coaching docs show up here.");
-      $("#cc-t-demos").innerHTML = latest("demos", "Demo videos show up here as I record them.");
-      var rv = itemsIn(d, "calls").length + d.calls.filter(function (c) { return c.review; }).length, waiting = d.calls.filter(function (c) { return !c.review; }).length;
-      $("#cc-t-calls").innerHTML = rv || waiting ? '<p class="big">' + rv + (rv === 1 ? " review" : " reviews") + '</p><p class="muted">' + (waiting ? waiting + " waiting for review" : "Open them and work through the fixes.") + "</p>" : '<p class="big">None yet</p><p class="muted">Send a call for review.</p>';
-      var ci = d.checkins.filter(function (c) { return c.week === week; })[0];
-      $("#cc-t-checkin").innerHTML = ci ? '<p class="big ok">Sent</p><p class="muted">Got it. I\'ll go over it before our call.</p>' : '<p class="big">Not sent yet</p><p class="muted">It\'s quick. Send it the day before our call.</p>';
-      var ws = Object.keys(d.numbers).sort(), last = ws.length ? d.numbers[ws[ws.length - 1]] : null;
-      $("#cc-t-numbers").innerHTML = last ? '<p class="big">' + (last.cash != null ? money(last.cash) : val(last.closes) + " closes") + '</p><p class="muted">Week of ' + wk(ws[ws.length - 1]) + (last.closes != null && last.cash != null ? ", " + val(last.closes) + " closes" : "") + "</p>" : '<p class="big">No weeks logged</p><p class="muted">Log your first week.</p>';
-      $("#cc-t-actions").innerHTML = actionsHtml(d.actions.filter(function (a) { return !a.done; }).slice(0, 5), !!VIEW_AS);
-      bindToggles($("#cc-t-actions"), function (nd) { draw(nd, week); });
+      var cl = r && r.client || (draw.cl);
+      draw.cl = cl;
+      var first = r && r.name ? r.name.split(" ")[0] : (cl ? cl.name.split(" ")[0] : "");
+      var h = $("#cc-hello"); if (h && first) h.textContent = "Welcome back, " + first;
+      var nc = d.nextCall && (d.nextCall.at || d.nextCall.link) ? d.nextCall : (cl && cl.nextCall);
+      if (nc && (nc.at || nc.link)) { $("#cc-h-next").hidden = false; $("#cc-h-nextbody").innerHTML = nextCallHtml2(nc); }
+      if (cl) {
+        var p = shProgress(cl, d);
+        $("#cc-h-progtext").textContent = p.n + " of " + p.t + " Start Here items done";
+        $("#cc-h-bar").style.width = p.pct + "%";
+        $("#cc-h-open").setAttribute("href", asLink(startHref(cl)));
+        var nx = upNext(cl, d, 3);
+        $("#cc-h-due").innerHTML = nx.length ? nx.map(function (x) { return dueRow(x.it, x.i + 1, cl); }).join("") : '<p class="alldone">Everything on Start Here is done. Bring your questions to our next call.</p>';
+        bindTicks($("#cc-h-due"), cl, d, function (nd) { draw(nd, week, { client: cl, name: r && r.name }); });
+      } else {
+        var rp = progress(d.room);
+        $("#cc-h-progtext").textContent = d.room.length ? rp.n + " of " + rp.t + " done" : "Your plan shows up here once it's ready.";
+        $("#cc-h-bar").style.width = rp.pct + "%";
+        $("#cc-h-due").innerHTML = "";
+        var hd = $("#cc-h-plan .minihead"); if (hd) hd.hidden = true;
+      }
+      // New from Justin: updates, things he posted after the portal was set up, his replies and call reviews.
+      var news = [];
+      (cl && cl.updates || []).forEach(function (u) { news.push({ at: Date.parse(u.at), title: u.title, text: u.text, href: u.href }); });
+      var known = allDocs(cl, d).filter(function (x) { return x.kind === "room"; });
+      known.forEach(function (x) { news.push({ at: x.at, title: x.title, text: x.text, href: x.href || "/portal/documents/" }); });
+      d.room.forEach(function (x) { (x.replies || []).filter(function (rr) { return rr.from === "coach"; }).forEach(function (rr) { news.push({ at: rr.at, title: "Justin replied on " + x.title, text: rr.text, href: rr.link || (isPortalLink(x.link) ? x.link : "/portal/documents/") }); }); });
+      d.calls.filter(function (c) { return c.review; }).forEach(function (c) { news.push({ at: c.review.at, title: "Your review is back: " + c.title, text: c.review.text.split("\n")[0], href: "/portal/calls/" }); });
+      news.sort(function (a, b) { return b.at - a.at; });
+      news = news.slice(0, 3);
+      $("#cc-h-new").hidden = !news.length;
+      $("#cc-h-newbody").innerHTML = news.map(function (n) {
+        return '<a class="newrow" href="' + esc(asLink(n.href || "/portal/")) + '"><span class="nd">' + esc(day(n.at)) + '</span><span class="nt"><b>' + esc(n.title) + "</b>" + (n.text ? "<span>" + esc(n.text.length > 190 ? n.text.slice(0, 187) + "..." : n.text) + "</span>" : "") + "</span>" + ARROW + "</a>";
+      }).join("");
+    });
+  }
+
+  if (type === "plan") {
+    client(function draw(d, week, r) {
+      var cl = r && r.client || draw.cl; draw.cl = cl;
+      var box = $("#cc-plan");
+      if (!cl) { box.innerHTML = d.room.length ? itemsIn(d, "coaching").map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">Your plan shows up here once it\'s ready.</p>'; return; }
+      var p = shProgress(cl, d), nx = upNext(cl, d, 3);
+      var planDocs = cl.docs.filter(function (x) { return x.group === "plan"; });
+      box.innerHTML = '<section class="card hero-card"><div class="hero-top"><div><p class="eyebrow">Start Here</p><p class="big">' + p.n + " of " + p.t + ' done</p></div><a class="btn" href="' + esc(asLink(startHref(cl))) + '">Open Start Here ' + ARROW + '</a></div><div class="bar bar-lg"><i style="width:' + p.pct + '%"></i></div>' +
+        '<h2 class="minihead">Up next</h2>' + (nx.length ? nx.map(function (x) { return dueRow(x.it, x.i + 1, cl, { what: true, all: true }); }).join("") : '<p class="alldone">Everything on Start Here is done.</p>') + "</section>" +
+        '<h2 class="sect">Your plan pages</h2><div class="docgrid">' + planDocs.map(function (x) { return docCard(x, cl, d); }).join("") + "</div>";
+      bindTicks(box, cl, d, function (nd) { draw(nd, week, { client: cl }); });
+    });
+  }
+
+  if (type === "documents") {
+    client(function (d, week, r) {
+      var cl = r && r.client, list = allDocs(cl, d), box = $("#cc-docs");
+      var html = GROUPS.map(function (g) {
+        var items = list.filter(function (x) { return x.group === g[0]; });
+        if (!items.length) return "";
+        return '<section class="docgroup" id="group-' + g[0] + '"><h2 class="sect">' + esc(g[1]) + ' <span class="count">' + items.length + '</span></h2><div class="docgrid">' + items.map(function (x) { return docCard(x, cl, d); }).join("") + "</div></section>";
+      }).join("");
+      var jump = GROUPS.filter(function (g) { return list.some(function (x) { return x.group === g[0]; }); }).map(function (g) { return '<a class="pill-link" href="#group-' + g[0] + '">' + esc(g[1]) + "</a>"; }).join("");
+      box.innerHTML = list.length ? '<p class="pills dark">' + jump + "</p>" + html : '<p class="muted">Your documents show up here as I add them.</p>';
     });
   }
 
   if (type === "section") {
     client(function drawSec(d) {
       var box = $("#cc-sec-items"), sec = box.getAttribute("data-section"), l = itemsIn(d, sec);
-      var pg = $("#cc-sec-prog"); if (pg) pg.innerHTML = l.length ? barHtml(progress(l)) : "";
-      box.innerHTML = l.length ? l.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">' + (sec === "demos" ? "Demo videos show up here as I record them." : "Nothing here yet. I'll add it as we go.") + "</p>";
-      bindWork(box, drawSec);
+      box.innerHTML = l.length ? l.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">Nothing here yet.</p>';
     });
   }
 
-  if (type === "checkin") {
+  if ($("#cc-ci-form")) {
     var drawCi = function (d, week) {
       var done = d.checkins.some(function (c) { return c.week === week; });
       $("#cc-ci-status").textContent = done ? "You've sent a check-in this week. You can send another if something changed." : "";
-      $("#cc-ci-list").innerHTML = d.checkins.length ? d.checkins.map(checkinHtml).join("") : '<p class="muted">Your check-ins will show up here.</p>';
+      $("#cc-ci-list").innerHTML = d.checkins.length ? '<h3 class="subhead">Past check-ins</h3>' + d.checkins.slice(0, 6).map(checkinHtml).join("") : "";
     };
-    client(drawCi);
     $("#cc-ci-form").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target, b = formData(f); b.action = "checkin"; busy(f, true); $("#cc-ci-err").textContent = "";
       api("/api/portal/data", b).then(function (r) {
         busy(f, false);
         if (!r.ok) { $("#cc-ci-err").textContent = r.message || "Couldn't send it. Try again."; return; }
-        f.reset(); drawCi(r.data, r.week); window.scrollTo({ top: 0, behavior: "smooth" });
+        f.reset(); drawCi(r.data, r.week);
         $("#cc-ci-status").textContent = "Got it. I'll go over it before our call.";
       });
     });
   }
-
-  if (type === "numbers") {
+  if ($("#cc-num-form")) {
     var sel = $("#cc-num-week"), f2 = $("#cc-num-form"), D = null;
     var fillForm = function () {
       var row = (D && D.numbers[sel.value]) || {};
@@ -230,10 +351,10 @@
       }
       fillForm();
       var ws = Object.keys(d.numbers).sort().reverse();
-      $("#cc-num-rows").innerHTML = ws.length ? ws.map(function (w) { var n = d.numbers[w]; return "<tr><td>" + wk(w) + "</td><td>" + val(n.conversations) + "</td><td>" + val(n.booked) + "</td><td>" + val(n.shows) + "</td><td>" + rate(n.shows, n.booked) + "</td><td>" + val(n.closes) + "</td><td>" + rate(n.closes, n.shows) + "</td><td>" + money(n.cash) + "</td></tr>"; }).join("") : '<tr><td colspan="8">No weeks logged yet.</td></tr>';
+      $("#cc-num-history").hidden = !ws.length;
+      $("#cc-num-rows").innerHTML = ws.map(function (w) { var n = d.numbers[w]; return "<tr><td>" + wk(w) + "</td><td>" + val(n.conversations) + "</td><td>" + val(n.booked) + "</td><td>" + val(n.shows) + "</td><td>" + rate(n.shows, n.booked) + "</td><td>" + val(n.closes) + "</td><td>" + rate(n.closes, n.shows) + "</td><td>" + money(n.cash) + "</td></tr>"; }).join("");
       chart($("#cc-num-chart"), d.numbers);
     };
-    client(drawNum);
     f2.addEventListener("submit", function (e) {
       e.preventDefault(); var b = formData(f2); b.action = "numbers"; busy(f2, true); $("#cc-num-err").textContent = "";
       api("/api/portal/data", b).then(function (r) {
@@ -243,12 +364,16 @@
       });
     });
   }
+  if (type === "checkin") client(function (d, week) { if (typeof drawCi === "function") drawCi(d, week); if (typeof drawNum === "function") drawNum(d, week); });
 
   if (type === "calls") {
-    var drawCalls = function (d) {
-      var rb = $("#cc-sec-items"), rl = itemsIn(d, "calls");
-      if (rb) { rb.innerHTML = rl.length ? rl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">My reviews of your calls show up here.</p>'; bindWork(rb, drawCalls); }
-      $("#cc-call-list").innerHTML = d.calls.length ? d.calls.map(function (c) { return callHtml(c, false); }).join("") : '<p class="muted">Calls you send will show up here. My notes go under each one.</p>';
+    var drawCalls = function (d, week, r) {
+      var cl = r && r.client || drawCalls.cl; drawCalls.cl = cl;
+      var list = allDocs(cl, d).filter(function (x) { return x.group === "calls"; });
+      var reviewed = d.calls.filter(function (c) { return c.review; });
+      $("#cc-reviews").innerHTML = (list.length || reviewed.length) ? '<h2 class="sect">Reviews from Justin</h2><div class="docgrid one">' + list.map(function (x) { return docCard(x, cl, d); }).join("") + reviewed.map(function (c) { return callHtml(c, false); }).join("") + "</div>" : "";
+      var waiting = d.calls.filter(function (c) { return !c.review; });
+      $("#cc-call-sent").innerHTML = waiting.length ? '<h2 class="sect">Waiting for review</h2>' + waiting.map(function (c) { return callHtml(c, false); }).join("") : "";
     };
     client(drawCalls);
     $("#cc-call-form").addEventListener("submit", function (e) {
@@ -258,17 +383,6 @@
         if (!r.ok) { $("#cc-call-err").textContent = r.message || "Couldn't send it. Try again."; return; }
         f.reset(); drawCalls(r.data); flash($("#cc-call-status"), "Sent for review");
       });
-    });
-  }
-
-  if (type === "room") {
-    client(function drawRoom(d) {
-      $("#cc-room-next").innerHTML = nextCallHtml(d.nextCall);
-      $("#cc-room-actions").innerHTML = actionsHtml(d.actions, !!VIEW_AS);
-      bindToggles($("#cc-room-actions"), drawRoom);
-      var cl = itemsIn(d, "coaching");
-      $("#cc-room-items").innerHTML = cl.length ? cl.map(function (x) { return roomItemHtml(x, false); }).join("") : '<p class="muted">After each session, I\'ll post the recap and any videos or docs here.</p>';
-      bindWork($("#cc-room-items"), drawRoom);
     });
   }
 
@@ -335,7 +449,14 @@
     var draw = function (d, done, lastSeen, tracks) {
       $("#cc-ac-actions").innerHTML = actionsHtml(d.actions, true);
       $("#cc-ac-roomlist").innerHTML = d.room.map(function (x) { return roomItemHtml(x, true); }).join("") || '<p class="muted">Nothing posted yet.</p>';
-      var ap = $("#cc-ac-prog"); if (ap) ap.innerHTML = d.room.length ? barHtml(progress(d.room), "Overall") + ["offer", "coaching", "calls", "demos"].map(function (k) { var l = itemsIn(d, k); return l.length ? barHtml(progress(l), SECTION_LABEL[k]) : ""; }).join("") : '<p class="muted">Nothing posted yet.</p>';
+      var ap = $("#cc-ac-prog"), cl = draw.cl;
+      if (ap) {
+        var docs = d.docs || {}, sub = Object.keys(docs).filter(function (k) { return docs[k].submittedAt; }).sort(function (a, b) { return docs[b].submittedAt - docs[a].submittedAt; });
+        var pageName = function (k) { var pg = cl && cl.pages.filter(function (x) { return x.slug === k; })[0]; return pg ? pg.title : k; };
+        ap.innerHTML = (cl ? barHtml(shProgress(cl, d), "Start Here") +
+          '<ul class="todo shlist">' + cl.checklist.map(function (it, i) { var ok = isDone(it, d); return '<li class="' + (ok ? "isdone" : "") + '"><span>' + (ok ? "Done: " : "") + (i + 1) + ". " + esc(it.title) + ' <span class="muted small">(' + esc(it.dueText) + ")</span></span></li>"; }).join("") + "</ul>" : (d.room.length ? barHtml(progress(d.room), "Overall") : '<p class="muted">Nothing posted yet.</p>')) +
+          (sub.length ? '<p class="eyebrow mt">Pages they sent you</p><ul>' + sub.map(function (k) { var x = docs[k]; return "<li>" + esc(pageName(k)) + ", " + esc(day(x.submittedAt)) + (x.submits > 1 ? " (" + x.submits + " times)" : "") + ((x.sent || []).length ? ": " + x.sent.slice(-3).map(function (z) { return z.file ? fileLink(z.file) : safeLink(z.link) ? '<a class="textlink" href="' + safeLink(z.link) + '" target="_blank" rel="noopener">link</a>' : ""; }).join(", ") : "") + "</li>"; }).join("") + "</ul>" : "");
+      }
       $("#cc-ac-calls").innerHTML = d.calls.map(function (c) { return callHtml(c, true); }).join("") || '<p class="muted">No calls sent yet.</p>';
       $("#cc-ac-checkins").innerHTML = d.checkins.map(checkinHtml).join("") || '<p class="muted">No check-ins yet.</p>';
       var ws = Object.keys(d.numbers).sort().reverse();
@@ -376,7 +497,7 @@
       $("#cc-ac-email").textContent = name ? email : "";
       $("#cc-ac-nameform").elements.name.value = name || "";
     };
-    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } showName(r.name); draw(r.data, r.done, r.lastSeen, r.tracks); });
+    api(url).then(function (r) { if (!r.ok) { err.textContent = r.message || "Couldn't load this client."; $("#cc-ac-sub").textContent = ""; return; } draw.cl = r.client; showName(r.name); draw(r.data, r.done, r.lastSeen, r.tracks); });
     $("#cc-ac-nameform").addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target;
       api(url, { action: "setName", name: f.elements.name.value }).then(function (r) { if (r.ok) { showName(r.name); flash(f.querySelector(".status"), "Saved"); } });
@@ -398,11 +519,10 @@
   }
   if (VIEW_AS) {
     var bar = $("#cc-viewas");
-    if (bar) { bar.hidden = false; bar.innerHTML = '<div class="wrap">You\'re seeing <b>' + esc(VIEW_AS) + "</b>'s portal, read only. Buttons and forms don't save from here. <a href=\"/portal/admin/client/?e=" + encodeURIComponent(VIEW_AS) + '">Back to admin</a></div>'; }
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs a, a.tile, .more0 a, #cc-pinned"), function (a) {
-      var h = a.getAttribute("href") || "";
-      if (/^\/portal\/(?!admin)/.test(h) && h.indexOf("as=") < 0) a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "as=" + encodeURIComponent(VIEW_AS));
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("form button[type=submit]"), function (b) { b.disabled = true; });
+    if (bar) { bar.hidden = false; bar.innerHTML = '<div class="ccs-in">You\'re seeing <b>' + esc(VIEW_AS) + "</b>'s portal, read only. Nothing saves from here. <a href=\"/portal/admin/client/?e=" + encodeURIComponent(VIEW_AS) + '">Back to admin</a></div>'; }
+    var fixLinks = function () { Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) { var h = a.getAttribute("href"); var n = asLink(h); if (n !== h) a.setAttribute("href", n); }); };
+    fixLinks();
+    new MutationObserver(fixLinks).observe(document.body, { childList: true, subtree: true });
+    Array.prototype.forEach.call(document.querySelectorAll("form button[type=submit], form input, form textarea, form select"), function (b) { b.disabled = true; });
   }
 })();
