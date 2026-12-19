@@ -8,7 +8,7 @@ window.CC_LINKS = {
   oaCheckout: "https://buy.stripe.com/aFabJ25HZeNW9FSf2DefC01",   // Offer Activation, $27
   ptpCheckout: "https://buy.stripe.com/aFa6oI5HZfS0dW87AbefC07",   // Pitch to Paid, $27
   iimCheckout: "https://buy.stripe.com/cNi8wQ3zR9tC4ly6w7efC04",   // Is It Me or the Offer?, $27
-  stcCheckout: "https://buy.stripe.com/aFa14oeev9tC4lyaMnefC05",   // Setter to Closer, $27
+  stcCheckout: "https://buy.stripe.com/aFa14oeev9tC4lyaMnefC05",   // Think Like an Operator (was Setter to Closer), $27
   lrrCheckout: "https://buy.stripe.com/aFa7sMeevaxGf0caMnefC03",   // Land the Right Role, $27
   fuCheckout: "https://buy.stripe.com/5kQ7sM3zR5dmaJWcUvefC02",   // Follow-Up and Recovery, $27
 
@@ -17,8 +17,9 @@ window.CC_LINKS = {
   booking: "https://calendar.app.google/dSfgm1MsaVsfuXSH6",   // Google Calendar booking page
   cohortApply: "",       // Cohort application form (leave empty until it exists)
 
-  // Video: paste a YouTube, Vimeo or Loom EMBED link (not the normal share link)
-  vsl: "",
+  // Video: a YouTube, Vimeo or Loom EMBED link (not the normal share link), or a video file on this site (.mp4)
+  vsl: "/media/close-culture-vsl.mp4",
+  vslPoster: "/media/close-culture-vsl-poster.jpg",
 
   // Contact
   email: "justin@closeculture.io",
@@ -54,7 +55,9 @@ window.CC_LINKS = {
   });
   var v = document.querySelector("[data-vsl]");
   if (v && L.vsl) {
-    v.innerHTML = '<iframe src="' + L.vsl + '" title="Close Culture video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    v.innerHTML = /\.mp4($|\?)/.test(L.vsl)
+      ? '<video src="' + L.vsl + '"' + (L.vslPoster ? ' poster="' + L.vslPoster + '"' : "") + ' controls playsinline preload="metadata" title="Close Culture video"></video>'
+      : '<iframe src="' + L.vsl + '" title="Close Culture video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     v.style.padding = "0";
   }
   var S = L.social || {};

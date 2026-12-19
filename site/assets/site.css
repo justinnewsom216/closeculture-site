@@ -102,6 +102,7 @@ details.faq p{margin:12px 0 0;color:var(--ink2);font-size:18px}
 /* VSL */
 .vsl{aspect-ratio:16/9;background:var(--sand);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;overflow:hidden}
 .vsl iframe{width:100%;height:100%;border:0;border-radius:var(--radius)}
+.vsl video{width:100%;height:100%;display:block;background:#000;border-radius:var(--radius);object-fit:contain}
 .vsl .play{width:80px;height:80px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
 
 /* ===== Gift card (product card) ===== */
