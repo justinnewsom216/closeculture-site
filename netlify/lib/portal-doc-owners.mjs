@@ -3,6 +3,7 @@
 // A folder that isn't listed here can only be opened by admins.
 export const DOC_OWNERS = {
   "brittany-marroquin": ["brittany@explainedcs.com"],
+  "tyron-warne": ["tyronwarne@gmail.com"],
 };
 
 export function canOpenDoc(path, email, isAdmin) {

@@ -68,6 +68,15 @@ export const CLIENT_DOCS = {
       { id: "outreach", title: "Outreach Plan Outline", where: "Document", what: "Read it and fill in what you can. The full plan comes from me around Dec 29 or 30.", due: "", dueText: "Nothing due from you", open: [["Open the PDF", F + "/outreach-plan-outline.pdf"], ["Word file to fill in", F + "/outreach-plan-outline.docx"]] },
     ],
   },
+  "tyron-warne": {
+    name: "Tyron Warne",
+    track: "rep",
+    nextCall: { at: "2026-12-22T17:00:00.000Z", link: "https://meet.google.com/vfo-cbaj-bbv", note: "Tuesdays and Fridays, 12:00 to 1:00 PM ET" },
+    updates: [],
+    docs: [],
+    pages: [],
+    checklist: [],
+  },
 };
 
 // The client folder for an email, or null.
