@@ -10,6 +10,8 @@ import { DOC_OWNERS } from "./portal-doc-owners.mjs";
 // which only that client and admins can open.
 
 const B = "/portal/docs/brittany-marroquin";
+const T = "/portal/docs/tyron-warne";
+const TF = T + "/files";
 const F = B + "/files";
 
 export const CLIENT_DOCS = {
@@ -72,10 +74,47 @@ export const CLIENT_DOCS = {
     name: "Tyron Warne",
     track: "rep",
     nextCall: { at: "2026-12-22T17:00:00.000Z", link: "https://meet.google.com/vfo-cbaj-bbv", note: "Tuesdays and Fridays, 12:00 to 1:00 PM ET" },
-    updates: [],
-    docs: [],
-    pages: [],
-    checklist: [],
+    // Start Here: the opening is his Skool Onboarding page, without the Google Drive links.
+    startHere: {
+      introHtml: "<p>Tyron, this is your private training space. Only you and the admins can see it. Keep everything in here for you, and please don't share it with anyone else.</p>\n<h2>How this space works</h2>\n<ul>\n<li><a href=\"/portal/docs/tyron-warne/setter-script/\">Playbook</a>: the scripts you run on calls, starting with the Amazon FBA wholesale setter script.</li>\n<li><a href=\"/portal/docs/tyron-warne/calls-on-file/\">Call Reviews</a>: the call clips you've sent me, with notes on each one.</li>\n<li><a href=\"/portal/docs/tyron-warne/session-recordings/\">Session Recordings</a>: my voice notes and screen recordings from our sessions.</li>\n<li><a href=\"/portal/plan/\">Progress Log</a>: every coaching session with its recording, homework and coaching doc, plus your weekly numbers.</li>\n</ul>\n<h2>How to use it each week</h2>\n<ol type=\"1\">\n<li>Before a call block, reread the Progress Log session you're working on.</li>\n<li>After a call you want feedback on, send the recording and I'll add it to Call Reviews.</li>\n<li>Do the homework from your latest session and fill in your numbers.</li>\n</ol>\n<p>Let's lock in, get great fast and make money.</p>\n",
+      keyIdea: "",
+      attachHint: "A call recording, your notes or anything else. It goes to Justin when you press Submit.",
+    },
+    updates: [
+      { at: "2026-12-19T17:00:00.000Z", title: "Your portal is ready", text: "Everything from your Skool space is in here now: your Setter Script, your Coaching Doc, your calls and the session recordings. Start Here is your list of what to do next.", href: T + "/start-here/" },
+    ],
+    // Room is left in My Plan for the Training Plan, and in Offer for the Discovery Script, Setter Call Audit Prompt,
+    // Pitch Framework and Objection Handling Reference. Add each one here when it's ready.
+    docs: [
+      { id: "start-here", tab: "plan", kind: "page", title: "Start Here", text: "Your checklist, in order. Your one list of what to do next.", href: T + "/start-here/", check: "start-here" },
+      { id: "coaching-doc", tab: "plan", kind: "page", title: "Your Coaching Doc", text: "Sessions 1 to 5: the outcome, leverage and objections, triage and why now, financial outcome frames, and the pitch and close.", href: T + "/coaching-doc/", check: "coaching-doc" },
+      { id: "setter-script", tab: "offer", kind: "page", title: "Your Setter Script", text: "The Amazon FBA wholesale setter script: outreach, discovery, current situation, qualifying, and booking the call.", href: T + "/setter-script/", check: "setter-script" },
+      { id: "session-recordings", tab: "docs", group: "Session recaps", kind: "page", title: "Session Recordings", text: "The Nov 9 screen recording and my voice notes from Nov 5, 6 and 9.", href: T + "/session-recordings/", check: "session-recordings" },
+      { id: "review-krystal", tab: "calls", kind: "file", title: "Call review: Krystal, Nov 30", text: "Sale, 69 minutes. Focus for your next call: when a prospect says she's hesitant or worried, ask what makes her feel that way and get her own proof before you move on.", pdf: TF + "/call-review-2026-11-30-krystal.pdf", check: "review-krystal", score: "51 out of 100" },
+      { id: "calls-on-file", tab: "calls", sent: true, kind: "page", title: "Your calls on file", text: "Your call clips from Oct 18 to Nov 12, plus the full Nov 12 call on Fathom.", href: T + "/calls-on-file/" },
+    ],
+    pages: [
+      { slug: "start-here", title: "Start Here", tab: "plan" },
+      { slug: "coaching-doc", title: "Your Coaching Doc", tab: "plan" },
+      { slug: "setter-script", title: "Your Setter Script", tab: "offer" },
+      { slug: "calls-on-file", title: "Your calls on file", tab: "calls" },
+      { slug: "session-recordings", title: "Session Recordings", tab: "docs" },
+    ],
+    // Start Here, plus Sessions 1 to 5 from his Progress Log. Sessions with no homework set are marked done.
+    checklist: [
+      { id: "start-here", title: "Start Here", where: "This page", what: "Read it once, then work down the list.", due: "2026-12-22", dueText: "Before our call, Tue Dec 22", open: [["This page", T + "/start-here/"]], fixed: true },
+      { id: "coaching-doc", title: "Your Coaching Doc", where: "Portal page", what: "Before a call block, reread the session you're working on.", due: "2026-12-22", dueText: "Before our call, Tue Dec 22", open: [["Open your Coaching Doc", T + "/coaching-doc/"]] },
+      { id: "setter-script", title: "Your Setter Script", where: "Portal page", what: "The scripts you run on calls, starting with the Amazon FBA wholesale setter script.", due: "2026-12-22", dueText: "Before our call, Tue Dec 22", open: [["Open your Setter Script", T + "/setter-script/"]] },
+      { id: "review-krystal", title: "Call review, Krystal, Nov 30", where: "Document", what: "Read the review, then use the focus for your next call.", due: "2026-12-22", dueText: "Before our call, Tue Dec 22", open: [["Open the review", TF + "/call-review-2026-11-30-krystal.pdf"]] },
+      { id: "session-recordings", title: "Session Recordings", where: "Portal page", what: "My voice notes and screen recordings from our sessions.", due: "2026-12-22", dueText: "Before our call, Tue Dec 22", open: [["Open Session Recordings", T + "/session-recordings/"]] },
+      { id: "session-1", title: "Session 1, Oct 16: Understanding the outcome", where: "Coaching Doc", what: "Homework: none set.", due: "2026-10-16", dueText: "Thu Oct 16", open: [["Open your Coaching Doc", T + "/coaching-doc/"]], fixed: true },
+      { id: "session-2", title: "Session 2, Oct 20: Leverage and the objection flow", where: "Coaching Doc", what: "Homework: none set.", due: "2026-10-20", dueText: "Tue Oct 20", open: [["Open your Coaching Doc", T + "/coaching-doc/"]], fixed: true },
+      { id: "session-3-homework", title: "Session 3: Triage, probing and the why now question", where: "Coaching Doc", what: "Homework: write down your pre-call process and bring it to the next session.", due: "", dueText: "Session date not on file", open: [["Write it in your Coaching Doc", T + "/coaching-doc/#box-pre-call-process"]], send: true },
+      { id: "session-4", title: "Session 4: Financial outcome frames", where: "Coaching Doc", what: "Homework: none set.", due: "", dueText: "Session date not on file", open: [["Open your Coaching Doc", T + "/coaching-doc/"]], fixed: true },
+      { id: "session-5-videos", title: "Session 5, Nov 8: Watch the Mar videos", where: "Homework", what: "Watch the Mar videos.", due: "2026-11-08", dueText: "Sun Nov 8", open: [["Open your Coaching Doc", T + "/coaching-doc/"]] },
+      { id: "session-5-pitch", title: "Session 5, Nov 8: Build out your pitch framework for Platinum and Diamond", where: "Coaching Doc", what: "Practice. Put it in your own words, but keep the main idea from each pillar. Whatever you revise, keep it short, brief and crisp. Feel free to use AI to tighten it so a fifth grader could understand it.", due: "2026-11-08", dueText: "Sun Nov 8", open: [["Write it in your Coaching Doc", T + "/coaching-doc/#box-pitch-framework"]], send: true },
+      { id: "weekly-numbers", title: "Your weekly numbers", where: "Check-in and Numbers", what: "Calls taken, show rate, close rate, cash collected, and the skill you're working on.", due: "", dueText: "Every week", open: [["Open Check-in and Numbers", "/portal/checkin/#numbers"]] },
+    ],
   },
 };
 

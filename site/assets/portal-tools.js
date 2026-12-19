@@ -442,11 +442,13 @@
   if (type === "calls") {
     var drawCalls = function (d, week, r) {
       var cl = r && r.client || drawCalls.cl; drawCalls.cl = cl;
-      var list = allDocs(cl, d).filter(function (x) { return x.tab === "calls"; });
+      var all = allDocs(cl, d).filter(function (x) { return x.tab === "calls"; });
+      var list = all.filter(function (x) { return !x.sent; }), sent = all.filter(function (x) { return x.sent; });
       var reviewed = d.calls.filter(function (c) { return c.review; });
       $("#cc-reviews").innerHTML = (list.length || reviewed.length) ? '<h2 class="sect">Reviews from Justin</h2><div class="docgrid one">' + list.map(function (x) { return docCard(x, cl, d); }).join("") + reviewed.map(function (c) { return callHtml(c, false); }).join("") + "</div>" : "";
       var waiting = d.calls.filter(function (c) { return !c.review; });
-      $("#cc-call-sent").innerHTML = waiting.length ? '<h2 class="sect">Waiting for review</h2>' + waiting.map(function (c) { return callHtml(c, false); }).join("") : "";
+      $("#cc-call-sent").innerHTML = (waiting.length ? '<h2 class="sect">Waiting for review</h2>' + waiting.map(function (c) { return callHtml(c, false); }).join("") : "") +
+        (sent.length ? '<h2 class="sect">Calls you sent</h2>' + grid(sent, cl, d, true) : "");
     };
     client(drawCalls);
     $("#cc-call-form").addEventListener("submit", function (e) {
