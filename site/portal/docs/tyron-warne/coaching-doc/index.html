@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching doc | Close Culture Coaching</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Close Culture doc page. Tokens and styles taken from closeculture.io site.css and the portal's portal.css. */
+:root{
+  --bg:#FAFAF8; --panel:#F3F1EC; --sand:#EFECE6; --line:#E2DED6; --line2:#D6D1C7;
+  --ink:#0B0B0B; --ink2:#3A3A3A; --muted:#5A5A5A; --soft:#6B6B6B;
+  --orange:#C76B2B; --orange-hover:#D9803F; --deep:#A84A10; --black:#0B0B0B;
+  --say-bg:#FFF7F0; --note-bg:#FFF4EA; --note-line:#F1C9A6; --note-ink:#6b3410;
+  --ok:#2e7d4f; --ok-bg:#EAF6EE; --warn-bg:#FFF0E3;
+  --radius:18px; --max:900px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:#1A1A1A;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:var(--deep)}
+a:hover{color:#8A3C0C}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* header, same as the site */
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;height:auto}
+.brand span{font-weight:800;letter-spacing:.16em;font-size:18px;white-space:nowrap}
+.brand b{color:var(--deep);font-weight:800}
+.head-tag{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* title band, same as the portal lesson band */
+.band{background:var(--black);color:#fff}
+.band .wrap{padding-top:48px;padding-bottom:48px}
+.band .eyebrow{margin:0 0 14px;color:var(--orange);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.band h1{color:#fff;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+.band h1 em{font-style:normal;color:var(--orange)}
+.band .sub{color:#C9C9C9;font-size:18px;margin:0;max-width:640px}
+.band .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:#C9C9C9;font-size:15px;font-weight:600}
+.band .meta b{color:#fff;font-weight:700}
+.band .justin-flag{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--orange);color:#050505}
+
+main{padding:36px 0 72px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px 44px}
+
+/* type */
+.eyebrow{margin:0 0 10px;color:var(--deep);font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.doc h2{margin:52px 0 18px;padding-top:32px;border-top:1px solid var(--line);font-size:clamp(28px,3.2vw,34px);line-height:1.15;font-weight:800;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.doc h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.doc h3{margin:34px 0 12px;font-size:23px;line-height:1.3;font-weight:800;color:var(--deep)}
+.doc h4{margin:22px 0 8px;font-size:18px;line-height:1.35;font-weight:800}
+.doc p{margin:0 0 16px;color:#1A1A1A}
+.doc p>strong:only-child{display:inline-block;margin-top:6px;font-size:19px;font-weight:800;color:var(--deep);letter-spacing:-.005em}
+.doc h2+p>strong:only-child,.doc h3+p>strong:only-child{margin-top:0}
+.doc strong{color:var(--ink);font-weight:700}
+.doc li strong{color:#050505;font-weight:700}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.doc ul,.doc ol{margin:0 0 18px;padding-left:26px;color:#1A1A1A}
+.doc li{margin:0 0 11px;padding-left:6px}
+.doc li::marker{color:var(--orange);font-weight:800;font-size:1.2em}
+.doc ol>li::marker{font-size:1em}
+.doc li>ul,.doc li>ol{margin:8px 0 4px}
+.lead{font-size:18px}
+
+/* callouts */
+.callout{margin:20px 0;padding:18px 22px;border-radius:14px;background:var(--panel)}
+.callout .eyebrow{margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout.key-idea{background:var(--sand)}
+.callout.try-it{background:#fff;border:1.5px solid var(--line2)}
+.callout.check-yourself{background:#fff;border:1.5px solid var(--orange)}
+.callout.say-it{background:var(--say-bg);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;color:var(--ink)}
+.callout.say-it p{color:var(--ink);font-weight:600}
+.callout p,.callout li{color:#1A1A1A}
+.callout p strong{font-weight:800}
+.callout.stop-point{background:var(--black);color:#F5F5F5}
+.callout.stop-point .eyebrow{color:var(--orange)}
+.callout.stop-point p,.callout.stop-point li,.callout.stop-point strong{color:#F5F5F5}
+
+/* status tags */
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--muted);vertical-align:middle;white-space:nowrap}
+.tag.confirm{background:var(--warn-bg);color:var(--deep)}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
+.tag.draft{background:var(--sand);color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg);vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#1A1A1A}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.scoring td{min-width:84px;height:46px}
+.scoring td:first-child{min-width:220px}
+.scoring th:not(:first-child){white-space:nowrap}
+.scoring td:not(:first-child){background:#FCFBF9;border-left:1px solid var(--line)}
+.scoring th:not(:first-child){border-left:1px solid var(--line);text-align:center}
+.scoring-note{margin:-10px 0 20px;font-size:14px;color:var(--soft)}
+
+
+/* checkboxes */
+.checklist{list-style:none;padding-left:0}
+.doc ul.checklist>li{padding-left:0}
+.doc li.check-li::marker{content:""}
+.check-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.chk{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--line2);border-radius:7px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.chk:hover{border-color:var(--orange)}
+.chk:focus-visible{outline:3px solid rgba(199,107,43,.35);outline-offset:2px}
+.chk:checked{background:var(--orange);border-color:var(--orange)}
+.chk:checked::after{content:"";width:6px;height:12px;border:solid #050505;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check-text{flex:1}
+.checklist .chk:checked+.check-text{color:var(--soft)}
+.check-cell{width:56px;text-align:center;padding-left:14px;padding-right:6px}
+.check-cell .check-row{justify-content:center}
+.checktable td:nth-child(2){color:var(--ink);font-weight:600}
+.checktable td:first-child{font-weight:400}
+.check-row-tr:has(.chk:checked) td:nth-child(2){color:var(--ink2)}
+
+/* justin only */
+.justin-only{margin:36px 0 0;padding:24px 26px;border:2px dashed var(--orange);border-radius:16px;background:var(--note-bg)}
+.justin-only h2{margin-top:0;padding-top:0;border-top:0;color:var(--note-ink)}
+.justin-only .eyebrow{color:var(--note-ink)}
+
+/* answer boxes */
+.answer{margin:22px 0;padding:20px 22px;background:var(--bg);border:1.5px solid var(--line2);border-radius:14px}
+.answer label{display:block;font-weight:800;font-size:18px;color:var(--ink);margin:0 0 4px;letter-spacing:-.005em}
+.answer .hint{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.answer textarea{display:block;width:100%;min-height:110px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:10px;resize:vertical}
+.answer textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(199,107,43,.18)}
+.answer .saved{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:var(--ok)}
+.feedback{background:var(--say-bg);border-color:var(--note-line)}
+.save-note{margin:28px 0 0;padding:14px 16px;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink);border-radius:12px;font-size:16px}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#050505;font:inherit;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 26px;font-size:18px;min-height:48px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--orange-hover);color:#050505}
+.btn .arrow{width:18px;height:18px}
+.submit-msg{margin:0;font-size:15px;font-weight:700;color:var(--ink2)}
+.submit-msg.ok{color:var(--ok)}
+.submit-msg.bad{color:#b3412b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.answers-sent .answer textarea{background:var(--bg)}
+
+.pfoot{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+.pfoot p{margin:0}
+
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .doc h2{font-size:28px}
+  .doc h3{font-size:22px}
+  .doc p>strong:only-child{font-size:19px}
+  .wrap{padding:0 16px}
+  .brand span{font-size:15px}
+  .head-tag{display:none}
+  .band .wrap{padding-top:34px;padding-bottom:34px}
+  main{padding:20px 0 48px}
+  .doc{padding:24px 18px;border-radius:16px}
+  .doc h2{margin-top:40px;padding-top:26px}
+  .answer,.callout{padding:16px}
+  th,td{padding:10px}
+  .btn{width:100%}
+  .scoring{font-size:14px}
+  .scoring td,.scoring th{padding:8px 6px}
+  .scoring td{min-width:0}
+  .scoring td:first-child{min-width:0}
+  table{font-size:14px}
+}
+
+@media print{
+  body{background:#fff;font-size:12pt}
+  .site-header,.pfoot,.submit-row,.saved{display:none !important}
+  .band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:20px 0}
+  .doc{border:0;padding:0}
+  .callout,.justin-only,.answer,.tag,.tablewrap,th,.scoring td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc h2,.doc h3{break-after:avoid}
+  .callout,.answer,.justin-only,tr{break-inside:avoid}
+  .tablewrap{overflow:visible}
+  .answer textarea{border:1px solid var(--line2)}
+  a{color:inherit;text-decoration:none}
+}
+
+.media{margin:14px 0 22px;padding:16px 18px;background:#fff;border:1.5px solid var(--line2);border-radius:14px}
+.media p.mt{margin:0 0 10px;font-weight:800;font-size:16px;color:var(--ink)}
+.media audio{display:block;width:100%}
+.media video{display:block;width:100%;max-height:70vh;background:#000;border-radius:10px}
+.media .dl{display:inline-block;margin-top:8px;font-size:14px;font-weight:700}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--say-bg);border-left:4px solid var(--orange);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+</style>
+</head>
+<body data-page="tyron-warne:coaching-doc" data-version="client">
+<div class="band"><div class="wrap">
+<p class="eyebrow">Coaching doc</p>
+<h1>Your <em>Coaching Doc</em></h1>
+<div class="meta"><span>For: <b>Tyron Warne</b></span></div>
+</div></div>
+
+<main><div class="wrap">
+<div class="doc">
+<div class="doc-form" id="answers-form">
+<p>Understanding the outcome</p>
+<p>MONEY</p>
+<p>Desire- money that provides a better outcome</p>
+<p>Problem- Money that provides a solution to a problem</p>
+<p>Yin &amp; Yang</p>
+<p>If you dont get desired outcome (positive)-&gt; Go after the problems (negative)</p>
+<p>Do you want to make? How much do you see yourself making? Those types of things, and you even threw out 5K or 10K.<br />
+<br />
+More research<br />
+<br />
+What you asked her was, "Well, how much would you need to be able to leave your job?" Great question to start off with, but sometimes people are embarrassed about their job. Sometimes people don't want to leave their job, or people can be embarrassed about the amount of money they make, so they don't want to tell you.<br />
+<br />
+Let me ask you this: if we were able to actually help you with learning the skills to start up your Amazon business so you can bring in more income, what would ultimately help you with your day-to-day living means (bills)?</p>
+<p>The reason why we're asking for the desire is not to figure out how much money they want to make. The amount of money they need to make is the tool, the key to unlock the door to what their true desired outcome is.</p>
+<p>Desired outcome</p>
+<p>An example: time freedom</p>
+<p>Family, travel, status</p>
+<p>Problems</p>
+<p>Time, Freedom, Bills, debt</p>
+<p>Money = desire.</p>
+<p>Money = problem.</p>
+<p>Desire- then find out the money.</p>
+<p>Problem- then find out the money</p>
+<p>You need roughly 3,000 to come in just to start, and then obviously you just want to scale it up from there.</p>
+<p>In order for you to offset the 3,000, what are you currently doing now?</p>
+<p>Or</p>
+<p>Okay, so say we come in and we help you achieve that 3,000. Your bills are taken care of. What ultimately changes for you, or what would you want after that?</p>
+<p>Now she may say, "Well, I can leave my job, or I would travel more."</p>
+<p>RESEARCH</p>
+<p>What research are you doing?</p>
+<p>How long have you been in research mode?</p>
+<p>RESULTS FROM RESEARCH</p>
+<ul>
+<li><blockquote>
+<p>HISTORICAL VS FUTURE</p>
+</blockquote></li>
+</ul>
+<p>Period of time of research</p>
+<p>Pro tip: A short period of time determines how you ask this question.</p>
+<p>Tie back the question to what OR how they're doing the research.</p>
+<p>Example YouTube:</p>
+<p>What made you decide to go with that?</p>
+<p>What made you decide to use that route for research?</p>
+<p>Found out of that since you just started</p>
+<p>Or, as you said, what are you looking to find?</p>
+<p>POINT OF DISCOVERY</p>
+<p>Discovery is all about getting leverage</p>
+<p>LEVERAGE 1</p>
+<ol type="1">
+<li><blockquote>
+<p>Understand where they are compared to where they want to go.</p>
+</blockquote></li>
+<li><blockquote>
+<p>What are they doing, or what are they trying to achieve: their desires or to fix the problems they're having with their current solution?</p>
+</blockquote></li>
+<li><blockquote>
+<p>Why is it important for them to change now?</p>
+</blockquote></li>
+<li><blockquote>
+<p>And are they committed to making the change?</p>
+</blockquote></li>
+</ol>
+<p>LEVERAGE 2</p>
+<p>Comes from the answers they actually give you</p>
+<ol type="1">
+<li><blockquote>
+<p>Future Pace</p>
+</blockquote></li>
+<li><blockquote>
+<p>Current Way they're going about solving the problem (solution audit/research/nothing)</p>
+</blockquote></li>
+<li><blockquote>
+<p>Limiting beliefs or fear</p>
+</blockquote></li>
+</ol>
+<p>LEVERAGE 3</p>
+<p>The pitch</p>
+<p>ABOUT OBJECTION</p>
+<ul>
+<li><blockquote>
+<p>In objection handling, when these are done right, oftentimes you get no objections</p>
+</blockquote></li>
+<li><blockquote>
+<p>This means they won't give you a smokescreen. This means they'll tell you exactly what their true concerns are.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Pro tip- The main concerns are money, time, and value. And sometimes uncertainty or fear</p>
+</blockquote></li>
+<li><blockquote>
+<p>An objectionless call will always sound like concerns around the logistics for money and time.</p>
+</blockquote></li>
+</ul>
+<p><strong>THE OBJECTION FLOW</strong></p>
+<ol type="1">
+<li><blockquote>
+<p>We ask for the sale.</p>
+</blockquote></li>
+<li><blockquote>
+<p>It will usually be some type of smokescreen, some type of "think about it" or "partner" objection.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Once handled, what will typically happen is another smokescreen: limiting belief, money, time, or fear.</p>
+</blockquote></li>
+<li><blockquote>
+<p>We want to then handle the limiting belief first, if we get it.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Then move into money or time.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Address the fear.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Handle the logistics at the end.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Close the deal.</p>
+</blockquote></li>
+</ol>
+<p>Notes being a human</p>
+<p>Homework</p>
+<p>And ask him what his pre-call process is.</p>
+<p>Webinar:</p>
+<p>Hey prospect, thanks for joining in. My name is Justin. I want to be lead advisors. I work directly with stemar and the team. I believe you're booking in from the webinar. Is that correct?</p>
+<p>Excellent. Was it helpful?</p>
+<p>(Optional) What were some of the biggest takeaways from the webinar?</p>
+<p>Small Talk</p>
+<p>Relative Conversations Only: Of relative conversations. Talk about Orlando Talking about having to cancel due to his son.</p>
+<p>Ask them, "How are things going with that situation?"</p>
+<p>Location: Where are you calling out of? And I'm calling out of (africa)</p>
+<p>After first Discovery Question</p>
+<p>Probe deeper if the full picture isnt painted</p>
+<p>As an example, Orlando's call</p>
+<p>Prospect said they wanted to exit their job and build something big for themselves.</p>
+<p>“So when you said you want to build something big for yourself, I imagine that you are starting an Amazon business?</p>
+<p>Great. What do you want to get out of that? (Money/time/freedom)</p>
+<p>RATIONAL QUESTION/ WHY NOW QUESTION</p>
+<p>Revise + Why now Question (Logical version)</p>
+<p>I know the biggest thing for you is you wanted to leave your job. You want to build something big for yourself, and What you need to ultimately put in your 2 weeks is that you need to be at 12k a month.. The biggest question I want to understand is: why is it important for you to make these changes now?</p>
+<p>Revise + Why now Question (Emotional version)</p>
+<p>The biggest thing for you is to stop what you've been feeling: the negativity, the atmosphere (I'd imagine), so that you could just show up better when you're finally home with your family and your 2-year-old and you felt this way for 2 years.. Why is it important to make these changes now?</p>
+<p>Most powerful questions you can ask when you're clarifying and probing are time-stretch questions and money-stretch questions.</p>
+<p>MONEY/TIME STRETCH QUESTIONS</p>
+<p>How much…</p>
+<p>How Long…</p>
+<p>How Often…</p>
+<p>You're asking real questions that get to a deeper truth, and someone doesn't understand you or is defending their position.</p>
+<ol type="1">
+<li><blockquote>
+<p>Ask the question a different way.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Use yourself or an analogy as an alternative way to get the point across or the question across.</p>
+</blockquote></li>
+</ol>
+<p>FINANCIAL OUTCOMES/GOALS FRAMES-</p>
+<p>Three goals to keep in mind to solve</p>
+<p>Nothing in place</p>
+<p>Supplement</p>
+<p>Scale/Grow</p>
+<p>More money</p>
+<p><em><strong>Doesn’t have money- unqualified</strong></em></p>
+<p>Supplement- 9-5/business/investments- Its not enough or not satisfied or negative results</p>
+<p>Scale/Grow/diversity- Business/investments- Working or positive results looking for more</p>
+<p>9-5</p>
+<ul>
+<li><blockquote>
+<p>Must make the same amount of money, if not more, so that they can comfortably leave.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Some of them need enough runway to leave. <em><strong>This means they need to match what they make and maybe create anywhere between 3, 6, and 12 months of the same amount of revenue or income in order to make a change.</strong></em></p>
+</blockquote></li>
+</ul>
+<p>Investments (401k/stocks)</p>
+<ul>
+<li><blockquote>
+<p>Must make the same, if not more, than what their current investments are bringing in.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Must make enough money to reach a specific goal when it comes to income.</p>
+</blockquote></li>
+</ul>
+<p>As an example</p>
+<p>If they say that they're into stocks or they have a certain investment</p>
+<p>Desired Outcome</p>
+<ol type="1">
+<li><blockquote>
+<p>When it comes to Making more money, what do you ultimately want to get out of that?</p>
+</blockquote></li>
+<li><blockquote>
+<p>How much would you ultimately need to achieve that goal?</p>
+</blockquote></li>
+</ol>
+<p>Current Situation</p>
+<ol type="1">
+<li><blockquote>
+<p>How long have you been investing toward that?</p>
+</blockquote></li>
+<li><blockquote>
+<p>What is that bringing in for you on a monthly or annual basis? Or what results are you getting out of that?</p>
+</blockquote></li>
+</ol>
+<p>Challenge (only if it isn’t obvious)</p>
+<p>Do you feel like, with what you're doing now, it can't get you to your goal? Do you feel like you need to make some changes</p>
+<p>Pitch</p>
+<p>Pre Pitch</p>
+<blockquote>
+<p>"Okay, let me make sure I've got this right. You want [desired outcome], because [their reason]. You've wanted that for [how long], and it matters now because [why now]. Right now, you're [current situation]. The biggest thing getting in your way has been [main obstacle]. And this time, you're looking for [what they said they need]. Did I get that right, or is there anything I missed?"</p>
+<p>"Great. Based on what you've shared, I think [program or tier] could be a good fit because [specific learning need] and [why this level of support fits them]."</p>
+<p>"I'm going to walk you through how we'd work with you over [program length] to help you [specific learning goal]."</p>
+<p>"If it doesn't feel like the right fit, no biggie. We can part ways as friends."</p>
+<p>"If you feel like this is exactly what you need to finally ____, is there ANYTHING that would get in the way of you diving in and getting started?"</p>
+</blockquote>
+<p>PRICE DROP</p>
+<p><strong>OPTION A</strong></p>
+<p>No price drop and explaining what you're going to get</p>
+<p>EX Okay, so For you to achieve the XYZ goal, the investment is going to be 9k, and for that, this is what you're going to get.</p>
+<p><strong>OPTION B</strong></p>
+<p>Okay, my recommendation is going to be the Platinum package, which is going to be 9K. Before I walk you through it, here’s what this isn’t.</p>
+<p>CHEAT CODE</p>
+<p>And all you're going to say is.. The investment is going to be 9K, like Stamar mentioned on the webinar.</p>
+<p>The art of pitching successfully on any offer is about a collaborative demonstration of how the value can be achieved and how the solution is going to solve their problems or help them achieve their goals. But the key word is collaborative.<br />
+<br />
+Your job is to explain to them in real time what you heard earlier in the call, or to explain to them what obstacles people typically dealing with That we solve<br />
+<br />
+The next important step is to have a check-in with them: whether things are understood, whether they make sense, or Allowing them to ask questions</p>
+<p>This is the pillar system.</p>
+<p>GOLD</p>
+<p><strong>Pillar 1: Source</strong></p>
+<blockquote>
+<p>You know how you mentioned you don't know what to sell, or you're worried about guessing wrong? That's why the first thing we do is Source. Out of the 450,000 brands on Amazon, we show you how to find the ones worth doing business with, how to contact them, and how to open accounts.</p>
+<p>When our mentees follow our process from start to finish they know exactly how to find products that actually sell fast and earn you high margins. For example like Pet supplies, household goods, beauty brands. So instead of hoping something sells, you start with products people already want. Does that make sense?</p>
+</blockquote>
+<p><strong>Pillar 2: Sell</strong></p>
+<blockquote>
+<p>The second piece is Sell. This is where most people get stuck: the operations. We show you how the whole business runs in about eight hours a week, with a day-by-day plan for your first six weeks so you get your first order in and cash flow started before the end of month two.</p>
+<p>Its simple its a step by step roadmap walking you through how to sell and operate your business like a top seller in the market all taught by stemar himself.</p>
+<p><em><strong>Any questions do yo have on that?</strong></em></p>
+</blockquote>
+<p><strong>Pillar 3: Scale</strong></p>
+<blockquote>
+<p>"The third piece is where most people have a gap: becoming the business owner, not just the seller. That's Scale. We show you how to fund the business with other people's money and how to build a small, effective team, so it keeps running while you work fewer hours.</p>
+</blockquote>
+<p>Most people who hit 10 or 20K a month don’t want to stop there. They want to keep growing. That’s you too, right?</p>
+<p>Here’s the thing: you don’t get past that point by working harder. You get there with a team, systems, and everything organized and dialed in. That’s what Scale is. We show you how to build it the same way Stamar built his, so you can get to [their goal].</p>
+<p>ACCOUNTABILITY PILLAR</p>
+<blockquote>
+<p>And you're not doing this alone. You get live support, strategy calls and group calls just to make sure you’re operating your business with confidence.</p>
+<p>We even have a ticketing system: any time you hit a bottleneck, our leadership team troubleshoots it with you. Plus lifetime access to the curriculum and our group coaching calls.</p>
+<p>And we back it up. If you don't hit [the guarantee amount, read from the agreement] in sales within six months, you get a 100% money-back guarantee.</p>
+<p>But honestly, if you're coming in just to get your money back, I'd tell you not to do it. Everyone who comes in here wants more than that, because more is what gets you to [their desired outcome]. And I imagine that's what you're here for too, right?</p>
+</blockquote>
+<p>Okay, perfect. Then I have to ask you this, because the only people that fail at any of this are the ones who don't show up and do there part. We are going to do ours and help you get over the finish line but we cant do it without you. Can I challenge you to be 100% committed to doing the work, investing into your business and if ever you get stuck, you raise your hand and ask for help?</p>
+<p>CLOSE</p>
+<p>I really don't have much else to go over with you from here. The next step is to get you onboarded and inside the program. The first thing we need to do is arrange your investment, which is going to be 5K/9K/15K.. We do have ways we can break it down into smaller chucks if that helps you.</p>
+<p>Would you like to take care of this with a credit card or debit card?</p>
+<p><strong>11/08</strong></p>
+<ol type="1">
+<li><blockquote>
+<p>Watch the Mar videos.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Build out your pitch framework for platinum and diamond.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Practice.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Feel free to customize this to be in your words and how you want to say it, but keep in mind the primary concepts that you're pulling from each pillar.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Whatever you revise and do, keep it short, brief, and crisp.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Feel free to use AI to dial in what you want to say in a short, brief way that could be understood. And so easy that a fifth grader can understand it</p>
+</blockquote></li>
+</ol>
+
+<h2>Your homework</h2>
+<div class="answer"><label for="box-pre-call-process">Your pre-call process</label><p class="hint">From Session 3. Write it down and bring it to our next session.</p><textarea id="box-pre-call-process" data-box="pre-call-process" data-label="Your pre-call process" rows="4" placeholder="Write here"></textarea><p class="saved" aria-live="polite"></p></div>
+<div class="answer"><label for="box-pitch-framework">Your pitch framework for Platinum and Diamond</label><p class="hint">From Session 5. In your own words, keeping the main idea from each pillar. Short, brief and crisp.</p><textarea id="box-pitch-framework" data-box="pitch-framework" data-label="Your pitch framework for Platinum and Diamond" rows="8" placeholder="Write here"></textarea><p class="saved" aria-live="polite"></p></div>
+<div class="answer feedback"><label for="box-feedback">Your notes, or a question for Justin</label><p class="hint">Anything on this page that wasn&#x27;t clear, or anything you want to bring to our next call.</p><textarea id="box-feedback" data-box="feedback" data-label="Your notes, or a question for Justin" rows="5" placeholder="Write here"></textarea><p class="saved" aria-live="polite"></p></div>
+<p class="save-note">Your answers save to your account as you go, so they're here on your phone and your computer. Press Submit to Justin when you want me to look at them.</p>
+<div class="submit-row">
+<p class="doc-status" id="cc-doc-status" role="status" aria-live="polite"></p>
+<button class="btn" type="button" data-submit>Submit to Justin <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="submit-msg" id="submit-msg" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</div></main>
+</body>
+</html>

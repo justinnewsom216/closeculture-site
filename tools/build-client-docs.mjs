@@ -72,7 +72,14 @@ const CSS = `
 @media print{.sh-open,.attach{display:none}}
 `;
 
+// Lines on Start Here that are written for one client. Another client sets its own in client-docs.mjs (startHere).
+const DEFAULT_KEY = `<div class="callout key-idea"><p class="eyebrow">Key idea</p><p><strong>Proof is what founders look for first.</strong>
+A screenshot behind every number, and testimonials word for word.</p></div>
+`;
+const DEFAULT_HINT = "Your written pitches, your notes on the deck, a proposal draft or anything else. It goes to Justin when you press Submit.";
+
 function startHere(folder, c) {
+  const sh = c.startHere || {};
   const first = c.name.split(" ")[0];
   const cards = c.checklist.map((it, i) => {
     const opens = (it.open || []).filter(([, href]) => !/start-here\/$/.test(href)).map(([label, href]) => {
@@ -116,7 +123,7 @@ ${BASE_CSS}${CSS}</style>
 <main><div class="wrap">
 <div class="doc">
 <div class="doc-form" id="answers-form">
-<p class="sh-intro">Hi ${esc(first)}. Everything you have is on this checklist, in order. Tick each item when it's done, so you can see where you are every time you open it.</p>
+${sh.introHtml || ""}<p class="sh-intro">Hi ${esc(first)}. Everything you have is on this checklist, in order. Tick each item when it's done, so you can see where you are every time you open it.</p>
 <div class="sh-prog" data-progress><p data-progress-text>${c.checklist.filter((x) => x.fixed).length} of ${c.checklist.length} done</p><div class="bar"><i></i></div></div>
 <!-- LOOM WALKTHROUGH: Justin adds his Loom link here, inside the div below, when it is recorded. Empty for now, so nothing shows. -->
 <div id="loom-walkthrough"></div>
@@ -132,11 +139,9 @@ ${BASE_CSS}${CSS}</style>
 <div class="sh-list">
 ${cards}
 </div>
-<div class="callout key-idea"><p class="eyebrow">Key idea</p><p><strong>Proof is what founders look for first.</strong>
-A screenshot behind every number, and testimonials word for word.</p></div>
-<p><strong>Next session: ${esc(next.replace(/, \d{4}$/, ""))}.</strong> Bring your questions, and anything that wasn't clear.</p>
+${sh.keyIdea === undefined ? DEFAULT_KEY : sh.keyIdea}<p><strong>Next session: ${esc(next.replace(/, \d{4}$/, ""))}.</strong> Bring your questions, and anything that wasn't clear.</p>
 <div class="answer feedback"><label for="box-your-feedback">Your feedback, or a note for Justin</label><textarea id="box-your-feedback" data-box="your-feedback" data-label="Your feedback" rows="5" placeholder="Write here"></textarea><p class="saved" aria-live="polite"></p></div>
-<div class="attach"><p class="lab">Send a file or a link</p><p class="hint">Your written pitches, your notes on the deck, a proposal draft or anything else. It goes to Justin when you press Submit.</p>
+<div class="attach"><p class="lab">Send a file or a link</p><p class="hint">${esc(sh.attachHint || DEFAULT_HINT)}</p>
 <label for="cc-attach-link">Link (Google Doc, Drive or Loom)</label><input type="url" id="cc-attach-link" data-attach-link placeholder="https://">
 <label for="cc-attach-file">File (PDF, Word, image. Up to 4 MB)</label><input type="file" id="cc-attach-file" data-attach-file accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"></div>
 <p class="save-note">Your ticks and answers save to your account as you go. Press Submit to Justin when you want me to look at them.</p>

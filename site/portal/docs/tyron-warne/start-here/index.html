@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Here | Close Culture Coaching</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Close Culture doc page. Tokens and styles taken from closeculture.io site.css and the portal's portal.css. */
+:root{
+  --bg:#FAFAF8; --panel:#F3F1EC; --sand:#EFECE6; --line:#E2DED6; --line2:#D6D1C7;
+  --ink:#0B0B0B; --ink2:#3A3A3A; --muted:#5A5A5A; --soft:#6B6B6B;
+  --orange:#C76B2B; --orange-hover:#D9803F; --deep:#A84A10; --black:#0B0B0B;
+  --say-bg:#FFF7F0; --note-bg:#FFF4EA; --note-line:#F1C9A6; --note-ink:#6b3410;
+  --ok:#2e7d4f; --ok-bg:#EAF6EE; --warn-bg:#FFF0E3;
+  --radius:18px; --max:900px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:#1A1A1A;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:var(--deep)}
+a:hover{color:#8A3C0C}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* header, same as the site */
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;height:auto}
+.brand span{font-weight:800;letter-spacing:.16em;font-size:18px;white-space:nowrap}
+.brand b{color:var(--deep);font-weight:800}
+.head-tag{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* title band, same as the portal lesson band */
+.band{background:var(--black);color:#fff}
+.band .wrap{padding-top:48px;padding-bottom:48px}
+.band .eyebrow{margin:0 0 14px;color:var(--orange);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.band h1{color:#fff;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+.band h1 em{font-style:normal;color:var(--orange)}
+.band .sub{color:#C9C9C9;font-size:18px;margin:0;max-width:640px}
+.band .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:#C9C9C9;font-size:15px;font-weight:600}
+.band .meta b{color:#fff;font-weight:700}
+.band .justin-flag{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--orange);color:#050505}
+
+main{padding:36px 0 72px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px 44px}
+
+/* type */
+.eyebrow{margin:0 0 10px;color:var(--deep);font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.doc h2{margin:52px 0 18px;padding-top:32px;border-top:1px solid var(--line);font-size:clamp(28px,3.2vw,34px);line-height:1.15;font-weight:800;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.doc h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.doc h3{margin:34px 0 12px;font-size:23px;line-height:1.3;font-weight:800;color:var(--deep)}
+.doc h4{margin:22px 0 8px;font-size:18px;line-height:1.35;font-weight:800}
+.doc p{margin:0 0 16px;color:#1A1A1A}
+.doc p>strong:only-child{display:inline-block;margin-top:6px;font-size:19px;font-weight:800;color:var(--deep);letter-spacing:-.005em}
+.doc h2+p>strong:only-child,.doc h3+p>strong:only-child{margin-top:0}
+.doc strong{color:var(--ink);font-weight:700}
+.doc li strong{color:#050505;font-weight:700}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.doc ul,.doc ol{margin:0 0 18px;padding-left:26px;color:#1A1A1A}
+.doc li{margin:0 0 11px;padding-left:6px}
+.doc li::marker{color:var(--orange);font-weight:800;font-size:1.2em}
+.doc ol>li::marker{font-size:1em}
+.doc li>ul,.doc li>ol{margin:8px 0 4px}
+.lead{font-size:18px}
+
+/* callouts */
+.callout{margin:20px 0;padding:18px 22px;border-radius:14px;background:var(--panel)}
+.callout .eyebrow{margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout.key-idea{background:var(--sand)}
+.callout.try-it{background:#fff;border:1.5px solid var(--line2)}
+.callout.check-yourself{background:#fff;border:1.5px solid var(--orange)}
+.callout.say-it{background:var(--say-bg);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;color:var(--ink)}
+.callout.say-it p{color:var(--ink);font-weight:600}
+.callout p,.callout li{color:#1A1A1A}
+.callout p strong{font-weight:800}
+.callout.stop-point{background:var(--black);color:#F5F5F5}
+.callout.stop-point .eyebrow{color:var(--orange)}
+.callout.stop-point p,.callout.stop-point li,.callout.stop-point strong{color:#F5F5F5}
+
+/* status tags */
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--muted);vertical-align:middle;white-space:nowrap}
+.tag.confirm{background:var(--warn-bg);color:var(--deep)}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
+.tag.draft{background:var(--sand);color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg);vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#1A1A1A}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.scoring td{min-width:84px;height:46px}
+.scoring td:first-child{min-width:220px}
+.scoring th:not(:first-child){white-space:nowrap}
+.scoring td:not(:first-child){background:#FCFBF9;border-left:1px solid var(--line)}
+.scoring th:not(:first-child){border-left:1px solid var(--line);text-align:center}
+.scoring-note{margin:-10px 0 20px;font-size:14px;color:var(--soft)}
+
+
+/* checkboxes */
+.checklist{list-style:none;padding-left:0}
+.doc ul.checklist>li{padding-left:0}
+.doc li.check-li::marker{content:""}
+.check-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.chk{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--line2);border-radius:7px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.chk:hover{border-color:var(--orange)}
+.chk:focus-visible{outline:3px solid rgba(199,107,43,.35);outline-offset:2px}
+.chk:checked{background:var(--orange);border-color:var(--orange)}
+.chk:checked::after{content:"";width:6px;height:12px;border:solid #050505;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check-text{flex:1}
+.checklist .chk:checked+.check-text{color:var(--soft)}
+.check-cell{width:56px;text-align:center;padding-left:14px;padding-right:6px}
+.check-cell .check-row{justify-content:center}
+.checktable td:nth-child(2){color:var(--ink);font-weight:600}
+.checktable td:first-child{font-weight:400}
+.check-row-tr:has(.chk:checked) td:nth-child(2){color:var(--ink2)}
+
+/* justin only */
+.justin-only{margin:36px 0 0;padding:24px 26px;border:2px dashed var(--orange);border-radius:16px;background:var(--note-bg)}
+.justin-only h2{margin-top:0;padding-top:0;border-top:0;color:var(--note-ink)}
+.justin-only .eyebrow{color:var(--note-ink)}
+
+/* answer boxes */
+.answer{margin:22px 0;padding:20px 22px;background:var(--bg);border:1.5px solid var(--line2);border-radius:14px}
+.answer label{display:block;font-weight:800;font-size:18px;color:var(--ink);margin:0 0 4px;letter-spacing:-.005em}
+.answer .hint{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.answer textarea{display:block;width:100%;min-height:110px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:10px;resize:vertical}
+.answer textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(199,107,43,.18)}
+.answer .saved{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:var(--ok)}
+.feedback{background:var(--say-bg);border-color:var(--note-line)}
+.save-note{margin:28px 0 0;padding:14px 16px;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink);border-radius:12px;font-size:16px}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#050505;font:inherit;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 26px;font-size:18px;min-height:48px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--orange-hover);color:#050505}
+.btn .arrow{width:18px;height:18px}
+.submit-msg{margin:0;font-size:15px;font-weight:700;color:var(--ink2)}
+.submit-msg.ok{color:var(--ok)}
+.submit-msg.bad{color:#b3412b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.answers-sent .answer textarea{background:var(--bg)}
+
+.pfoot{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+.pfoot p{margin:0}
+
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .doc h2{font-size:28px}
+  .doc h3{font-size:22px}
+  .doc p>strong:only-child{font-size:19px}
+  .wrap{padding:0 16px}
+  .brand span{font-size:15px}
+  .head-tag{display:none}
+  .band .wrap{padding-top:34px;padding-bottom:34px}
+  main{padding:20px 0 48px}
+  .doc{padding:24px 18px;border-radius:16px}
+  .doc h2{margin-top:40px;padding-top:26px}
+  .answer,.callout{padding:16px}
+  th,td{padding:10px}
+  .btn{width:100%}
+  .scoring{font-size:14px}
+  .scoring td,.scoring th{padding:8px 6px}
+  .scoring td{min-width:0}
+  .scoring td:first-child{min-width:0}
+  table{font-size:14px}
+}
+
+@media print{
+  body{background:#fff;font-size:12pt}
+  .site-header,.pfoot,.submit-row,.saved{display:none !important}
+  .band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:20px 0}
+  .doc{border:0;padding:0}
+  .callout,.justin-only,.answer,.tag,.tablewrap,th,.scoring td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc h2,.doc h3{break-after:avoid}
+  .callout,.answer,.justin-only,tr{break-inside:avoid}
+  .tablewrap{overflow:visible}
+  .answer textarea{border:1px solid var(--line2)}
+  a{color:inherit;text-decoration:none}
+}
+
+/* Start Here cards */
+.sh-intro{font-size:18px}
+.sh-prog{margin:6px 0 26px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.sh-prog p{margin:0 0 8px;font-weight:700;color:var(--ink);font-size:16px}
+.sh-prog .bar{height:8px;background:#E9E5DD;border-radius:8px;overflow:hidden}
+.sh-prog .bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+.sh-how{margin:0 0 8px;padding:12px 18px;border-radius:14px;background:var(--panel)}
+.sh-how summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--ink)}
+.sh-how[open] summary{margin-bottom:10px}
+.sh-how ul{margin:0;padding-left:20px}
+.sh-how li{margin:0 0 6px}
+.sh-how li:last-child{margin:0}
+.sh-list{display:flex;flex-direction:column;gap:14px;margin:0 0 28px}
+.sh-card{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;transition:background .15s,border-color .15s}
+.sh-card.is-done{background:var(--panel)}
+.sh-card.is-done .sh-title{color:var(--soft)}
+.sh-card.is-done .sh-head{border-bottom:0}
+.sh-card.is-done .sh-body{display:none}
+.sh-badge.late{background:#FBE4DE;color:#9B2F1A}
+.sh-head{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sh-head .chk{margin-top:3px}
+.sh-n{flex:none;font-weight:800;color:var(--orange);font-size:15px;min-width:22px;margin-top:3px}
+.sh-title{flex:1;margin:0;font-size:18px;line-height:1.35;font-weight:800;color:var(--ink);cursor:pointer}
+.sh-badge{flex:none;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap;margin-top:2px}
+.sh-badge.due{background:var(--warn-bg);color:var(--deep)}
+.sh-badge.open{background:var(--sand);color:var(--muted)}
+.sh-badge.done{background:var(--ok-bg);color:var(--ok)}
+.sh-body{padding:14px 18px 16px 18px}
+.sh-row{display:grid;grid-template-columns:110px 1fr;gap:4px 14px;margin:0 0 8px;font-size:16px}
+.sh-row dt{color:var(--soft);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.sh-row dd{margin:0;color:#1A1A1A}
+.sh-open{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sh-open a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.sh-open a:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+.sh-open a:first-child:hover{background:#2a2a2a;color:#fff}
+.sh-open a:hover{border-color:var(--orange);color:var(--ink)}
+.sh-open a .arrow{width:15px;height:15px}
+.sh-send{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.attach{margin:22px 0;padding:20px 22px;background:var(--bg);border:1.5px solid var(--line2);border-radius:14px}
+.attach p.lab{margin:0 0 4px;font-weight:800;font-size:18px;color:var(--ink)}
+.attach .hint{margin:0 0 12px;font-size:15px;color:var(--ink2)}
+.attach label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.attach input[type=url],.attach input[type=text]{width:100%;padding:12px 14px;font:inherit;font-size:16px;border:1.5px solid var(--line2);border-radius:10px;background:#fff}
+.attach input[type=file]{font:inherit;font-size:15px}
+.doc-status{margin:18px 0 0;font-size:14px;font-weight:600;color:#6B6B6B}
+.doc-status.bad{color:#b3412b}
+.btn:disabled{opacity:.55;cursor:default}
+.chk:disabled{cursor:default}
+@media (max-width:640px){
+  .sh-head{padding:14px;gap:10px}
+  .sh-head{flex-wrap:wrap}
+  .sh-badge{order:4;margin-left:56px}
+  .sh-body{padding:12px 14px 14px}
+  .sh-row{grid-template-columns:1fr;gap:0;margin-bottom:10px}
+  .sh-open a{flex:1 1 100%;justify-content:center}
+}
+@media print{.sh-open,.attach{display:none}}
+</style>
+</head>
+<body data-page="tyron-warne:start-here" data-version="client">
+<!-- Written by tools/build-client-docs.mjs from netlify/lib/client-docs.mjs. Edit the list there, not here. -->
+<div class="band"><div class="wrap">
+<p class="eyebrow">Your checklist</p>
+<h1>Start <em>Here</em></h1>
+<div class="meta"><span>For: <b>Tyron Warne</b></span><span>Next session: <b>Tue, Dec 22, 2026</b></span></div>
+</div></div>
+
+<main><div class="wrap">
+<div class="doc">
+<div class="doc-form" id="answers-form">
+<p>Tyron, this is your private training space. Only you and the admins can see it. Keep everything in here for you, and please don't share it with anyone else.</p>
+<h2>How this space works</h2>
+<ul>
+<li><a href="/portal/docs/tyron-warne/setter-script/">Playbook</a>: the scripts you run on calls, starting with the Amazon FBA wholesale setter script.</li>
+<li><a href="/portal/docs/tyron-warne/calls-on-file/">Call Reviews</a>: the call clips you've sent me, with notes on each one.</li>
+<li><a href="/portal/docs/tyron-warne/session-recordings/">Session Recordings</a>: my voice notes and screen recordings from our sessions.</li>
+<li><a href="/portal/plan/">Progress Log</a>: every coaching session with its recording, homework and coaching doc, plus your weekly numbers.</li>
+</ul>
+<h2>How to use it each week</h2>
+<ol type="1">
+<li>Before a call block, reread the Progress Log session you're working on.</li>
+<li>After a call you want feedback on, send the recording and I'll add it to Call Reviews.</li>
+<li>Do the homework from your latest session and fill in your numbers.</li>
+</ol>
+<p>Let's lock in, get great fast and make money.</p>
+<p class="sh-intro">Hi Tyron. Everything you have is on this checklist, in order. Tick each item when it's done, so you can see where you are every time you open it.</p>
+<div class="sh-prog" data-progress><p data-progress-text>4 of 12 done</p><div class="bar"><i></i></div></div>
+<!-- LOOM WALKTHROUGH: Justin adds his Loom link here, inside the div below, when it is recorded. Empty for now, so nothing shows. -->
+<div id="loom-walkthrough"></div>
+<details class="sh-how"><summary>How this page works</summary>
+<ul>
+<li>This list is your plan. Tick an item when it's done. Your ticks save to your account, so they show on your phone and your computer.</li>
+<li>Open each item from its card. Documents open right here in the portal, so you don't need Drive access.</li>
+<li>Write in the answer boxes on each page. They save to your account as you type.</li>
+<li>Press Submit to Justin at the bottom of a page when you want me to look at your work. Send things as you finish them. You don't need to wait until everything is done.</li>
+</ul>
+</details>
+<h2>Your checklist, in order</h2>
+<div class="sh-list">
+<article class="sh-card" data-card id="item-start-here">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-start-here" data-check="start-here" data-label="1. Start Here" data-default="1" checked aria-labelledby="t-start-here"><span class="sh-n">1</span><label class="sh-title" id="t-start-here" for="check-start-here">Start Here</label><span class="sh-badge due" data-due data-date="2026-12-22" data-text="Before our call, Tue Dec 22">Due Before our call, Tue Dec 22</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Read it once, then work down the list.</dd></div><div class="sh-row"><dt>Where</dt><dd>This page</dd></div></dl></div>
+</article>
+<article class="sh-card" data-card id="item-coaching-doc">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-coaching-doc" data-check="coaching-doc" data-label="2. Your Coaching Doc" data-default="0" aria-labelledby="t-coaching-doc"><span class="sh-n">2</span><label class="sh-title" id="t-coaching-doc" for="check-coaching-doc">Your Coaching Doc</label><span class="sh-badge due" data-due data-date="2026-12-22" data-text="Before our call, Tue Dec 22">Due Before our call, Tue Dec 22</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Before a call block, reread the session you're working on.</dd></div><div class="sh-row"><dt>Where</dt><dd>Portal page</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/">Open your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-setter-script">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-setter-script" data-check="setter-script" data-label="3. Your Setter Script" data-default="0" aria-labelledby="t-setter-script"><span class="sh-n">3</span><label class="sh-title" id="t-setter-script" for="check-setter-script">Your Setter Script</label><span class="sh-badge due" data-due data-date="2026-12-22" data-text="Before our call, Tue Dec 22">Due Before our call, Tue Dec 22</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>The scripts you run on calls, starting with the Amazon FBA wholesale setter script.</dd></div><div class="sh-row"><dt>Where</dt><dd>Portal page</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/setter-script/">Open your Setter Script <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-review-krystal">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-review-krystal" data-check="review-krystal" data-label="4. Call review, Krystal, Nov 30" data-default="0" aria-labelledby="t-review-krystal"><span class="sh-n">4</span><label class="sh-title" id="t-review-krystal" for="check-review-krystal">Call review, Krystal, Nov 30</label><span class="sh-badge due" data-due data-date="2026-12-22" data-text="Before our call, Tue Dec 22">Due Before our call, Tue Dec 22</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Read the review, then use the focus for your next call.</dd></div><div class="sh-row"><dt>Where</dt><dd>Document</dd></div></dl><div class="sh-open"><a href="/portal/view/?f=%2Fportal%2Fdocs%2Ftyron-warne%2Ffiles%2Fcall-review-2026-11-30-krystal.pdf&amp;t=Call%20review%3A%20Krystal%2C%20Nov%2030&amp;tab=calls">Open the review <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-session-recordings">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-recordings" data-check="session-recordings" data-label="5. Session Recordings" data-default="0" aria-labelledby="t-session-recordings"><span class="sh-n">5</span><label class="sh-title" id="t-session-recordings" for="check-session-recordings">Session Recordings</label><span class="sh-badge due" data-due data-date="2026-12-22" data-text="Before our call, Tue Dec 22">Due Before our call, Tue Dec 22</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>My voice notes and screen recordings from our sessions.</dd></div><div class="sh-row"><dt>Where</dt><dd>Portal page</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/session-recordings/">Open Session Recordings <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-session-1">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-1" data-check="session-1" data-label="6. Session 1, Oct 16: Understanding the outcome" data-default="1" checked aria-labelledby="t-session-1"><span class="sh-n">6</span><label class="sh-title" id="t-session-1" for="check-session-1">Session 1, Oct 16: Understanding the outcome</label><span class="sh-badge due" data-due data-date="2026-10-16" data-text="Thu Oct 16">Due Thu Oct 16</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Homework: none set.</dd></div><div class="sh-row"><dt>Where</dt><dd>Coaching Doc</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/">Open your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-session-2">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-2" data-check="session-2" data-label="7. Session 2, Oct 20: Leverage and the objection flow" data-default="1" checked aria-labelledby="t-session-2"><span class="sh-n">7</span><label class="sh-title" id="t-session-2" for="check-session-2">Session 2, Oct 20: Leverage and the objection flow</label><span class="sh-badge due" data-due data-date="2026-10-20" data-text="Tue Oct 20">Due Tue Oct 20</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Homework: none set.</dd></div><div class="sh-row"><dt>Where</dt><dd>Coaching Doc</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/">Open your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-session-3-homework">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-3-homework" data-check="session-3-homework" data-label="8. Session 3: Triage, probing and the why now question" data-default="0" aria-labelledby="t-session-3-homework"><span class="sh-n">8</span><label class="sh-title" id="t-session-3-homework" for="check-session-3-homework">Session 3: Triage, probing and the why now question</label><span class="sh-badge open" data-due>Session date not on file</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Homework: write down your pre-call process and bring it to the next session.</dd></div><div class="sh-row"><dt>Where</dt><dd>Coaching Doc</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/#box-pre-call-process">Write it in your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="sh-send">Send it to me with the box at the bottom of this page.</p></div>
+</article>
+<article class="sh-card" data-card id="item-session-4">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-4" data-check="session-4" data-label="9. Session 4: Financial outcome frames" data-default="1" checked aria-labelledby="t-session-4"><span class="sh-n">9</span><label class="sh-title" id="t-session-4" for="check-session-4">Session 4: Financial outcome frames</label><span class="sh-badge open" data-due>Session date not on file</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Homework: none set.</dd></div><div class="sh-row"><dt>Where</dt><dd>Coaching Doc</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/">Open your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-session-5-videos">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-5-videos" data-check="session-5-videos" data-label="10. Session 5, Nov 8: Watch the Mar videos" data-default="0" aria-labelledby="t-session-5-videos"><span class="sh-n">10</span><label class="sh-title" id="t-session-5-videos" for="check-session-5-videos">Session 5, Nov 8: Watch the Mar videos</label><span class="sh-badge due" data-due data-date="2026-11-08" data-text="Sun Nov 8">Due Sun Nov 8</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Watch the Mar videos.</dd></div><div class="sh-row"><dt>Where</dt><dd>Homework</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/">Open your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+<article class="sh-card" data-card id="item-session-5-pitch">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-session-5-pitch" data-check="session-5-pitch" data-label="11. Session 5, Nov 8: Build out your pitch framework for Platinum and Diamond" data-default="0" aria-labelledby="t-session-5-pitch"><span class="sh-n">11</span><label class="sh-title" id="t-session-5-pitch" for="check-session-5-pitch">Session 5, Nov 8: Build out your pitch framework for Platinum and Diamond</label><span class="sh-badge due" data-due data-date="2026-11-08" data-text="Sun Nov 8">Due Sun Nov 8</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Practice. Put it in your own words, but keep the main idea from each pillar. Whatever you revise, keep it short, brief and crisp. Feel free to use AI to tighten it so a fifth grader could understand it.</dd></div><div class="sh-row"><dt>Where</dt><dd>Coaching Doc</dd></div></dl><div class="sh-open"><a href="/portal/docs/tyron-warne/coaching-doc/#box-pitch-framework">Write it in your Coaching Doc <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="sh-send">Send it to me with the box at the bottom of this page.</p></div>
+</article>
+<article class="sh-card" data-card id="item-weekly-numbers">
+<div class="sh-head"><input type="checkbox" class="chk" id="check-weekly-numbers" data-check="weekly-numbers" data-label="12. Your weekly numbers" data-default="0" aria-labelledby="t-weekly-numbers"><span class="sh-n">12</span><label class="sh-title" id="t-weekly-numbers" for="check-weekly-numbers">Your weekly numbers</label><span class="sh-badge open" data-due>Every week</span><span class="sh-badge done" data-pill hidden>Done</span></div>
+<div class="sh-body"><dl><div class="sh-row"><dt>What to do</dt><dd>Calls taken, show rate, close rate, cash collected, and the skill you're working on.</dd></div><div class="sh-row"><dt>Where</dt><dd>Check-in and Numbers</dd></div></dl><div class="sh-open"><a href="/portal/checkin/#numbers">Open Check-in and Numbers <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</article>
+</div>
+<p><strong>Next session: Tue, Dec 22.</strong> Bring your questions, and anything that wasn't clear.</p>
+<div class="answer feedback"><label for="box-your-feedback">Your feedback, or a note for Justin</label><textarea id="box-your-feedback" data-box="your-feedback" data-label="Your feedback" rows="5" placeholder="Write here"></textarea><p class="saved" aria-live="polite"></p></div>
+<div class="attach"><p class="lab">Send a file or a link</p><p class="hint">A call recording, your notes or anything else. It goes to Justin when you press Submit.</p>
+<label for="cc-attach-link">Link (Google Doc, Drive or Loom)</label><input type="url" id="cc-attach-link" data-attach-link placeholder="https://">
+<label for="cc-attach-file">File (PDF, Word, image. Up to 4 MB)</label><input type="file" id="cc-attach-file" data-attach-file accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.gif,.webp"></div>
+<p class="save-note">Your ticks and answers save to your account as you go. Press Submit to Justin when you want me to look at them.</p>
+<p class="doc-status" id="cc-doc-status" role="status" aria-live="polite"></p>
+<div class="submit-row">
+<button class="btn" type="button" data-submit>Submit to Justin <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="submit-msg" id="submit-msg" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</div></main>
+</body>
+</html>
