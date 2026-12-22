@@ -177,9 +177,17 @@
   function shChecks(d) { return ((d.docs || {})["start-here"] || {}).checks || {}; }
   function isDone(it, d) { var c = shChecks(d); return it.id in c ? !!c[it.id] : !!it.fixed; }
   function shProgress(cl, d) { var n = cl.checklist.filter(function (it) { return isDone(it, d); }).length; return { n: n, t: cl.checklist.length, pct: cl.checklist.length ? Math.round((n / cl.checklist.length) * 100) : 0 }; }
+  // For clients with groupPastDue: due today, then the rest of this week, then still open from before, then later.
+  function weekStart() { var t = new Date(todayET() + "T12:00:00Z"); return new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10); }
+  function dueRank(it) {
+    if (!it.due) return 3;
+    var mon = weekStart(), next = new Date(Date.parse(mon + "T12:00:00Z") + 7 * 86400000).toISOString().slice(0, 10);
+    return it.due === todayET() ? 0 : it.due < mon ? 2 : it.due < next ? 1 : 3;
+  }
+  function sessionToday(cl) { return cl && cl.session && cl.session.date === todayET() ? cl.session : null; }
   function upNext(cl, d, k) {
     return cl.checklist.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) { return !isDone(x.it, d); })
-      .sort(function (a, b) { return ((a.it.due || "9999") + String(a.i).padStart(3, "0")) < ((b.it.due || "9999") + String(b.i).padStart(3, "0")) ? -1 : 1; })
+      .sort(function (a, b) { var g = cl.groupPastDue ? dueRank(a.it) - dueRank(b.it) : 0; if (g) return g; return ((a.it.due || "9999") + String(a.i).padStart(3, "0")) < ((b.it.due || "9999") + String(b.i).padStart(3, "0")) ? -1 : 1; })
       .slice(0, k || 3);
   }
   function startHref(cl) { return "/portal/docs/" + cl.folder + "/start-here/"; }
@@ -269,6 +277,22 @@
   }
   function grid(list, cl, d, one) { return '<div class="docgrid' + (one ? " one" : "") + '">' + list.map(function (x) { return docCard(x, cl, d); }).join("") + "</div>"; }
 
+  // Home: the card for today's session at the top, and "Where everything lives" at the bottom. Only for clients who have them set.
+  function homeExtras(cl) {
+    var home = $(".homegrid"), s = sessionToday(cl), old = $("#cc-h-session");
+    if (old) old.parentNode.removeChild(old);
+    if (s) {
+      var links = s.line.filter(function (x) { return typeof x !== "string"; });
+      home.insertAdjacentHTML("beforebegin", '<section class="card session-card" id="cc-h-session"><h2>' + esc(s.title) + "</h2><p>" +
+        s.line.map(function (x) { return typeof x === "string" ? esc(x) : '<a href="' + esc(linkTo(x[1], cl, x[0])) + '">' + esc(x[0]) + "</a>"; }).join("") + '</p><div class="sc-btns">' +
+        links.map(function (x, i) { return '<a class="btn btn-sm' + (i ? " sc-second" : "") + '" href="' + esc(linkTo(x[1], cl, x[0])) + '">Open ' + esc(x[0]) + "</a>"; }).join("") + "</div></section>");
+    }
+    if (cl && cl.guide && !$("#cc-h-guide")) {
+      home.insertAdjacentHTML("afterend", '<section class="card" id="cc-h-guide"><h2 class="guide-h">Where everything lives</h2><ul class="guide">' +
+        cl.guide.map(function (g) { return '<li><a href="' + esc(linkTo(g[1], cl, g[0])) + '">' + esc(g[0]) + "</a><span>" + esc(g[2]) + "</span></li>"; }).join("") + "</ul></section>");
+    }
+  }
+
   if (type === "dashboard") {
     client(function draw(d, week, r) {
       var cl = r && r.client || draw.cl; draw.cl = cl;
@@ -276,6 +300,7 @@
       var h = $("#cc-hello"); if (h && name) h.textContent = "Welcome back, " + name.split(" ")[0];
       var nc = d.nextCall && (d.nextCall.at || d.nextCall.link) ? d.nextCall : (cl && cl.nextCall);
       if (nc && (nc.at || nc.link)) { $("#cc-h-next").hidden = false; $("#cc-h-nextbody").innerHTML = nextCallHtml2(nc); }
+      homeExtras(cl);
       var acts = d.actions.filter(function (a) { return !a.done; });
       if (cl) {
         var p = shProgress(cl, d);
@@ -293,7 +318,7 @@
       bindTicks($("#cc-h-due"), cl, d, function (nd) { draw(nd, week, { client: cl, name: name }); });
       // Latest from Justin: his updates, things he posted later, his replies and call review returns. The newest two.
       var news = [];
-      (cl && cl.updates || []).forEach(function (u) { news.push({ at: Date.parse(u.at), title: u.title, text: u.text, href: u.href }); });
+      (cl && cl.updates || []).forEach(function (u) { var later = u.until && todayET() > u.until; news.push({ at: Date.parse(u.at), title: later ? u.laterTitle : u.title, text: later ? u.laterText : u.text, href: u.href }); });
       allDocs(cl, d).filter(function (x) { return x.kind === "room"; }).forEach(function (x) { news.push({ at: x.at, title: x.title, text: x.text, href: x.href || ("/portal/" + ({ plan: "plan", offer: "offer", docs: "documents", calls: "calls" }[x.tab] || "documents") + "/") }); });
       d.room.forEach(function (x) { (x.replies || []).filter(function (rr) { return rr.from === "coach"; }).forEach(function (rr) { news.push({ at: rr.at, title: "Justin replied on " + x.title, text: rr.text, href: rr.link || (isPortalLink(x.link) ? x.link : "/portal/documents/") }); }); });
       d.calls.filter(function (c) { return c.review; }).forEach(function (c) { news.push({ at: c.review.at, title: "Your review is back: " + c.title, text: c.review.text.split("\n")[0], href: "/portal/calls/" }); });
@@ -304,6 +329,14 @@
         return '<a class="newrow" href="' + esc(linkTo(n.href || "/portal/", cl, n.title)) + '"><span class="nt"><span class="nd">' + esc(day(n.at)) + "</span><b>" + esc(n.title) + "</b>" + (n.text ? "<span>" + esc(n.text.length > 150 ? n.text.slice(0, 147) + "..." : n.text) + "</span>" : "") + "</span>" + ARROW + "</a>";
       }).join("");
     });
+  }
+
+  // On the day of a session, that session's page gets its own label right under Start Here.
+  function planPages(docs, cl, d) {
+    var s = sessionToday(cl), i = s ? docs.map(function (x) { return x.id; }).indexOf(s.doc) : -1;
+    if (i < 0) return grid(docs, cl, d);
+    return grid(docs.slice(0, i), cl, d, true) + '<h3 class="plan-label">For today\'s session</h3>' + grid([docs[i]], cl, d, true) +
+      (docs.length > i + 1 ? '<h3 class="plan-label">Your coaching pages</h3>' + grid(docs.slice(i + 1), cl, d) : "");
   }
 
   if (type === "plan") {
@@ -331,7 +364,7 @@
           w.items.map(function (x) { return dueRow(x.it, x.i + 1, cl, d, { what: true, all: true }); }).join("") + "</section>";
       }).join("");
       box.innerHTML = '<section class="card hero-card"><div class="hero-top"><div><p class="eyebrow">Start Here</p><p class="big">' + p.n + " of " + p.t + ' done</p></div><a class="btn" href="' + esc(asLink(startHref(cl))) + '">Open Start Here ' + ARROW + '</a></div><div class="bar bar-lg"><i style="width:' + p.pct + '%"></i></div></section>' +
-        '<h2 class="sect">Your plan pages</h2>' + grid(planDocs, cl, d) +
+        '<h2 class="sect">Your plan pages</h2>' + planPages(planDocs, cl, d) +
         '<h2 class="sect">Your action items, week by week</h2><div class="card roadmap">' + roadmap + "</div>" +
         (acts.length ? '<h2 class="sect">Also from Justin</h2><div class="card">' + acts.map(actionRow).join("") + "</div>" : "");
       bindTicks(box, cl, d, function (nd) { draw(nd, week, { client: cl }); });

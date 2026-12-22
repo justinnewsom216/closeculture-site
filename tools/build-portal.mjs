@@ -139,7 +139,7 @@ const head = (title, active = "") => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5f62f9cf">
-<link rel="stylesheet" href="/assets/portal.css?v=7">
+<link rel="stylesheet" href="/assets/portal.css?v=8">
 <link rel="stylesheet" href="/assets/portal-shell.css?v=5">
 </head>
 <body class="pbody">
@@ -157,7 +157,7 @@ const foot = (pageData) => `</main>
 <footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
 <script>window.CC=${JSON.stringify({ courses: COURSE_DATA, page: pageData || {} })};</script>
 <script src="/assets/portal.js?v=7"></script>
-<script src="/assets/portal-tools.js?v=8"></script>
+<script src="/assets/portal-tools.js?v=9"></script>
 </body>
 </html>`;
 
