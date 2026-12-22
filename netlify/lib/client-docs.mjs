@@ -29,6 +29,7 @@ export const CLIENT_DOCS = {
       { id: "start-here", tab: "plan", kind: "page", title: "Start Here", text: "Your checklist, in order. Your one list of what to do next.", href: B + "/start-here/", check: "start-here" },
       { id: "coaching-doc", tab: "plan", kind: "page", title: "Your Coaching Doc", text: "What we worked on, your focus, and the plan for our next session.", href: B + "/coaching-doc/", check: "coaching-doc" },
       { id: "training-plan", tab: "plan", kind: "page", title: "Your Training Plan", text: "Your practice items, pitch homework and offer assignment, with a box for each.", href: B + "/training-plan/", check: "training-plan-1-4" },
+      { id: "founder-audit-map", tab: "plan", kind: "page", title: "How to Think Like a Business Consultant", text: "The Founder Audit Map: how a founder's business fits together, and what to look for in it.", href: B + "/founder-audit-map/" },
       { id: "offer-build", tab: "offer", kind: "file", title: "Offer Build", text: "Your three offers: who they're for, what's in them, and how pricing works.", pdf: F + "/offer-build.pdf", word: F + "/offer-build.docx", check: "offer-build-deck" },
       { id: "pitch-deck", tab: "offer", kind: "file", title: "Pitch Deck", text: "The deck in your brand. It follows discovery, and the script sets the order.", pdf: F + "/pitch-deck.pdf", check: "offer-build-deck" },
       { id: "pitch-section-guide", tab: "offer", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
@@ -49,6 +50,7 @@ export const CLIENT_DOCS = {
       { slug: "call-review-2026-12-07-creator-pathway", title: "Call review: Creator Pathway", tab: "calls" },
       { slug: "call-review-2026-12-14-giulia", title: "Call review: Giulia", tab: "calls" },
       { slug: "training-plan", title: "Your Training Plan", tab: "plan" },
+      { slug: "founder-audit-map", title: "How to Think Like a Business Consultant", tab: "plan" },
       { slug: "pitch-section-guide", title: "Pitch Section Guide", tab: "offer" },
     ],
     // Start Here. due: the date it's due (ET) for sorting and "Due this week". dueText: what she reads.
