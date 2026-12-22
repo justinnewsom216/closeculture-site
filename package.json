@@ -8,6 +8,6 @@
     "node-html-parser": "^6.1.13"
   },
   "scripts": {
-    "build": "node tools/build-portal.mjs"
+    "build": "node tools/build-portal.mjs && node tools/build-client-docs.mjs"
   }
 }
