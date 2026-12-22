@@ -70,7 +70,7 @@ export default async (req) => {
       if (up.error) return bad(up.error);
       if (link || up.file) d.docs[st.slug].sent = (prev.sent || []).concat([{ at, link, file: up.file }]).slice(-50);
       const title = clean(b.title, LIMITS.title) || st.slug;
-      note = ["sent their work on " + title, [link ? "Link: " + link : "", up.file ? "File: " + up.file.name + " (open it from their admin page)" : "", clean(b.summary, 8000)].filter(Boolean).join("\n\n")];
+      note = ["sent their work on " + title, [link ? "Link: " + link : "", up.file ? "File: " + up.file.name + " (open it from their admin page)" : "", clean(b.summary, 90000)].filter(Boolean).join("\n\n")];
       break;
     }
     case "checkin": {

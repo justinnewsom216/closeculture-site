@@ -157,7 +157,7 @@ const foot = (pageData) => `</main>
 <footer class="pfoot"><div class="wrap"><p id="cc-licensed">Private coaching portal. Please don't share your login.</p></div></footer>
 <script>window.CC=${JSON.stringify({ courses: COURSE_DATA, page: pageData || {} })};</script>
 <script src="/assets/portal.js?v=7"></script>
-<script src="/assets/portal-tools.js?v=9"></script>
+<script src="/assets/portal-tools.js?v=10"></script>
 </body>
 </html>`;
 

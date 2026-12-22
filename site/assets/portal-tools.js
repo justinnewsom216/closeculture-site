@@ -333,10 +333,11 @@
 
   // On the day of a session, that session's page gets its own label right under Start Here.
   function planPages(docs, cl, d) {
-    var s = sessionToday(cl), i = s ? docs.map(function (x) { return x.id; }).indexOf(s.doc) : -1;
-    if (i < 0) return grid(docs, cl, d);
-    return grid(docs.slice(0, i), cl, d, true) + '<h3 class="plan-label">For today\'s session</h3>' + grid([docs[i]], cl, d, true) +
-      (docs.length > i + 1 ? '<h3 class="plan-label">Your coaching pages</h3>' + grid(docs.slice(i + 1), cl, d) : "");
+    var s = sessionToday(cl), isStart = function (x) { return x.id === "start-here"; }, isToday = function (x) { return !!s && s.docs.indexOf(x.id) >= 0; };
+    var today = docs.filter(isToday), rest = docs.filter(function (x) { return !isToday(x) && !isStart(x); });
+    if (!today.length) return grid(docs, cl, d);
+    return grid(docs.filter(isStart), cl, d, true) + '<h3 class="plan-label">For today\'s session</h3>' + grid(today, cl, d, today.length < 2) +
+      (rest.length ? '<h3 class="plan-label">Your coaching pages</h3>' + grid(rest, cl, d) : "");
   }
 
   if (type === "plan") {

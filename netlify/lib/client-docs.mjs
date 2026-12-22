@@ -21,7 +21,7 @@ export const CLIENT_DOCS = {
     nextCall: { at: "2026-12-22T22:00:00.000Z", link: "https://meet.google.com/zjy-uykg-avk", note: "Weekly, Tuesdays 5:00 to 6:00 PM ET" },
     // The card at the top of Home, and the "For today's session" label on My Plan. Both show only on this date (ET).
     session: {
-      date: "2026-12-22", title: "Today's session: Tue Dec 22, 5:00 PM ET", doc: "founder-audit-map",
+      date: "2026-12-22", title: "Today's session: Tue Dec 22, 5:00 PM ET", docs: ["founder-audit-map", "audit-pitch-worksheet"],
       line: ["Start with ", ["How to Think Like a Business Consultant", B + "/founder-audit-map/"], ", then your ", ["Pitch Section Guide", B + "/pitch-section-guide/"], "."],
     },
     // Home, below the action items: what each place in the portal holds.
@@ -45,6 +45,7 @@ export const CLIENT_DOCS = {
     docs: [
       { id: "start-here", tab: "plan", kind: "page", title: "Start Here", text: "Your checklist, in order. Your one list of what to do next.", href: B + "/start-here/", check: "start-here" },
       { id: "founder-audit-map", tab: "plan", kind: "page", title: "How to Think Like a Business Consultant", text: "The Founder Audit Map: how a founder's business fits together, and what to look for in it.", href: B + "/founder-audit-map/", check: "founder-audit-map" },
+      { id: "audit-pitch-worksheet", tab: "plan", kind: "page", title: "Dialing In Your Audit, Operator Standard, and Pitch", text: "Your worksheet: six sections with a box for each question. Your answers save as you type.", href: B + "/audit-pitch-worksheet/" },
       { id: "coaching-doc", tab: "plan", kind: "page", title: "Your Coaching Doc", text: "What we worked on, your focus, and the plan for our next session.", href: B + "/coaching-doc/", check: "coaching-doc" },
       { id: "training-plan", tab: "plan", kind: "page", title: "Your Training Plan", text: "Your practice items, pitch homework and offer assignment, with a box for each.", href: B + "/training-plan/", check: "training-plan-1-4" },
       { id: "offer-build", tab: "offer", kind: "file", title: "Offer Build", text: "Your three offers: who they're for, what's in them, and how pricing works.", pdf: F + "/offer-build.pdf", word: F + "/offer-build.docx", check: "offer-build-deck" },
@@ -66,6 +67,7 @@ export const CLIENT_DOCS = {
       { slug: "coaching-doc", title: "Your Coaching Doc", tab: "plan" },
       { slug: "training-plan", title: "Your Training Plan", tab: "plan" },
       { slug: "founder-audit-map", title: "How to Think Like a Business Consultant", tab: "plan" },
+      { slug: "audit-pitch-worksheet", title: "Your Audit and Pitch Worksheet", tab: "plan" },
       { slug: "pitch-section-guide", title: "Pitch Section Guide", tab: "offer" },
       { slug: "call-review-2026-12-07-creator-pathway", title: "Call review: Creator Pathway", tab: "calls" },
       { slug: "call-review-2026-12-14-giulia", title: "Call review: Giulia", tab: "calls" },
