@@ -110,7 +110,7 @@ function startHere(folder, c) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-${BASE_CSS}${CSS}</style>
+${BASE_CSS}${CSS}${c.groupPastDue ? ".sh-group{margin:18px 0 0 !important}\n.sh-group:first-child{margin-top:0 !important}\n" : ""}</style>
 </head>
 <body data-page="${folder}:start-here" data-version="client">
 <!-- Written by tools/build-client-docs.mjs from netlify/lib/client-docs.mjs. Edit the list there, not here. -->
@@ -136,7 +136,7 @@ ${sh.introHtml || ""}<p class="sh-intro">Hi ${esc(first)}. Everything you have i
 </ul>
 </details>
 <h2>Your checklist, in order</h2>
-<div class="sh-list">
+<div class="sh-list"${c.groupPastDue ? " data-group-past" : ""}>
 ${cards}
 </div>
 ${sh.keyIdea === undefined ? DEFAULT_KEY : sh.keyIdea}<p><strong>Next session: ${esc(next.replace(/, \d{4}$/, ""))}.</strong> Bring your questions, and anything that wasn't clear.</p>

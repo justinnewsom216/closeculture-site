@@ -103,6 +103,27 @@
     var b = p.querySelector("i"); if (b) b.style.width = pct + "%";
   }
 
+  // Start Here, for clients with it turned on: this week's items first, then what's still open from before, then later, then done.
+  // Runs when the page loads, so a card never moves while it's being ticked.
+  function groupPastDue() {
+    var list = $("[data-group-past]"); if (!list) return;
+    var t = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }) + "T12:00:00Z");
+    var mon = t.getTime() - ((t.getUTCDay() + 6) % 7) * 86400000, iso = function (ms) { return new Date(ms).toISOString().slice(0, 10); };
+    var g = { top: [], now: [], past: [], later: [], done: [] }, older = false;
+    $$("[data-card]", list).forEach(function (card) {
+      var c = card.querySelector("[data-check]"), dd = card.querySelector("[data-date]"), due = dd ? dd.getAttribute("data-date") : "";
+      if (c.getAttribute("data-default") === "1") return g.top.push(card);
+      if (due && due < iso(mon)) { if (c.checked) return g.done.push(card); if (due < iso(mon - 7 * 86400000)) older = true; return g.past.push(card); }
+      (due && due < iso(mon + 7 * 86400000) ? g.now : g.later).push(card);
+    });
+    $$(".sh-group", list).forEach(function (h) { h.parentNode.removeChild(h); });
+    [["top", ""], ["now", "This week"], ["past", older ? "Still open from earlier" : "Still open from last week"], ["later", "Coming up"], ["done", "Done"]].forEach(function (x) {
+      if (!g[x[0]].length) return;
+      if (x[1]) { var h = document.createElement("h3"); h.className = "sh-group"; h.textContent = x[1]; list.appendChild(h); }
+      g[x[0]].forEach(function (card) { list.appendChild(card); });
+    });
+  }
+
   checks.forEach(function (el) { el.addEventListener("change", function () { paintProgress(); save(); }); });
   boxes.forEach(function (el) { el.addEventListener("input", function () { boxStatus(el, ""); save(el); }); });
 
@@ -156,6 +177,7 @@
         else status("Your ticks and answers save to your account as you go.");
       } else if (!AS) status("Your ticks and answers save to your account as you go.");
       else status("Showing their saved ticks and answers.");
+      groupPastDue();
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     });
   paintProgress();

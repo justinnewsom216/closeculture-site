@@ -4,7 +4,7 @@
 import { shellHeader, pageNav } from "./portal-shell.mjs";
 import { CLIENT_DOCS } from "./client-docs.mjs";
 
-const V = "5";
+const V = "6";
 
 export function docContext(path) {
   const parts = String(path || "").toLowerCase().split("/").filter(Boolean); // portal, docs, folder, slug
