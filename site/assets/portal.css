@@ -378,3 +378,4 @@ details.arow[open]>summary{border-bottom:1px solid #E2DED6}
 .guide li:first-child{border-top:0}
 .plan-label{margin:20px 0 10px;font-size:18px;font-weight:800;color:#A84A10}
 @media(max-width:640px){.guide li{grid-template-columns:1fr}.sc-btns .btn{width:100%}}
+#cc-h-script{margin-top:16px}
