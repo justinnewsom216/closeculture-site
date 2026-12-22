@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Think Like a Business Consultant | Close Culture Coaching</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Close Culture doc page. Tokens and styles taken from closeculture.io site.css and the portal's portal.css. */
+:root{
+  --bg:#FAFAF8; --panel:#F3F1EC; --sand:#EFECE6; --line:#E2DED6; --line2:#D6D1C7;
+  --ink:#0B0B0B; --ink2:#3A3A3A; --muted:#5A5A5A; --soft:#6B6B6B;
+  --orange:#C76B2B; --orange-hover:#D9803F; --deep:#A84A10; --black:#0B0B0B;
+  --say-bg:#FFF7F0; --note-bg:#FFF4EA; --note-line:#F1C9A6; --note-ink:#6b3410;
+  --ok:#2e7d4f; --ok-bg:#EAF6EE; --warn-bg:#FFF0E3;
+  --radius:18px; --max:900px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:#1A1A1A;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:var(--deep)}
+a:hover{color:#8A3C0C}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* header, same as the site */
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;height:auto}
+.brand span{font-weight:800;letter-spacing:.16em;font-size:18px;white-space:nowrap}
+.brand b{color:var(--deep);font-weight:800}
+.head-tag{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* title band, same as the portal lesson band */
+.band{background:var(--black);color:#fff}
+.band .wrap{padding-top:48px;padding-bottom:48px}
+.band .eyebrow{margin:0 0 14px;color:var(--orange);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.band h1{color:#fff;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+.band h1 em{font-style:normal;color:var(--orange)}
+.band .sub{color:#C9C9C9;font-size:18px;margin:0;max-width:640px}
+.band .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:#C9C9C9;font-size:15px;font-weight:600}
+.band .meta b{color:#fff;font-weight:700}
+.band .justin-flag{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--orange);color:#050505}
+
+main{padding:36px 0 72px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px 44px}
+
+/* type */
+.eyebrow{margin:0 0 10px;color:var(--deep);font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.doc h2{margin:52px 0 18px;padding-top:32px;border-top:1px solid var(--line);font-size:clamp(28px,3.2vw,34px);line-height:1.15;font-weight:800;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.doc h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.doc h3{margin:34px 0 12px;font-size:23px;line-height:1.3;font-weight:800;color:var(--deep)}
+.doc h4{margin:22px 0 8px;font-size:18px;line-height:1.35;font-weight:800}
+.doc p{margin:0 0 16px;color:#1A1A1A}
+.doc p>strong:only-child{display:inline-block;margin-top:6px;font-size:19px;font-weight:800;color:var(--deep);letter-spacing:-.005em}
+.doc h2+p>strong:only-child,.doc h3+p>strong:only-child{margin-top:0}
+.doc strong{color:var(--ink);font-weight:700}
+.doc li strong{color:#050505;font-weight:700}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.doc ul,.doc ol{margin:0 0 18px;padding-left:26px;color:#1A1A1A}
+.doc li{margin:0 0 11px;padding-left:6px}
+.doc li::marker{color:var(--orange);font-weight:800;font-size:1.2em}
+.doc ol>li::marker{font-size:1em}
+.doc li>ul,.doc li>ol{margin:8px 0 4px}
+.lead{font-size:18px}
+
+/* callouts */
+.callout{margin:20px 0;padding:18px 22px;border-radius:14px;background:var(--panel)}
+.callout .eyebrow{margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout.key-idea{background:var(--sand)}
+.callout.try-it{background:#fff;border:1.5px solid var(--line2)}
+.callout.check-yourself{background:#fff;border:1.5px solid var(--orange)}
+.callout.say-it{background:var(--say-bg);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;color:var(--ink)}
+.callout.say-it p{color:var(--ink);font-weight:600}
+.callout p,.callout li{color:#1A1A1A}
+.callout p strong{font-weight:800}
+.callout.stop-point{background:var(--black);color:#F5F5F5}
+.callout.stop-point .eyebrow{color:var(--orange)}
+.callout.stop-point p,.callout.stop-point li,.callout.stop-point strong{color:#F5F5F5}
+
+/* status tags */
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--muted);vertical-align:middle;white-space:nowrap}
+.tag.confirm{background:var(--warn-bg);color:var(--deep)}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
+.tag.draft{background:var(--sand);color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg);vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#1A1A1A}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.scoring td{min-width:84px;height:46px}
+.scoring td:first-child{min-width:220px}
+.scoring th:not(:first-child){white-space:nowrap}
+.scoring td:not(:first-child){background:#FCFBF9;border-left:1px solid var(--line)}
+.scoring th:not(:first-child){border-left:1px solid var(--line);text-align:center}
+.scoring-note{margin:-10px 0 20px;font-size:14px;color:var(--soft)}
+
+
+/* checkboxes */
+.checklist{list-style:none;padding-left:0}
+.doc ul.checklist>li{padding-left:0}
+.doc li.check-li::marker{content:""}
+.check-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.chk{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--line2);border-radius:7px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.chk:hover{border-color:var(--orange)}
+.chk:focus-visible{outline:3px solid rgba(199,107,43,.35);outline-offset:2px}
+.chk:checked{background:var(--orange);border-color:var(--orange)}
+.chk:checked::after{content:"";width:6px;height:12px;border:solid #050505;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check-text{flex:1}
+.checklist .chk:checked+.check-text{color:var(--soft)}
+.check-cell{width:56px;text-align:center;padding-left:14px;padding-right:6px}
+.check-cell .check-row{justify-content:center}
+.checktable td:nth-child(2){color:var(--ink);font-weight:600}
+.checktable td:first-child{font-weight:400}
+.check-row-tr:has(.chk:checked) td:nth-child(2){color:var(--ink2)}
+
+/* justin only */
+.justin-only{margin:36px 0 0;padding:24px 26px;border:2px dashed var(--orange);border-radius:16px;background:var(--note-bg)}
+.justin-only h2{margin-top:0;padding-top:0;border-top:0;color:var(--note-ink)}
+.justin-only .eyebrow{color:var(--note-ink)}
+
+/* answer boxes */
+.answer{margin:22px 0;padding:20px 22px;background:var(--bg);border:1.5px solid var(--line2);border-radius:14px}
+.answer label{display:block;font-weight:800;font-size:18px;color:var(--ink);margin:0 0 4px;letter-spacing:-.005em}
+.answer .hint{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.answer textarea{display:block;width:100%;min-height:110px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:10px;resize:vertical}
+.answer textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(199,107,43,.18)}
+.answer .saved{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:var(--ok)}
+.feedback{background:var(--say-bg);border-color:var(--note-line)}
+.save-note{margin:28px 0 0;padding:14px 16px;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink);border-radius:12px;font-size:16px}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#050505;font:inherit;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 26px;font-size:18px;min-height:48px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--orange-hover);color:#050505}
+.btn .arrow{width:18px;height:18px}
+.submit-msg{margin:0;font-size:15px;font-weight:700;color:var(--ink2)}
+.submit-msg.ok{color:var(--ok)}
+.submit-msg.bad{color:#b3412b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.answers-sent .answer textarea{background:var(--bg)}
+
+.pfoot{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+.pfoot p{margin:0}
+
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .doc h2{font-size:28px}
+  .doc h3{font-size:22px}
+  .doc p>strong:only-child{font-size:19px}
+  .wrap{padding:0 16px}
+  .brand span{font-size:15px}
+  .head-tag{display:none}
+  .band .wrap{padding-top:34px;padding-bottom:34px}
+  main{padding:20px 0 48px}
+  .doc{padding:24px 18px;border-radius:16px}
+  .doc h2{margin-top:40px;padding-top:26px}
+  .answer,.callout{padding:16px}
+  th,td{padding:10px}
+  .btn{width:100%}
+  .scoring{font-size:14px}
+  .scoring td,.scoring th{padding:8px 6px}
+  .scoring td{min-width:0}
+  .scoring td:first-child{min-width:0}
+  table{font-size:14px}
+}
+
+@media print{
+  body{background:#fff;font-size:12pt}
+  .site-header,.pfoot,.submit-row,.saved{display:none !important}
+  .band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:20px 0}
+  .doc{border:0;padding:0}
+  .callout,.justin-only,.answer,.tag,.tablewrap,th,.scoring td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc h2,.doc h3{break-after:avoid}
+  .callout,.answer,.justin-only,tr{break-inside:avoid}
+  .tablewrap{overflow:visible}
+  .answer textarea{border:1px solid var(--line2)}
+  a{color:inherit;text-decoration:none}
+}
+.doc-status{margin:18px 0 0;font-size:14px;font-weight:600;color:#6B6B6B}
+.doc-status.bad{color:#b3412b}
+.btn:disabled{opacity:.55;cursor:default}
+.chk:disabled{cursor:default}
+/* Founder Audit Map: the diagrams on this page */
+.fm-i{width:22px;height:22px;display:block}
+.fm-num{display:flex;align-items:center;gap:12px}
+.doc h2 .fm-count{display:block;margin:0 0 10px;font-size:14px;line-height:1.3;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.fm-arrow{display:flex;align-items:center;justify-content:center;color:var(--orange)}
+.fm-n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:800;line-height:1}
+.fm-label{margin:0 0 10px !important;font-size:14px;font-weight:800;color:var(--muted) !important}
+
+.fm-flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:stretch}
+.fm-node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:14px 8px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;letter-spacing:.03em;text-align:center;line-height:1.25}
+.fm-node .fm-n{background:#fff;color:var(--ink);width:26px;height:26px;font-size:14px}
+.doc .fm-label2{margin-top:26px !important}
+.fm-back .fm-node{min-height:70px;background:var(--orange);color:#050505}
+.fm-skip{grid-column:span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 6px;color:var(--orange)}
+.fm-skip span{padding:5px 14px;border:1.5px dashed var(--line2);border-radius:999px;background:var(--bg);color:var(--soft);font-size:14px;font-weight:700}
+.fm-long{display:flex;align-items:center;width:100%}
+.fm-long::after{content:"";flex:1;height:3px;border-radius:3px;background:var(--orange)}
+.fm-long .fm-i{flex:none;margin-right:-12px}
+.fm-back .fm-i{transform:rotate(180deg)}
+.fm-note{margin:20px 0 26px;padding:18px 22px;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;background:var(--say-bg)}
+.fm-note p{margin:0;font-weight:600;color:var(--ink)}
+
+.fm-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fm-card{padding:20px 18px;border-radius:16px;background:var(--panel);min-width:0}
+.fm-card h3{margin:0 0 12px;font-size:18px;line-height:1.3;color:var(--ink)}
+.fm-card p{margin:0 0 12px;font-size:16px;line-height:1.55}
+.fm-card p:last-child{margin-bottom:0}
+.fm-card.fm-list{border-top:4px solid var(--orange);border-radius:0 0 16px 16px}
+.fm-card ul{margin:0;padding:0;list-style:none}
+.fm-card li{margin:0;padding:8px 0;border-top:1px solid var(--line2);font-size:15px;line-height:1.4}
+.fm-card li:first-child{border-top:0;padding-top:0}
+
+.fm-drivers{margin:0 0 18px;padding:24px 22px;border-radius:16px;background:var(--black)}
+.doc .fm-drivers>p{margin:0 0 18px;color:#F5F5F5;font-weight:600}
+.fm-drow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr}
+.fm-d{padding:14px;border:1.5px solid #3A3A3A;border-radius:12px;text-align:center}
+.fm-d b{display:block;color:var(--orange-hover);font-size:19px;font-weight:900;letter-spacing:.06em}
+.fm-d span{display:block;margin-top:4px;color:#DADADA;font-size:15px;line-height:1.4}
+.fm-scs{display:flex;flex-direction:column}
+.fm-scs h3{display:flex;align-items:center;gap:10px}
+.fm-goal{margin-top:auto !important;padding-top:12px;border-top:1px solid var(--line2)}
+
+.fm-six{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm-six .fm-card{display:flex;gap:14px}
+.fm-six h3{margin-bottom:6px}
+.fm-roots{margin-top:14px;padding:22px;border-radius:16px;background:var(--black)}
+.doc .fm-roots>p{margin:0 0 14px;color:#fff;font-weight:800;font-size:18px}
+.fm-roots ol{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin:0;padding:0;list-style:none}
+.fm-roots li{display:flex;align-items:center;gap:12px;margin:0;padding:0;color:#F5F5F5;font-size:16px;line-height:1.4}
+.fm-roots .fm-n{background:var(--orange);color:#050505}
+
+.fm-ladder{margin:0 !important;padding:0 !important;list-style:none}
+.fm-ladder li{display:flex;gap:14px;margin:0 0 10px;padding:16px 18px;border-radius:14px;background:var(--panel)}
+.fm-ladder li:nth-child(1){width:68%}.fm-ladder li:nth-child(2){width:76%}.fm-ladder li:nth-child(3){width:84%}.fm-ladder li:nth-child(4){width:92%}
+.fm-ladder h3{margin:2px 0 4px;font-size:18px;color:var(--ink)}
+.fm-ladder p{margin:0;font-size:16px;line-height:1.5}
+.fm-ladder .fm-top{margin-bottom:0;padding:22px 20px;background:var(--say-bg);border:2px solid var(--orange)}
+.fm-top .fm-n{background:var(--orange);color:#050505}
+
+.fm-moves{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr}
+.fm-moves .fm-card h3{display:flex;align-items:center;gap:10px;color:var(--deep)}
+
+.fm-rule{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--orange);border-radius:18px;overflow:hidden}
+.fm-rule>div{padding:24px 22px}
+.fm-rule h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:20px;color:var(--ink)}
+.fm-rule p{margin:0}
+.fm-yes{background:var(--say-bg)}.fm-yes .fm-i{color:var(--deep)}
+.fm-no{background:var(--black)}
+.doc .fm-no h3,.doc .fm-no p{color:#F5F5F5}.fm-no .fm-i{color:var(--orange)}
+.fm-end{margin-top:44px}
+
+@media (max-width:700px){
+  .fm-flow,.fm-drow,.fm-moves,.fm-3,.fm-six,.fm-roots ol,.fm-rule{grid-template-columns:1fr}
+  .fm-arrow{height:34px}
+  .fm-arrow .fm-i{transform:rotate(90deg)}
+  .fm-node{flex-direction:row;min-height:60px;gap:12px}
+  .fm-back{display:flex;flex-direction:column-reverse;align-items:stretch}
+  .fm-back .fm-node{min-height:56px}
+  .fm-back .fm-arrow .fm-i{transform:rotate(90deg)}
+  .fm-skip{flex-direction:column;padding:8px 0;gap:6px}
+  .fm-long{width:auto}
+  .fm-long::after{display:none}
+  .fm-long .fm-i{margin:0;transform:rotate(90deg)}
+  .fm-ladder li:nth-child(n){width:100%}
+  .fm-goal{margin-top:0 !important}
+}
+@media print{.fm-node,.fm-card,.fm-drivers,.fm-roots,.fm-ladder li,.fm-rule>div,.fm-note,.fm-n,.fm-skip span{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}}
+</style>
+</head>
+<body data-page="brittany-marroquin:founder-audit-map" data-version="client">
+<div class="band"><div class="wrap">
+<p class="eyebrow">The Founder Audit Map</p>
+<h1>How to Think Like a Business <em>Consultant</em></h1>
+<div class="meta"><span>For: <b>Brittany Marroquin</b></span><span>Date: <b>December 22, 2026</b></span></div>
+</div></div>
+
+<main><div class="wrap">
+
+<div class="doc">
+<div class="doc-form" id="answers-form">
+<h2><span class="fm-count">1 of 6</span>The High-Ticket Business Ecosystem</h2>
+<p class="fm-label">How the business runs</p>
+<div class="fm-flow"><div class="fm-node"><span class="fm-n" aria-hidden="true">1</span><span>OFFER</span></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-node"><span class="fm-n" aria-hidden="true">2</span><span>MARKETING</span></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-node"><span class="fm-n" aria-hidden="true">3</span><span>SALES</span></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-node"><span class="fm-n" aria-hidden="true">4</span><span>FULFILLMENT / CS</span></div></div>
+<p class="fm-label fm-label2">How you work back through it</p>
+<div class="fm-flow fm-back" role="img" aria-label="Work backward: Fulfillment, then Sales, then Offer. Skip Marketing.">
+<div class="fm-node">OFFER</div><div class="fm-skip"><span>Marketing</span><div class="fm-long"><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div></div><div class="fm-node">SALES</div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-node">FULFILLMENT</div></div>
+<div class="fm-note"><p>You do not need to be a marketing or sales expert. You DO need to understand the Offer and reverse-engineer one step back into Sales, because Sales feeds Fulfillment.</p></div>
+<div class="fm-3"><div class="fm-card fm-list"><h3>OFFER</h3><ul><li>What they sell</li><li>Delivery model (DIY / Coaching-DWY / DFY)</li><li>Term</li><li>Offer #2</li><li>Origin story</li><li>Vision</li></ul></div><div class="fm-card fm-list"><h3>SALES</h3><ul><li>Current &amp; 30-90 day numbers</li><li>Booked appts</li><li>Show rate</li><li>Close rate</li><li>Deals done</li><li>Cash collected</li><li>Top objections</li><li>PIF vs. payment plans</li><li>30-day refund rate</li><li>Sales-to-CS handoff notes</li><li>Net client growth</li></ul></div><div class="fm-card fm-list"><h3>FULFILLMENT</h3><ul><li>Active clients</li><li>Term</li><li>Renewal rate</li><li>Upgrade rate</li><li>Churn/refund rate</li><li>Failed payments</li><li>Cash collected</li><li>Testimonials</li><li>Offer #2</li><li>Who handles deliverables vs. support</li></ul></div></div>
+
+<h2><span class="fm-count">2 of 6</span>The SCS Method + Money, Time, Freedom</h2>
+<div class="fm-drivers"><p>Every founder buys for three drivers in order:</p>
+<div class="fm-drow"><div class="fm-d"><b>MONEY</b><span>Fuel the business</span></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-d"><b>TIME</b><span>Buy back hours with systems</span></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-d"><b>FREEDOM</b><span>Scale safely without breaking reputation or life</span></div></div></div>
+<div class="fm-3"><div class="fm-card fm-scs"><h3><span class="fm-n" aria-hidden="true">1</span>STARTING</h3><p>No CS processes, systems, or hires yet.</p><p class="fm-goal"><b>Goal:</b> build the foundation right from zero (Pitch Version B).</p></div><div class="fm-card fm-scs"><h3><span class="fm-n" aria-hidden="true">2</span>CONSTRAINT</h3><p>Business is running, but broken CS processes cause refunds, churn, and founder fires.</p><p class="fm-goal"><b>Goal:</b> stop the leaks and dial in the team (Pitch Version A).</p></div><div class="fm-card fm-scs"><h3><span class="fm-n" aria-hidden="true">3</span>SCALE</h3><p>Process works, now growth is capped by capacity, lack of reporting, or no Offer #2 engine.</p><p class="fm-goal"><b>Goal:</b> systemize, report weekly, and hand off to a trained CS operator.</p></div></div>
+
+<h2><span class="fm-count">3 of 6</span>The 6 Core Systems of a Dialed-In CS Department</h2>
+<div class="fm-six"><div class="fm-card"><span class="fm-n" aria-hidden="true">1</span><div><h3>Sales-to-CS Handoff and 72&#8209;Hour Onboarding</h3><p>Fast first win, no buyer's remorse.</p></div></div><div class="fm-card"><span class="fm-n" aria-hidden="true">2</span><div><h3>Client Health and Silence Tracking</h3><p>Catch quiet clients before they cancel.</p></div></div><div class="fm-card"><span class="fm-n" aria-hidden="true">3</span><div><h3>Dedicated Support Cadence</h3><p>Keep founders and coaches out of reactive support.</p></div></div><div class="fm-card"><span class="fm-n" aria-hidden="true">4</span><div><h3>Saves, Refunds, and Failed&#8209;Payment Recovery</h3><p>Protect earned cash.</p></div></div><div class="fm-card"><span class="fm-n" aria-hidden="true">5</span><div><h3>Win Capture, Testimonials, and Offer #2 Renewals</h3><p>Turn wins into proof and back-end revenue.</p></div></div><div class="fm-card"><span class="fm-n" aria-hidden="true">6</span><div><h3>Capacity, Written SOPs, and Weekly CS Scorecard</h3><p>Scale without breaking.</p></div></div></div>
+<div class="fm-roots"><p>The 4 Root Causes When These Break:</p><ol><li><span class="fm-n" aria-hidden="true">1</span><span>No single owner</span></li><li><span class="fm-n" aria-hidden="true">2</span><span>Wrong person or overloaded capacity</span></li><li><span class="fm-n" aria-hidden="true">3</span><span>Sales and CS disconnected</span></li><li><span class="fm-n" aria-hidden="true">4</span><span>No weekly visibility or accountability</span></li></ol></div>
+
+<h2><span class="fm-count">4 of 6</span>The Back-End Role Map</h2>
+<ol class="fm-ladder"><li><span class="fm-n" aria-hidden="true">1</span><div><h3>Virtual Assistant (VA)</h3><p>Reactive task execution and admin.</p></div></li><li><span class="fm-n" aria-hidden="true">2</span><div><h3>Customer Support</h3><p>Reactive tickets, logins, billing, tech help.</p></div></li><li><span class="fm-n" aria-hidden="true">3</span><div><h3>Coach / Delivery Specialist</h3><p>Delivers the actual craft/service, not account health or saves.</p></div></li><li><span class="fm-n" aria-hidden="true">4</span><div><h3>Standard CS Rep</h3><p>Welcomes clients and checks in, but reactive and does not own revenue metrics.</p></div></li><li class="fm-top"><span class="fm-n" aria-hidden="true">5</span><div><h3>High-Level CS Manager / Operator</h3><p>Proactively protects revenue, tracks health, runs saves, recovers failed payments, captures proof, manages SOPs/capacity, and drives renewals and Offer #2.</p></div></li></ol>
+
+<h2><span class="fm-count">5 of 6</span>The 3-Beat Audit Move</h2>
+<div class="fm-moves"><div class="fm-card"><h3><span class="fm-n" aria-hidden="true">1</span>Step 1</h3><p>Expose the missing system with a question.</p></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-card"><h3><span class="fm-n" aria-hidden="true">2</span>Step 2</h3><p>Tie the gap to their Money, Time, or Freedom.</p></div><span class="fm-arrow "><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div class="fm-card"><h3><span class="fm-n" aria-hidden="true">3</span>Step 3</h3><p>Bank the win for your pitch (stack 3 to 5 wins from their own words).</p></div></div>
+
+<h2><span class="fm-count">6 of 6</span>The "Protect the Sauce" Pitch Rule</h2>
+<div class="fm-rule"><div class="fm-yes"><h3><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>Always share</h3><p>What gets built, the result it creates, the timeline, and the money and time commitment.</p></div>
+<div class="fm-no"><h3><svg class="fm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Never share</h3><p>How you build it. The internal systems, playbooks, and automations stay yours.</p></div></div>
+
+<div class="fm-end">
+<div class="answer feedback"><label for="box-feedback">Your feedback</label><p class="hint">Anything on this guide that was unclear, or anything you want to change.</p><textarea id="box-feedback" data-box="feedback" data-label="Your feedback" rows="5" placeholder="Write here"></textarea><p class="saved" aria-live="polite"></p></div>
+<p class="save-note">Your ticks and answers save to your account as you go, so they're here on your phone and your computer. Press Submit to Justin when you want me to look at them.</p>
+<div class="submit-row">
+<p class="doc-status" id="cc-doc-status" role="status" aria-live="polite"></p>
+<button class="btn" type="button" data-submit>Submit to Justin <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="submit-msg" id="submit-msg" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</div></div></main>
+
+</body>
+</html>
