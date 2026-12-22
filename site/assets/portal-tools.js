@@ -277,18 +277,28 @@
   }
   function grid(list, cl, d, one) { return '<div class="docgrid' + (one ? " one" : "") + '">' + list.map(function (x) { return docCard(x, cl, d); }).join("") + "</div>"; }
 
+  // Loom videos, same markup as netlify/lib/looms.mjs. A slot with no Loom link shows nothing.
+  function loomsHtml(list) {
+    var on = (list || []).map(function (x) { var m = String(x.url || "").trim().match(/^https:\/\/(?:www\.)?loom\.com\/(?:share|embed)\/(?:[\w-]*-)?([a-f0-9]{32})(?:[?#].*)?$/i); return m ? { title: x.title, src: "https://www.loom.com/embed/" + m[1] } : null; }).filter(Boolean);
+    return on.length ? '<section class="ccs-looms">' + on.map(function (x) { return '<div class="ccs-loom"><p>' + esc(x.title) + '</p><div class="ccs-loomframe"><iframe src="' + esc(x.src) + '" title="' + esc(x.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>'; }).join("") + "</section>" : "";
+  }
+
   // Home: the card for today's session at the top, and "Where everything lives" at the bottom. Only for clients who have them set.
   function homeExtras(cl) {
-    var home = $(".homegrid"), s = sessionToday(cl), old = $("#cc-h-session");
-    if (old) old.parentNode.removeChild(old);
-    if (s) {
+    var home = $(".homegrid"), s = sessionToday(cl);
+    var sc = cl && cl.salesScript ? cl.docs.filter(function (x) { return x.id === cl.salesScript; })[0] : null;
+    if (sc && !$("#cc-h-script")) $("#cc-home-sub").insertAdjacentHTML("afterend", '<a class="btn btn-sm" id="cc-h-script" href="' + esc(linkTo(sc.pdf || sc.href, cl, sc.title)) + '">Open Sales Script ' + ARROW + "</a>");
+    if (s && !$("#cc-h-session")) {
       var links = s.line.filter(function (x) { return typeof x !== "string"; });
       home.insertAdjacentHTML("beforebegin", '<section class="card session-card" id="cc-h-session"><h2>' + esc(s.title) + "</h2><p>" +
         s.line.map(function (x) { return typeof x === "string" ? esc(x) : '<a href="' + esc(linkTo(x[1], cl, x[0])) + '">' + esc(x[0]) + "</a>"; }).join("") + '</p><div class="sc-btns">' +
         links.map(function (x, i) { return '<a class="btn btn-sm' + (i ? " sc-second" : "") + '" href="' + esc(linkTo(x[1], cl, x[0])) + '">Open ' + esc(x[0]) + "</a>"; }).join("") + "</div></section>");
     }
+    var tour = cl && cl.looms ? loomsHtml(cl.looms.tour) : "";
+    if (tour && !$("#cc-h-tour")) home.insertAdjacentHTML("beforebegin", '<div id="cc-h-tour">' + tour + "</div>");
     if (cl && cl.guide && !$("#cc-h-guide")) {
-      home.insertAdjacentHTML("afterend", '<section class="card" id="cc-h-guide"><h2 class="guide-h">Where everything lives</h2><ul class="guide">' +
+      home.insertAdjacentElement("afterend", $("#cc-h-new"));
+      $("#cc-h-new").insertAdjacentHTML("afterend", '<section class="card" id="cc-h-guide"><h2 class="guide-h">Where everything lives</h2><ul class="guide">' +
         cl.guide.map(function (g) { return '<li><a href="' + esc(linkTo(g[1], cl, g[0])) + '">' + esc(g[0]) + "</a><span>" + esc(g[2]) + "</span></li>"; }).join("") + "</ul></section>");
     }
   }
@@ -372,10 +382,22 @@
     });
   }
 
+  // Offer: the client's own headings when they're set, then anything Justin posted that isn't under one.
+  function offerHtml(list, cl, d) {
+    if (!cl || !cl.offerSections) return grid(list, cl, d);
+    var used = [], html = cl.offerSections.map(function (s) {
+      var items = s.docs.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+      used = used.concat(items);
+      return items.length ? '<section class="docgroup"><h2 class="sect">' + esc(s.title) + "</h2>" + grid(items, cl, d) + "</section>" : "";
+    }).join("");
+    var rest = list.filter(function (x) { return used.indexOf(x) < 0; });
+    return html + (rest.length ? '<section class="docgroup"><h2 class="sect">More for your offer</h2>' + grid(rest, cl, d) + "</section>" : "");
+  }
+
   if (type === "offer") {
     client(function (d, week, r) {
-      var cl = r && r.client, list = allDocs(cl, d).filter(function (x) { return x.tab === "offer"; });
-      $("#cc-offer").innerHTML = list.length ? grid(list, cl, d) : '<p class="muted">Your offer documents show up here as I add them.</p>';
+      var cl = r && r.client, list = allDocs(cl, d).filter(function (x) { return x.tab === "offer" || (x.alsoIn || []).indexOf("offer") >= 0; });
+      $("#cc-offer").innerHTML = list.length ? offerHtml(list, cl, d) : '<p class="muted">Your offer documents show up here as I add them.</p>';
     });
   }
 
@@ -389,7 +411,7 @@
         return '<section class="docgroup"><h2 class="sect">' + esc(g) + ' <span class="count">' + items.length + "</span></h2>" + grid(items, cl, d) + "</section>";
       }).join("");
       // Quick index of every document in the portal, so anything opens from here without hunting through tabs.
-      var idx = ["plan", "offer", "calls"].map(function (t) {
+      var idx = cl && cl.hideIndex ? "" : ["plan", "offer", "calls"].map(function (t) {
         var items = all.filter(function (x) { return x.tab === t; });
         if (!items.length) return "";
         return '<div class="idxcol"><p class="eyebrow">' + esc(TAB_LABEL[t]) + "</p><ul>" + items.map(function (x) {
@@ -415,7 +437,10 @@
       back.addEventListener("click", function (e) { if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) { e.preventDefault(); history.back(); } });
       if (!ok) { $("#cc-v-err").textContent = "That document link doesn't look right. Go back and open it again."; $("#cc-v-frame").hidden = true; return; }
       $("#cc-v-frame").src = f + "#view=FitH";
-      if (VIEW_AS) client(function () {});
+      client(function (d, week, r) {
+        var cl = r && r.client, doc = docFor(cl, f), v = doc && cl.looms ? loomsHtml(cl.looms[doc.id]) : "";
+        if (v && !$(".ccs-looms")) $(".viewwrap").insertAdjacentHTML("beforebegin", v);
+      });
       $("#cc-v-full").href = f; $("#cc-v-dl").href = f;
     })();
   }
