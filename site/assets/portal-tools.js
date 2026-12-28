@@ -287,7 +287,8 @@
   function homeExtras(cl) {
     var home = $(".homegrid"), s = sessionToday(cl);
     var sc = cl && cl.salesScript ? cl.docs.filter(function (x) { return x.id === cl.salesScript; })[0] : null;
-    if (sc && !$("#cc-h-script")) $("#cc-home-sub").insertAdjacentHTML("afterend", '<a class="btn btn-sm" id="cc-h-script" href="' + esc(linkTo(sc.pdf || sc.href, cl, sc.title)) + '">Open Sales Script ' + ARROW + "</a>");
+    var scHref = cl && cl.salesScriptLink ? asLink(cl.salesScriptLink) : sc ? linkTo(sc.pdf || sc.href, cl, sc.title) : "";
+    if (scHref && !$("#cc-h-script")) $("#cc-home-sub").insertAdjacentHTML("afterend", '<a class="btn btn-sm" id="cc-h-script" href="' + esc(scHref) + '">Open Sales Script ' + ARROW + "</a>");
     if (s && !$("#cc-h-session")) {
       var links = s.line.filter(function (x) { return typeof x !== "string"; });
       home.insertAdjacentHTML("beforebegin", '<section class="card session-card" id="cc-h-session"><h2>' + esc(s.title) + "</h2><p>" +
@@ -388,7 +389,7 @@
     var used = [], html = cl.offerSections.map(function (s) {
       var items = s.docs.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
       used = used.concat(items);
-      return items.length ? '<section class="docgroup"><h2 class="sect">' + esc(s.title) + "</h2>" + grid(items, cl, d) + "</section>" : "";
+      return items.length ? '<section class="docgroup"' + (s.id ? ' id="' + esc(s.id) + '"' : "") + '><h2 class="sect">' + esc(s.title) + "</h2>" + grid(items, cl, d) + "</section>" : "";
     }).join("");
     var rest = list.filter(function (x) { return used.indexOf(x) < 0; });
     return html + (rest.length ? '<section class="docgroup"><h2 class="sect">More for your offer</h2>' + grid(rest, cl, d) + "</section>" : "");
@@ -398,6 +399,9 @@
     client(function (d, week, r) {
       var cl = r && r.client, list = allDocs(cl, d).filter(function (x) { return x.tab === "offer" || (x.alsoIn || []).indexOf("offer") >= 0; });
       $("#cc-offer").innerHTML = list.length ? offerHtml(list, cl, d) : '<p class="muted">Your offer documents show up here as I add them.</p>';
+      // The headings load after the page does, so a link to one (like #sales-scripts) scrolls here.
+      var at = /^#[a-z0-9-]+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null, top = $(".ccs-head");
+      if (at) { at.style.scrollMarginTop = ((top ? top.offsetHeight : 0) + 16) + "px"; at.scrollIntoView(); }
     });
   }
 
