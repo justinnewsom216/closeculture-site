@@ -60,6 +60,7 @@ export const CLIENT_DOCS = {
     salesScriptLink: "/portal/offer/#sales-scripts",
     offerSections: [
       { title: "Sales Scripts", id: "sales-scripts", docs: ["discovery-script", "pitch-script-darius", "pitch-script-general", "how-your-pitch-works", "training-script", "pitch-section-guide", "written-pitch"] },
+      { title: "From Our December 29 Call", id: "dec-29", docs: ["darius-presentation", "offers-and-pricing", "capacity-team-referrals-csm-pipeline"] },
       { title: "Offer & Pitch Assets", docs: ["offer-build", "pitch-deck", "proposal"] },
     ],
     // My Documents: leave out the list of everything in the other tabs.
@@ -75,6 +76,7 @@ export const CLIENT_DOCS = {
     // check ties a document to a Start Here item, so it shows Done when that item is ticked.
     docs: [
       { id: "start-here", tab: "plan", kind: "page", title: "Start Here", text: "Your checklist, in order. Your one list of what to do next.", href: B + "/start-here/", check: "start-here" },
+      { id: "coaching-recap-dec29", tab: "plan", kind: "page", title: "Coaching Recap: Tuesday, December 29", text: "What we worked on, what we decided, and what's next", href: B + "/coaching-recap-2026-12-29/" },
       { id: "founder-audit-map", tab: "plan", kind: "page", title: "How to Think Like a Business Consultant", text: "The Founder Audit Map: how a founder's business fits together, and what to look for in it.", href: B + "/founder-audit-map/", check: "founder-audit-map" },
       { id: "audit-pitch-worksheet", tab: "plan", kind: "page", title: "Dialing In Your Audit, Operator Standard, and Pitch", text: "Your worksheet: six sections with a box for each question. Your answers save as you type.", href: B + "/audit-pitch-worksheet/" },
       { id: "coaching-doc", tab: "plan", kind: "page", title: "Your Coaching Doc", text: "What we worked on, your focus, and the plan for our next session.", href: B + "/coaching-doc/", check: "coaching-doc" },
@@ -82,6 +84,9 @@ export const CLIENT_DOCS = {
       { id: "offer-build", tab: "offer", kind: "file", title: "Offer Build", text: "Your three offers: who they're for, what's in them, and how pricing works.", pdf: F + "/offer-build.pdf", word: F + "/offer-build.docx", check: "offer-build-deck" },
       { id: "pitch-deck", tab: "offer", kind: "file", title: "Pitch Deck", text: "The deck in your brand. It follows discovery, and the script sets the order.", pdf: F + "/pitch-deck.pdf", check: "offer-build-deck" },
       { id: "pitch-section-guide", tab: "offer", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
+      { id: "darius-presentation", tab: "offer", kind: "page", title: "Darius Presentation", text: "The link, how to present it, and your Claude prompt", href: B + "/darius-presentation/" },
+      { id: "offers-and-pricing", tab: "offer", kind: "page", title: "Your Offers and Pricing", text: "Your main offer, how to adjust the numbers, your backup offer, and the placement add-on", href: B + "/offers-and-pricing/" },
+      { id: "capacity-team-referrals-csm-pipeline", tab: "offer", kind: "page", title: "Capacity, Team, Referrals and Your CSM Pipeline", text: "Where things stand and the ideas from our December 29 call", href: B + "/capacity-team-referrals-csm-pipeline/" },
       { id: "discovery-script", tab: "offer", kind: "file", title: "Discovery Script (Call 1, Book Call 2)", text: "Your questions for the first call with a founder, in order, through booking Call 2.", pdf: F + "/discovery-script.pdf" },
       { id: "pitch-script-darius", tab: "offer", kind: "file", title: "Pitch Script for Darius (Call 2)", text: "Your Call 2 script for Darius, from filling in what you missed on Monday through the close.", pdf: F + "/pitch-script-darius.pdf" },
       { id: "pitch-script-general", tab: "offer", kind: "file", title: "General Pitch Script (Call 2)", text: "Your Call 2 script for any founder. Pick three fixes from the box.", pdf: F + "/pitch-script-general.pdf" },
@@ -100,11 +105,15 @@ export const CLIENT_DOCS = {
     // Pages in the order the Back/Next buttons follow. tab: which portal tab is lit on that page.
     pages: [
       { slug: "start-here", title: "Start Here", tab: "plan" },
+      { slug: "coaching-recap-2026-12-29", title: "Coaching Recap: Tuesday, December 29", tab: "plan" },
       { slug: "coaching-doc", title: "Your Coaching Doc", tab: "plan" },
       { slug: "training-plan", title: "Your Training Plan", tab: "plan" },
       { slug: "founder-audit-map", title: "How to Think Like a Business Consultant", tab: "plan" },
       { slug: "audit-pitch-worksheet", title: "Your Audit and Pitch Worksheet", tab: "plan" },
       { slug: "pitch-section-guide", title: "Pitch Section Guide", tab: "offer" },
+      { slug: "darius-presentation", title: "Darius Presentation", tab: "offer" },
+      { slug: "offers-and-pricing", title: "Your Offers and Pricing", tab: "offer" },
+      { slug: "capacity-team-referrals-csm-pipeline", title: "Capacity, Team, Referrals and Your CSM Pipeline", tab: "offer" },
       { slug: "call-review-2026-12-07-creator-pathway", title: "Call review: Creator Pathway", tab: "calls" },
       { slug: "call-review-2026-12-14-giulia", title: "Call review: Giulia", tab: "calls" },
     ],
