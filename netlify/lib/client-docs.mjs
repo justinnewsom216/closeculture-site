@@ -59,7 +59,7 @@ export const CLIENT_DOCS = {
     // Then the headings on the Offer tab (document ids, in order). Anything else on the Offer tab shows under "More for your offer".
     salesScriptLink: "/portal/offer/#sales-scripts",
     offerSections: [
-      { title: "Sales Scripts", id: "sales-scripts", docs: ["discovery-script", "training-script", "pitch-section-guide", "written-pitch"] },
+      { title: "Sales Scripts", id: "sales-scripts", docs: ["discovery-script", "pitch-script-darius", "pitch-script-general", "how-your-pitch-works", "training-script", "pitch-section-guide", "written-pitch"] },
       { title: "Offer & Pitch Assets", docs: ["offer-build", "pitch-deck", "proposal"] },
     ],
     // My Documents: leave out the list of everything in the other tabs.
@@ -83,6 +83,9 @@ export const CLIENT_DOCS = {
       { id: "pitch-deck", tab: "offer", kind: "file", title: "Pitch Deck", text: "The deck in your brand. It follows discovery, and the script sets the order.", pdf: F + "/pitch-deck.pdf", check: "offer-build-deck" },
       { id: "pitch-section-guide", tab: "offer", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
       { id: "discovery-script", tab: "offer", kind: "file", title: "Discovery Script (Call 1, Book Call 2)", text: "Your questions for the first call with a founder, in order, through booking Call 2.", pdf: F + "/discovery-script.pdf" },
+      { id: "pitch-script-darius", tab: "offer", kind: "file", title: "Pitch Script for Darius (Call 2)", text: "Your Call 2 script for Darius, from filling in what you missed on Monday through the close.", pdf: F + "/pitch-script-darius.pdf" },
+      { id: "pitch-script-general", tab: "offer", kind: "file", title: "General Pitch Script (Call 2)", text: "Your Call 2 script for any founder. Pick three fixes from the box.", pdf: F + "/pitch-script-general.pdf" },
+      { id: "how-your-pitch-works", tab: "offer", kind: "file", title: "How Your Pitch Works", text: "Why each section of the pitch is there, and how it ties together for Darius.", pdf: F + "/how-your-pitch-works.pdf" },
       { id: "training-script", tab: "offer", kind: "file", title: "Training Script", text: "Your full script, with both pitch versions. Keep it as your reference on calls.", pdf: F + "/training-script.pdf", check: "pitch-guide" },
       { id: "proposal", tab: "offer", kind: "file", title: "Founder Proposal Template", text: "Make a copy after each discovery call and fill in the brackets.", pdf: F + "/founder-proposal-template.pdf", word: F + "/founder-proposal-template.docx", check: "proposal" },
       { id: "written-pitch", tab: "docs", alsoIn: ["offer"], group: "Pitch practice", kind: "file", title: "Written Pitch Exercise", text: "Write your three practice pitches, then send them to Justin.", pdf: F + "/written-pitch-exercise.pdf", word: F + "/written-pitch-exercise.docx", check: "written-pitch" },
@@ -92,6 +95,7 @@ export const CLIENT_DOCS = {
       { id: "outreach", tab: "docs", group: "Outreach", kind: "file", title: "Outreach Plan Outline", text: "Read it and fill in what you can. The full plan comes from Justin around Dec 29 or 30.", pdf: F + "/outreach-plan-outline.pdf", word: F + "/outreach-plan-outline.docx", check: "outreach" },
       { id: "review-dec7", tab: "calls", kind: "page", title: "Call review: Creator Pathway, Dec 7", text: "Score 64% on the parts graded. Top fix: ask for the decision right after the price.", href: B + "/call-review-2026-12-07-creator-pathway/", check: "review-dec7", score: "64%" },
       { id: "review-dec14", tab: "calls", kind: "page", title: "Call review: Giulia, Dec 14", text: "Score 54% on the parts graded. Top fix: size the outcome and find why it matters.", href: B + "/call-review-2026-12-14-giulia/", check: "review-dec14", score: "54%" },
+      { id: "review-dec28", tab: "calls", kind: "file", title: "Call review: Darius, Dec 28", text: "Follow up set, 41 minutes. Focus for your next call: open Wednesday by asking why the goal matters to him and whether the current setup will get him there, before presenting the roadmap.", pdf: F + "/call-review-2026-12-28-darius.pdf", score: "81 out of 100" },
     ],
     // Pages in the order the Back/Next buttons follow. tab: which portal tab is lit on that page.
     pages: [
