@@ -55,11 +55,11 @@ export const CLIENT_DOCS = {
         { title: "Coaching feedback 3", url: "" },
       ],
     },
-    // The "Open Sales Script" button on Home, and the headings on the Offer tab (document ids, in order).
-    // Anything else on the Offer tab shows under "More for your offer".
-    salesScript: "training-script",
+    // The "Open Sales Script" button on Home jumps to a heading on the Offer tab here, so she can pick the script for the call.
+    // Then the headings on the Offer tab (document ids, in order). Anything else on the Offer tab shows under "More for your offer".
+    salesScriptLink: "/portal/offer/#sales-scripts",
     offerSections: [
-      { title: "Sales Scripts", docs: ["training-script", "pitch-section-guide", "written-pitch"] },
+      { title: "Sales Scripts", id: "sales-scripts", docs: ["discovery-script", "training-script", "pitch-section-guide", "written-pitch"] },
       { title: "Offer & Pitch Assets", docs: ["offer-build", "pitch-deck", "proposal"] },
     ],
     // My Documents: leave out the list of everything in the other tabs.
@@ -82,6 +82,7 @@ export const CLIENT_DOCS = {
       { id: "offer-build", tab: "offer", kind: "file", title: "Offer Build", text: "Your three offers: who they're for, what's in them, and how pricing works.", pdf: F + "/offer-build.pdf", word: F + "/offer-build.docx", check: "offer-build-deck" },
       { id: "pitch-deck", tab: "offer", kind: "file", title: "Pitch Deck", text: "The deck in your brand. It follows discovery, and the script sets the order.", pdf: F + "/pitch-deck.pdf", check: "offer-build-deck" },
       { id: "pitch-section-guide", tab: "offer", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
+      { id: "discovery-script", tab: "offer", kind: "file", title: "Discovery Script (Call 1, Book Call 2)", text: "Your questions for the first call with a founder, in order, through booking Call 2.", pdf: F + "/discovery-script.pdf" },
       { id: "training-script", tab: "offer", kind: "file", title: "Training Script", text: "Your full script, with both pitch versions. Keep it as your reference on calls.", pdf: F + "/training-script.pdf", check: "pitch-guide" },
       { id: "proposal", tab: "offer", kind: "file", title: "Founder Proposal Template", text: "Make a copy after each discovery call and fill in the brackets.", pdf: F + "/founder-proposal-template.pdf", word: F + "/founder-proposal-template.docx", check: "proposal" },
       { id: "written-pitch", tab: "docs", alsoIn: ["offer"], group: "Pitch practice", kind: "file", title: "Written Pitch Exercise", text: "Write your three practice pitches, then send them to Justin.", pdf: F + "/written-pitch-exercise.pdf", word: F + "/written-pitch-exercise.docx", check: "written-pitch" },
