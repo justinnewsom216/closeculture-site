@@ -3,8 +3,9 @@
 // the Back to Start Here and Next buttons, and the script that saves ticks and answers to the client's account.
 import { shellHeader, pageNav } from "./portal-shell.mjs";
 import { CLIENT_DOCS } from "./client-docs.mjs";
+import { loomsHtml } from "./looms.mjs";
 
-const V = "6";
+const V = "7";
 
 export function docContext(path) {
   const parts = String(path || "").toLowerCase().split("/").filter(Boolean); // portal, docs, folder, slug
@@ -32,6 +33,9 @@ export function injectDocNav(html, path) {
   if (!m) return html;
   const at = m.index + m[0].length;
   out = out.slice(0, at) + "\n" + shellHeader(ctx.tab) + "\n" + out.slice(at);
+  const looms = (CLIENT_DOCS[ctx.folder] || {}).looms;
+  const videos = looms ? loomsHtml(looms[ctx.slug === "start-here" ? "tour" : ctx.slug]) : "";
+  if (videos) out = out.replace(/<main><div class="wrap">/, (x) => x + "\n" + videos);
   const tail = `${pageNav(ctx.back, ctx.next)}\n<script>window.CC_DOC=${JSON.stringify({ folder: ctx.folder, slug: ctx.slug })};</script>\n<script src="/assets/portal-doc.js?v=${V}"></script>\n`;
   const end = out.lastIndexOf("</body>");
   return end < 0 ? out + tail : out.slice(0, end) + tail + out.slice(end);

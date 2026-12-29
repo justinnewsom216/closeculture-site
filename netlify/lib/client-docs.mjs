@@ -33,6 +33,37 @@ export const CLIENT_DOCS = {
       ["Call Reviews", "/portal/calls/", "graded sales calls"],
       ["Check-in and Numbers", "/portal/checkin/", "weekly check-in"],
     ],
+    // Loom videos. Paste a Loom share link between the quotes after url and it shows at the top of that page.
+    // An empty url shows nothing. "tour" is on Home and at the top of Start Here. The rest match a page or document id.
+    looms: {
+      "tour": [{ title: "Watch first: 3-minute portal tour", url: "" }],
+      "coaching-doc": [{ title: "Watch first: your Coaching Doc", url: "" }],
+      "training-plan": [{ title: "Watch first: your Training Plan", url: "" }],
+      "founder-audit-map": [{ title: "Watch first: How to Think Like a Business Consultant", url: "" }],
+      "pitch-section-guide": [{ title: "Watch first: your Pitch Section Guide", url: "" }],
+      "offer-build": [{ title: "Watch first: your Offer Build", url: "" }],
+      "written-pitch": [{ title: "Watch first: your Written Pitch Exercise", url: "" }],
+      // Add another line to a call review for each extra feedback video.
+      "call-review-2026-12-07-creator-pathway": [
+        { title: "Coaching feedback 1", url: "" },
+        { title: "Coaching feedback 2", url: "" },
+        { title: "Coaching feedback 3", url: "" },
+      ],
+      "call-review-2026-12-14-giulia": [
+        { title: "Coaching feedback 1", url: "" },
+        { title: "Coaching feedback 2", url: "" },
+        { title: "Coaching feedback 3", url: "" },
+      ],
+    },
+    // The "Open Sales Script" button on Home, and the headings on the Offer tab (document ids, in order).
+    // Anything else on the Offer tab shows under "More for your offer".
+    salesScript: "training-script",
+    offerSections: [
+      { title: "Sales Scripts", docs: ["training-script", "pitch-section-guide", "written-pitch"] },
+      { title: "Offer & Pitch Assets", docs: ["offer-build", "pitch-deck", "proposal"] },
+    ],
+    // My Documents: leave out the list of everything in the other tabs.
+    hideIndex: true,
     // Items still open from before this week move below this week's, under their own heading.
     groupPastDue: true,
     // until: after that date (ET), laterTitle and laterText show instead.
@@ -53,7 +84,7 @@ export const CLIENT_DOCS = {
       { id: "pitch-section-guide", tab: "offer", kind: "page", title: "Pitch Section Guide", text: "Your pitch, section by section, with what you fill in for each founder.", href: B + "/pitch-section-guide/", check: "pitch-guide" },
       { id: "training-script", tab: "offer", kind: "file", title: "Training Script", text: "Your full script, with both pitch versions. Keep it as your reference on calls.", pdf: F + "/training-script.pdf", check: "pitch-guide" },
       { id: "proposal", tab: "offer", kind: "file", title: "Founder Proposal Template", text: "Make a copy after each discovery call and fill in the brackets.", pdf: F + "/founder-proposal-template.pdf", word: F + "/founder-proposal-template.docx", check: "proposal" },
-      { id: "written-pitch", tab: "docs", group: "Pitch practice", kind: "file", title: "Written Pitch Exercise", text: "Write your three practice pitches, then send them to Justin.", pdf: F + "/written-pitch-exercise.pdf", word: F + "/written-pitch-exercise.docx", check: "written-pitch" },
+      { id: "written-pitch", tab: "docs", alsoIn: ["offer"], group: "Pitch practice", kind: "file", title: "Written Pitch Exercise", text: "Write your three practice pitches, then send them to Justin.", pdf: F + "/written-pitch-exercise.pdf", word: F + "/written-pitch-exercise.docx", check: "written-pitch" },
       { id: "testimonial-kit", tab: "docs", group: "Proof", kind: "file", title: "Testimonial Request Kit", text: "The asks to send the CSMs you trained.", pdf: F + "/testimonial-request-kit.pdf", check: "testimonial-asks" },
       { id: "csm-results", tab: "docs", group: "Proof", kind: "file", title: "CSM Results Template", text: "One results page for each CSM you trained.", pdf: F + "/csm-results-template.pdf", word: F + "/csm-results-template.docx", check: "proof" },
       { id: "proof-portfolio", tab: "docs", group: "Proof", kind: "file", title: "Proof Portfolio Prompt", text: "Turns your screenshots and results into a proof portfolio.", pdf: F + "/proof-portfolio-prompt.pdf", check: "proof" },
@@ -95,7 +126,13 @@ export const CLIENT_DOCS = {
   "tyron-warne": {
     name: "Tyron Warne",
     track: "rep",
-    nextCall: { at: "2026-12-22T17:00:00.000Z", link: "https://meet.google.com/vfo-cbaj-bbv", note: "Tuesdays and Fridays, 12:00 to 1:00 PM ET" },
+    nextCall: { at: "2026-12-29T17:00:00.000Z", link: "https://meet.google.com/vfo-cbaj-bbv", note: "Tuesdays and Fridays, 12:00 to 1:00 PM ET" },
+    // The "Open Sales Script" button on Home, and the headings on the Offer tab (document ids, in order).
+    // Add the Discovery Script and the others to "Sales Scripts" when they're ready.
+    salesScript: "setter-script",
+    offerSections: [
+      { title: "Sales Scripts", docs: ["setter-script"] },
+    ],
     // Start Here: the opening is his Skool Onboarding page, without the Google Drive links.
     startHere: {
       introHtml: "<p>Tyron, this is your private training space. Only you and the admins can see it. Keep everything in here for you, and please don't share it with anyone else.</p>\n<h2>How this space works</h2>\n<ul>\n<li><a href=\"/portal/docs/tyron-warne/setter-script/\">Playbook</a>: the scripts you run on calls, starting with the Amazon FBA wholesale setter script.</li>\n<li><a href=\"/portal/docs/tyron-warne/calls-on-file/\">Call Reviews</a>: the call clips you've sent me, with notes on each one.</li>\n<li><a href=\"/portal/docs/tyron-warne/session-recordings/\">Session Recordings</a>: my voice notes and screen recordings from our sessions.</li>\n<li><a href=\"/portal/plan/\">Progress Log</a>: every coaching session with its recording, homework and coaching doc, plus your weekly numbers.</li>\n</ul>\n<h2>How to use it each week</h2>\n<ol type=\"1\">\n<li>Before a call block, reread the Progress Log session you're working on.</li>\n<li>After a call you want feedback on, send the recording and I'll add it to Call Reviews.</li>\n<li>Do the homework from your latest session and fill in your numbers.</li>\n</ol>\n<p>Let's lock in, get great fast and make money.</p>\n",
