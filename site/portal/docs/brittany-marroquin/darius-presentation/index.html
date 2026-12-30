@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darius Presentation | Close Culture Coaching</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Close Culture doc page. Tokens and styles taken from closeculture.io site.css and the portal's portal.css. */
+:root{
+  --bg:#FAFAF8; --panel:#F3F1EC; --sand:#EFECE6; --line:#E2DED6; --line2:#D6D1C7;
+  --ink:#0B0B0B; --ink2:#3A3A3A; --muted:#5A5A5A; --soft:#6B6B6B;
+  --orange:#C76B2B; --orange-hover:#D9803F; --deep:#A84A10; --black:#0B0B0B;
+  --say-bg:#FFF7F0; --note-bg:#FFF4EA; --note-line:#F1C9A6; --note-ink:#6b3410;
+  --ok:#2e7d4f; --ok-bg:#EAF6EE; --warn-bg:#FFF0E3;
+  --radius:18px; --max:900px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:#1A1A1A;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:var(--deep)}
+a:hover{color:#8A3C0C}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* header, same as the site */
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;height:auto}
+.brand span{font-weight:800;letter-spacing:.16em;font-size:18px;white-space:nowrap}
+.brand b{color:var(--deep);font-weight:800}
+.head-tag{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* title band, same as the portal lesson band */
+.band{background:var(--black);color:#fff}
+.band .wrap{padding-top:48px;padding-bottom:48px}
+.band .eyebrow{margin:0 0 14px;color:var(--orange);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.band h1{color:#fff;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+.band h1 em{font-style:normal;color:var(--orange)}
+.band .sub{color:#C9C9C9;font-size:18px;margin:0;max-width:640px}
+.band .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;color:#C9C9C9;font-size:15px;font-weight:600}
+.band .meta b{color:#fff;font-weight:700}
+.band .justin-flag{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--orange);color:#050505}
+
+main{padding:36px 0 72px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px 44px}
+
+/* type */
+.eyebrow{margin:0 0 10px;color:var(--deep);font-size:14px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.doc h2{margin:52px 0 18px;padding-top:32px;border-top:1px solid var(--line);font-size:clamp(28px,3.2vw,34px);line-height:1.15;font-weight:800;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.doc h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.doc h3{margin:34px 0 12px;font-size:23px;line-height:1.3;font-weight:800;color:var(--deep)}
+.doc h4{margin:22px 0 8px;font-size:18px;line-height:1.35;font-weight:800}
+.doc p{margin:0 0 16px;color:#1A1A1A}
+.doc p>strong:only-child{display:inline-block;margin-top:6px;font-size:19px;font-weight:800;color:var(--deep);letter-spacing:-.005em}
+.doc h2+p>strong:only-child,.doc h3+p>strong:only-child{margin-top:0}
+.doc strong{color:var(--ink);font-weight:700}
+.doc li strong{color:#050505;font-weight:700}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.doc ul,.doc ol{margin:0 0 18px;padding-left:26px;color:#1A1A1A}
+.doc li{margin:0 0 11px;padding-left:6px}
+.doc li::marker{color:var(--orange);font-weight:800;font-size:1.2em}
+.doc ol>li::marker{font-size:1em}
+.doc li>ul,.doc li>ol{margin:8px 0 4px}
+.lead{font-size:18px}
+
+/* callouts */
+.callout{margin:20px 0;padding:18px 22px;border-radius:14px;background:var(--panel)}
+.callout .eyebrow{margin-bottom:6px}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout.key-idea{background:var(--sand)}
+.callout.try-it{background:#fff;border:1.5px solid var(--line2)}
+.callout.check-yourself{background:#fff;border:1.5px solid var(--orange)}
+.callout.say-it{background:var(--say-bg);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;color:var(--ink)}
+.callout.say-it p{color:var(--ink);font-weight:600}
+.callout p,.callout li{color:#1A1A1A}
+.callout p strong{font-weight:800}
+.callout.stop-point{background:var(--black);color:#F5F5F5}
+.callout.stop-point .eyebrow{color:var(--orange)}
+.callout.stop-point p,.callout.stop-point li,.callout.stop-point strong{color:#F5F5F5}
+
+/* status tags */
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--muted);vertical-align:middle;white-space:nowrap}
+.tag.confirm{background:var(--warn-bg);color:var(--deep)}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
+.tag.draft{background:var(--sand);color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg);vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#1A1A1A}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.scoring td{min-width:84px;height:46px}
+.scoring td:first-child{min-width:220px}
+.scoring th:not(:first-child){white-space:nowrap}
+.scoring td:not(:first-child){background:#FCFBF9;border-left:1px solid var(--line)}
+.scoring th:not(:first-child){border-left:1px solid var(--line);text-align:center}
+.scoring-note{margin:-10px 0 20px;font-size:14px;color:var(--soft)}
+
+
+/* checkboxes */
+.checklist{list-style:none;padding-left:0}
+.doc ul.checklist>li{padding-left:0}
+.doc li.check-li::marker{content:""}
+.check-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.chk{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--line2);border-radius:7px;background:#fff;cursor:pointer;display:grid;place-content:center}
+.chk:hover{border-color:var(--orange)}
+.chk:focus-visible{outline:3px solid rgba(199,107,43,.35);outline-offset:2px}
+.chk:checked{background:var(--orange);border-color:var(--orange)}
+.chk:checked::after{content:"";width:6px;height:12px;border:solid #050505;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check-text{flex:1}
+.checklist .chk:checked+.check-text{color:var(--soft)}
+.check-cell{width:56px;text-align:center;padding-left:14px;padding-right:6px}
+.check-cell .check-row{justify-content:center}
+.checktable td:nth-child(2){color:var(--ink);font-weight:600}
+.checktable td:first-child{font-weight:400}
+.check-row-tr:has(.chk:checked) td:nth-child(2){color:var(--ink2)}
+
+/* justin only */
+.justin-only{margin:36px 0 0;padding:24px 26px;border:2px dashed var(--orange);border-radius:16px;background:var(--note-bg)}
+.justin-only h2{margin-top:0;padding-top:0;border-top:0;color:var(--note-ink)}
+.justin-only .eyebrow{color:var(--note-ink)}
+
+/* answer boxes */
+.answer{margin:22px 0;padding:20px 22px;background:var(--bg);border:1.5px solid var(--line2);border-radius:14px}
+.answer label{display:block;font-weight:800;font-size:18px;color:var(--ink);margin:0 0 4px;letter-spacing:-.005em}
+.answer .hint{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.answer textarea{display:block;width:100%;min-height:110px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:10px;resize:vertical}
+.answer textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(199,107,43,.18)}
+.answer .saved{margin:8px 0 0;min-height:18px;font-size:13px;font-weight:600;color:var(--ok)}
+.feedback{background:var(--say-bg);border-color:var(--note-line)}
+.save-note{margin:28px 0 0;padding:14px 16px;background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink);border-radius:12px;font-size:16px}
+.submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#050505;font:inherit;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 26px;font-size:18px;min-height:48px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--orange-hover);color:#050505}
+.btn .arrow{width:18px;height:18px}
+.submit-msg{margin:0;font-size:15px;font-weight:700;color:var(--ink2)}
+.submit-msg.ok{color:var(--ok)}
+.submit-msg.bad{color:#b3412b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.answers-sent .answer textarea{background:var(--bg)}
+
+.pfoot{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+.pfoot p{margin:0}
+
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .doc h2{font-size:28px}
+  .doc h3{font-size:22px}
+  .doc p>strong:only-child{font-size:19px}
+  .wrap{padding:0 16px}
+  .brand span{font-size:15px}
+  .head-tag{display:none}
+  .band .wrap{padding-top:34px;padding-bottom:34px}
+  main{padding:20px 0 48px}
+  .doc{padding:24px 18px;border-radius:16px}
+  .doc h2{margin-top:40px;padding-top:26px}
+  .answer,.callout{padding:16px}
+  th,td{padding:10px}
+  .btn{width:100%}
+  .scoring{font-size:14px}
+  .scoring td,.scoring th{padding:8px 6px}
+  .scoring td{min-width:0}
+  .scoring td:first-child{min-width:0}
+  table{font-size:14px}
+}
+
+@media print{
+  body{background:#fff;font-size:12pt}
+  .submit-row,.saved,.doc-status{display:none !important}
+  .band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:20px 0}
+  .doc{border:0;padding:0}
+  .callout,.justin-only,.answer,.tag,.tablewrap,th,.scoring td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc h2,.doc h3{break-after:avoid}
+  .callout,.answer,.justin-only,tr{break-inside:avoid}
+  .tablewrap{overflow:visible}
+  .answer textarea{border:1px solid var(--line2)}
+  a{color:inherit;text-decoration:none}
+}
+.doc-status{margin:18px 0 0;font-size:14px;font-weight:600;color:#6B6B6B}
+.doc-status.bad{color:#b3412b}
+.btn:disabled{opacity:.55;cursor:default}
+.chk:disabled{cursor:default}
+
+/* copy box for a prompt */
+.prompt-box{margin:18px 0 24px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;overflow:hidden}
+.prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.prompt-bar span{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.copy-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.copy-btn:hover{background:#2a2a2a}
+.copy-btn.done{background:var(--ok)}
+.prompt-text{margin:0;padding:18px 20px;white-space:pre-wrap;font-family:inherit;font-size:16px;line-height:1.6;color:#1A1A1A;max-height:560px;overflow:auto}
+.doc p.why{margin:-4px 0 18px 34px}
+.doc h3 + .checklist{margin-top:6px}
+@media print{.copy-btn{display:none}.prompt-text{max-height:none;overflow:visible}}
+</style>
+</head>
+<body data-page="brittany-marroquin:darius-presentation" data-version="client">
+<div class="band"><div class="wrap">
+<p class="eyebrow">Offer</p>
+<h1><em>Darius</em> Presentation</h1>
+<p class="sub">The link, how to present it, and your Claude prompt</p>
+<div class="meta"><span>For: <b>Brittany Marroquin</b></span><span>Date: <b>December 29, 2026</b></span></div>
+
+</div></div>
+
+<main><div class="wrap">
+
+<div class="doc">
+<div class="doc-form" id="answers-form">
+<h2>The link</h2>
+<p>Open your presentation here: <a href="https://claude.ai/artifact/GpMshNvU9LeZdjBHtSqJgL" target="_blank" rel="noopener">Darius presentation</a></p>
+<h3>Presenter Script</h3>
+<p><a class="btn" href="/portal/docs/brittany-marroquin/files/darius-presenter-script.pdf" target="_blank" rel="noopener">Open PDF</a></p>
+<p>It follows your Call 2 pitch for Darius in order. Your presenter script, right above, tells you when to click.</p>
+<h2>How to present it</h2>
+<ul>
+<li>Right arrow moves forward. Left arrow goes back.</li>
+<li>Press F for full screen.</li>
+<li>If you click too far, press the left arrow and you're back. Nothing breaks.</li>
+<li>Use two screens if you can. Share the presentation on one and keep the presenter script on the other, so you can read your next line and see where to click at the same time.</li>
+<li>Open the presentation and go full screen before the call starts, so you're not hunting for it when it's time to share.</li>
+</ul>
+<h2>Before you present</h2>
+<p>These spots are still in brackets on the slides. Fill them in or take them out before Wednesday.</p>
+<ul>
+<li>[What the 3% applies to] on the recommendation slide.</li>
+<li>[How many CSMs and whether placement is included] on the coverage slide. You told me Darius needs two CSMs and that placement is included in the done-for-you offer.</li>
+<li>[What happens after month 6] on the roadmap slide.</li>
+</ul>
+<h2>How to tweak it in Claude</h2>
+<p>You don't need Claude Code or any code for this. It all happens in a regular Claude chat.</p>
+<p><strong>Step 1: Open the link. If you see a button to customize or remix it, use it. That opens your own copy in a Claude chat.</strong></p>
+<p><strong>Step 2: If there's no button, start a new chat in your Claude, paste the prompt below, and Claude builds a fresh version from it.</strong></p>
+<p><strong>Step 3: Tell Claude what to change in plain words. For example: "On slide 3, I want this instead of this," or "Make this line sound more like how I talk."</strong></p>
+<p><strong>Step 4: Look at it again after each change. When it's right, ask Claude for the final file.</strong></p>
+<p><strong>Step 5: Practice with the version you end up with, so the clicks in your presenter script still match.</strong></p>
+<h2>Your Claude prompt</h2>
+<p>Copy everything inside the box into your Claude.</p>
+<div class="prompt-box"><div class="prompt-bar"><span>Your Claude prompt</span><button class="copy-btn" type="button" data-copy="prompt-1">Copy prompt</button></div><pre class="prompt-text" id="prompt-1">Build an animated presentation I can share on screen during my close call with a founder named Darius. It should follow my pitch script in order and serve as the visual roadmap I promised him.
+ 
+Brand and style
+- This is for my brand, Client Success Explained. Use these colors only:
+  Cream background #F2EEE7
+  Paper (cards and panels) #FBFAF7
+  Main text #17150F
+  Secondary text #6B655D
+  Accent rust #8A3318
+  Borders #DED5C5
+  Light accent band #E8C3AD
+- Fonts: Lora for headings, Inter for body text.
+- Logo: a CSE monogram with the E in rust. Use it on the cover and small on the other slides.
+- Make it fresh and polished. Make it graphical: large numbers, simple diagrams, icons, and a visual timeline instead of bullet lists. Keep each slide to one idea and very few words.
+- Add smooth, tasteful motion: numbers counting up, steps revealing one at a time as I click, and clean transitions. Nothing flashy or slow.
+- Build it as a single HTML presentation that works full screen on a shared screen, with arrow keys and clicks to advance.
+ 
+Slides
+1. Cover. "A Client Success Plan for Darius," with my logo.
+2. Where you're headed. $250,000 to $300,000 a month growing toward $1 million a month.
+3. Where you are today. 80 active mentees, 1 CSM, no dedicated manager, no scorecard, 15 to 20% renewals.
+4. Why now. More ad spend is coming, and he wants to get ahead of it. Show that ads and sales each have an owner, with client success as the open spot.
+5. The recommendation. We build out and manage your client success department over 6 months. $10,000 a month plus 3% of [what the 3% applies to].
+6. More coverage. Each CSM has their own group of clients, and onboarding comes off Darius's plate. [How many CSMs and whether placement is included]
+7. More from current clients. Client wins get collected and the next offer is presented at the right time.
+8. A team that runs with structure. Clear roles, written processes, and one weekly scorecard.
+9. Your weekly view. A sample dashboard showing clients falling behind, upcoming renewals, and back-end revenue. Label it clearly as a sample and don't invent results.
+10. The 6-month roadmap. Three phases: bring in CSMs, set up each CSM's client group, then grow back-end revenue. Show weekly training and management throughout, and Ernest being developed to lead the department. [What happens after month 6]
+11. Next step. Get started and book the kickoff.
+ 
+Rules
+- Show only what gets built, the result, and the timeline. No tools, automations, or process details.
+- Use only the numbers above. Don't project revenue or promise results.
+- No em dashes, emoji, or hype. Use the word "offer" for what I sell.
+- Keep every price and bracketed item in one easy-to-edit spot at the top of the file, and list anything still unfilled when you hand it back.
+- Give me the finished file to review.</pre></div>
+<h2>Your edit prompt</h2>
+<p>Paste everything below into Claude, and attach the file <a href="/portal/docs/brittany-marroquin/files/darius-client-success-plan.html" download="Darius_Client_Success_Plan.html">Darius_Client_Success_Plan.html</a> with it. Then write what you want changed at the bottom.</p>
+<p><a class="btn" href="/portal/docs/brittany-marroquin/files/darius-client-success-plan.html" download="Darius_Client_Success_Plan.html">Download Darius_Client_Success_Plan.html</a></p>
+<div class="prompt-box"><div class="prompt-bar"><span>Your edit prompt</span><button class="copy-btn" type="button" data-copy="prompt-2">Copy prompt</button></div><pre class="prompt-text" id="prompt-2">I'm attaching an HTML presentation I'll share on screen while I pitch a founder named Darius on Call 2. I need help making some changes to it. Please read the whole file before you change anything.
+
+**What it is**
+- One self-contained HTML file with 11 slides, built at 1920 by 1080 and scaled to fit any screen.
+- Arrow keys, space or a click move forward one step at a time. The left arrow goes back. F turns full screen on and off.
+- Some slides reveal one piece per click. Any element with the `data-step` attribute is one click.
+- The slides follow my pitch script in this order: cover, where you're headed, where you are today, why now, the recommendation, more coverage, more from current clients, a team that runs with structure, your weekly view, the 6-month roadmap, next step.
+
+**Where to edit**
+- Every price, number and open item is in the `PLAN` block at the very top of the file. Change values there instead of in the slides.
+- Any value that starts with "[" shows on screen with a dashed outline, so I can see it's unfilled. When I give you the real answer, replace the whole bracketed text, and the outline goes away on its own.
+- Open items right now:
+  - `percentAppliesTo`: what the 3% applies to.
+  - `csmPlan`: how many CSMs and whether placement is included.
+  - `afterMonth6`: what happens after month 6.
+- Two settings that should match my answers:
+  - `csmGroupsInDiagram`: how many CSM groups slide 6 draws. Set it to the number of CSMs.
+  - `phases`: which months each roadmap phase covers on slide 10.
+
+**Brand: keep it exactly as it is**
+- Client Success Explained colors: rust #8A3318, ink #17150F, cream #F2EEE7, paper #FBFAF7, taupe #6B655D, tan #D9C3A8.
+- Fonts: Lora for headlines and big numbers, Inter for everything else.
+- The "CSE" monogram, with the E in rust, is the logo.
+
+**Rules for any change**
+- Keep each slide to one idea and very few words. Use visuals, big numbers and diagrams rather than bullet lists.
+- Show what gets built, the result, and the timeline. Don't add tools, automations or process details.
+- Use only numbers Darius gave me. Don't project revenue or promise results.
+- Slide 9 is a sample dashboard and must stay labeled as a sample, with placeholder names and no real or invented results.
+- No em dashes, no emoji, no hype words. Say "offer," never package, bundle or tier.
+- Keep motion simple and quick: fades, count-ups and one-at-a-time reveals. Nothing flashy or slow.
+- Keep it one file. Don't add any outside resources besides the Google Fonts link that's already there.
+- Don't touch the navigation or scaling code unless I ask you to.
+
+**When you're done**
+- Give me back the full updated HTML file.
+- Tell me in a few lines what you changed.
+- List anything still in brackets.
+- Before you hand it back, check that the file has no em dashes, and that every slide still fits on screen with all of its steps showing.
+
+**My changes:**</pre></div>
+
+</div>
+</div>
+</div></main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.getAttribute("data-copy")).innerText;
+    var ok = function () { b.classList.add("done"); b.textContent = "Copied"; setTimeout(function () { b.classList.remove("done"); b.textContent = "Copy prompt"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { fallback(t); ok(); }); else { fallback(t); ok(); }
+  });
+});
+function fallback(t) { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
+</script>
+</body>
+</html>
